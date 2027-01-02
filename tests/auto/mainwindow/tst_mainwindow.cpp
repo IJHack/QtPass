@@ -1774,7 +1774,8 @@ void tst_mainwindow::renameToTheNameOfAFolderIsRefused() {
   const auto refusedFor = [&texts](const QString &folder) {
     return texts.size() == 1 &&
            texts.first().startsWith(QStringLiteral("A folder named ")) &&
-           texts.first().contains(QDir::toNativeSeparators(folder));
+           texts.first().contains(QDir::toNativeSeparators(folder),
+                                  Qt::CaseInsensitive);
   };
   const auto listing = [&store](const char *folder) {
     return QDir(store.filePath(QLatin1String(folder)))
@@ -1793,7 +1794,9 @@ void tst_mainwindow::renameToTheNameOfAFolderIsRefused() {
            qPrintable(texts.join(QLatin1Char('|'))));
   // A folder named like the entry's file. The backends append ".gpg" to
   // the name typed, so the bare name goes there too, and so does ".GPG",
-  // which the native backend respells.
+  // which the native backend respells (and which is that folder itself
+  // where the file system ignores case: the refusal then names it as
+  // typed).
   for (const char *typed : {"rt-named.gpg", "rt-named", "rt-named.GPG"}) {
     run(QLatin1String(typed), &MainWindow::renamePassword);
     QVERIFY2(refusedFor(store.filePath(QStringLiteral("rt-named.gpg"))),
