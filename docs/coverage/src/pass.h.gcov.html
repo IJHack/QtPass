@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 02:33:19</td>
+            <td class="headerValue">2027-01-02 03:54:55</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
@@ -157,7 +157,7 @@
 <span id="L75"><span class="lineNum">      75</span>                 :             :  * not the link.</span>
 <span id="L76"><span class="lineNum">      76</span>                 :             :  */</span>
 <span id="L77"><span class="lineNum">      77</span>                 :             : class Pass : public QObject {</span>
-<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaGNC">         686 :   Q_OBJECT</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaGNC">         712 :   Q_OBJECT</span></span>
 <span id="L79"><span class="lineNum">      79</span>                 :             : </span>
 <span id="L80"><span class="lineNum">      80</span>                 :             :   /** @brief Unused; kept from the time Pass tracked the running wrapper. */</span>
 <span id="L81"><span class="lineNum">      81</span>                 :             :   bool wrapperRunning{false};</span>
@@ -204,8 +204,8 @@
 <span id="L122"><span class="lineNum">     122</span>                 :             :    * their own process.</span>
 <span id="L123"><span class="lineNum">     123</span>                 :             :    * @return A copy of the environment.</span>
 <span id="L124"><span class="lineNum">     124</span>                 :             :    */</span>
-<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">        1374 :   [[nodiscard]] auto storeEnvironment() const -&gt; QProcessEnvironment {</span></span>
-<span id="L126"><span class="lineNum">     126</span>                 :<span class="tlaGNC">        1374 :     return withCurrentGitPin(env);</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">        1422 :   [[nodiscard]] auto storeEnvironment() const -&gt; QProcessEnvironment {</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 :<span class="tlaGNC">        1422 :     return withCurrentGitPin(env);</span></span>
 <span id="L127"><span class="lineNum">     127</span>                 :             :   }</span>
 <span id="L128"><span class="lineNum">     128</span>                 :             : </span>
 <span id="L129"><span class="lineNum">     129</span>                 :             :   /**</span>
@@ -272,7 +272,7 @@
 <span id="L190"><span class="lineNum">     190</span>                 :             :    */</span>
 <span id="L191"><span class="lineNum">     191</span>                 :             :   static QString getDefaultKeyTemplate(const QString &amp;gpgExecutable = {});</span>
 <span id="L192"><span class="lineNum">     192</span>                 :             : </span>
-<span id="L193"><span class="lineNum">     193</span>                 :<span class="tlaGNC">         808 :   ~Pass() override = default;</span></span>
+<span id="L193"><span class="lineNum">     193</span>                 :<span class="tlaGNC">         812 :   ~Pass() override = default;</span></span>
 <span id="L194"><span class="lineNum">     194</span>                 :             : </span>
 <span id="L195"><span class="lineNum">     195</span>                 :             :   // Git operations</span>
 <span id="L196"><span class="lineNum">     196</span>                 :             :   /**</span>
@@ -411,11 +411,11 @@
 <span id="L329"><span class="lineNum">     329</span>                 :             :    * @param dest Where it goes.</span>
 <span id="L330"><span class="lineNum">     330</span>                 :             :    * @return The entries' absolute paths.</span>
 <span id="L331"><span class="lineNum">     331</span>                 :             :    */</span>
-<span id="L332"><span class="lineNum">     332</span>                 :<span class="tlaGNC">           6 :   virtual auto entriesMoveWouldWiden(const QString &amp;src, const QString &amp;dest)</span></span>
+<span id="L332"><span class="lineNum">     332</span>                 :<span class="tlaGNC">           7 :   virtual auto entriesMoveWouldWiden(const QString &amp;src, const QString &amp;dest)</span></span>
 <span id="L333"><span class="lineNum">     333</span>                 :             :       -&gt; QStringList {</span>
 <span id="L334"><span class="lineNum">     334</span>                 :             :     Q_UNUSED(src)</span>
 <span id="L335"><span class="lineNum">     335</span>                 :             :     Q_UNUSED(dest)</span>
-<span id="L336"><span class="lineNum">     336</span>                 :<span class="tlaGNC">           6 :     return {};</span></span>
+<span id="L336"><span class="lineNum">     336</span>                 :<span class="tlaGNC">           7 :     return {};</span></span>
 <span id="L337"><span class="lineNum">     337</span>                 :             :   }</span>
 <span id="L338"><span class="lineNum">     338</span>                 :             :   /**</span>
 <span id="L339"><span class="lineNum">     339</span>                 :             :    * @brief The long key IDs an entry is encrypted to, as gpg lists them</span>
@@ -998,9 +998,9 @@
 <span id="L915"><span class="lineNum">     915</span>                 :             :    *        out by reportedInsert() while its report goes out.</span>
 <span id="L916"><span class="lineNum">     916</span>                 :             :    */</span>
 <span id="L917"><span class="lineNum">     917</span>                 :             :   void queueInsert(const QString &amp;entry = QString()) {</span>
-<span id="L918"><span class="lineNum">     918</span>                 :<span class="tlaGNC">         163 :     ++m_insertsPending;</span></span>
+<span id="L918"><span class="lineNum">     918</span>                 :<span class="tlaGNC">         172 :     ++m_insertsPending;</span></span>
 <span id="L919"><span class="lineNum">     919</span>                 :             :     m_insertedEntries.enqueue(entry);</span>
-<span id="L920"><span class="lineNum">     920</span>                 :<span class="tlaGNC">         163 :   }</span></span>
+<span id="L920"><span class="lineNum">     920</span>                 :<span class="tlaGNC">         172 :   }</span></span>
 <span id="L921"><span class="lineNum">     921</span>                 :             :   /** @brief What refuseLinkedPath() judges. */</span>
 <span id="L922"><span class="lineNum">     922</span>                 :             :   enum class LinkScope {</span>
 <span id="L923"><span class="lineNum">     923</span>                 :             :     /** @brief The entry itself and every folder above it in the store. */</span>

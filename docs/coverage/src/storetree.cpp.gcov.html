@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 02:33:19</td>
+            <td class="headerValue">2027-01-02 03:54:55</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">93.5&nbsp;%</td>
@@ -238,10 +238,10 @@
 <span id="L154"><span class="lineNum">     154</span>                 :<span class="tlaGNC">         108 :       continue;</span></span>
 <span id="L155"><span class="lineNum">     155</span>                 :             :     }</span>
 <span id="L156"><span class="lineNum">     156</span>                 :<span class="tlaGNC">         454 :     const int rows = m_fs-&gt;rowCount(index);</span></span>
-<span id="L157"><span class="lineNum">     157</span>         [<span class="tlaGBC" title="Branch 0 was taken 29662 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 454 times"> + </span>]:<span class="tlaGNC">       30116 :     for (int row = 0; row &lt; rows; ++row) {</span></span>
-<span id="L158"><span class="lineNum">     158</span>                 :<span class="tlaGNC">       29662 :       const QModelIndex child = m_fs-&gt;index(row, 0, index);</span></span>
-<span id="L159"><span class="lineNum">     159</span>   [<span class="tlaGBC" title="Branch 0 was taken 29662 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 342 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 29320 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 342 times"> + </span> :<span class="tlaGNC">       30004 :       if (m_fs-&gt;isDir(child) &amp;&amp; !Util::isLinkedFolder(m_fs-&gt;filePath(child))) {</span></span>
-<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;6&quot; was taken 342 times"> + </span><span class="tlaGBC" title="Branch &quot;8&quot; was taken 325 times"> + </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 17 times"> + </span><span class="tlaGBC" title="Branch &quot;10&quot; was taken 325 times"> + </span><span class="tlaGBC" title="Branch &quot;11&quot; was taken 29337 times"> + </span> 
+<span id="L157"><span class="lineNum">     157</span>         [<span class="tlaGBC" title="Branch 0 was taken 29661 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 454 times"> + </span>]:<span class="tlaGNC">       30115 :     for (int row = 0; row &lt; rows; ++row) {</span></span>
+<span id="L158"><span class="lineNum">     158</span>                 :<span class="tlaGNC">       29661 :       const QModelIndex child = m_fs-&gt;index(row, 0, index);</span></span>
+<span id="L159"><span class="lineNum">     159</span>   [<span class="tlaGBC" title="Branch 0 was taken 29661 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 342 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 29319 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 342 times"> + </span> :<span class="tlaGNC">       30003 :       if (m_fs-&gt;isDir(child) &amp;&amp; !Util::isLinkedFolder(m_fs-&gt;filePath(child))) {</span></span>
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;6&quot; was taken 342 times"> + </span><span class="tlaGBC" title="Branch &quot;8&quot; was taken 325 times"> + </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 17 times"> + </span><span class="tlaGBC" title="Branch &quot;10&quot; was taken 325 times"> + </span><span class="tlaGBC" title="Branch &quot;11&quot; was taken 29336 times"> + </span> 
 <span class="lineNum">        </span>          <span class="tlaUNC" title="Branch &quot;12&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;13&quot; was not taken"> - </span>]
 <span id="L160"><span class="lineNum">     160</span>                 :             :         todo.append(child);</span>
 <span id="L161"><span class="lineNum">     161</span>                 :             :       }</span>
@@ -280,12 +280,12 @@
 <span id="L191"><span class="lineNum">     191</span>                 :             :   }</span>
 <span id="L192"><span class="lineNum">     192</span>                 :             : }</span>
 <span id="L193"><span class="lineNum">     193</span>                 :             : </span>
-<span id="L194"><span class="lineNum">     194</span>                 :<span class="tlaGNC">        3275 : void StoreTree::keepRoot() const {</span></span>
-<span id="L195"><span class="lineNum">     195</span>         [<span class="tlaGBC" title="Branch 0 was taken 3275 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        3275 :   if (m_store.isEmpty() || m_view-&gt;rootIndex().isValid()) {</span></span>
-<span id="L196"><span class="lineNum">     196</span>                 :<span class="tlaGNC">        1853 :     return;</span></span>
+<span id="L194"><span class="lineNum">     194</span>                 :<span class="tlaGNC">        3278 : void StoreTree::keepRoot() const {</span></span>
+<span id="L195"><span class="lineNum">     195</span>         [<span class="tlaGBC" title="Branch 0 was taken 3278 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">        3278 :   if (m_store.isEmpty() || m_view-&gt;rootIndex().isValid()) {</span></span>
+<span id="L196"><span class="lineNum">     196</span>                 :<span class="tlaGNC">        1855 :     return;</span></span>
 <span id="L197"><span class="lineNum">     197</span>                 :             :   }</span>
 <span id="L198"><span class="lineNum">     198</span>                 :             :   const QModelIndex root =</span>
-<span id="L199"><span class="lineNum">     199</span>                 :<span class="tlaGNC">        2844 :       m_proxy.mapFromSource(m_fs-&gt;index(QDir::cleanPath(m_store)));</span></span>
+<span id="L199"><span class="lineNum">     199</span>                 :<span class="tlaGNC">        2846 :       m_proxy.mapFromSource(m_fs-&gt;index(QDir::cleanPath(m_store)));</span></span>
 <span id="L200"><span class="lineNum">     200</span>                 :             :   if (root.isValid()) {</span>
 <span id="L201"><span class="lineNum">     201</span>                 :<span class="tlaGNC">         316 :     m_view-&gt;setRootIndex(root);</span></span>
 <span id="L202"><span class="lineNum">     202</span>                 :             :   }</span>
@@ -487,11 +487,11 @@
 <span id="L395"><span class="lineNum">     395</span>                 :             :   }</span>
 <span id="L396"><span class="lineNum">     396</span>                 :<span class="tlaGNC">         107 : }</span></span>
 <span id="L397"><span class="lineNum">     397</span>                 :             : </span>
-<span id="L398"><span class="lineNum">     398</span>                 :<span class="tlaGNC">          79 : auto StoreTree::dirFor(const QModelIndex &amp;index, bool forPass) const</span></span>
+<span id="L398"><span class="lineNum">     398</span>                 :<span class="tlaGNC">          78 : auto StoreTree::dirFor(const QModelIndex &amp;index, bool forPass) const</span></span>
 <span id="L399"><span class="lineNum">     399</span>                 :             :     -&gt; QString {</span>
-<span id="L400"><span class="lineNum">     400</span>                 :<span class="tlaGNC">         158 :   const QString abspath = QDir(m_store).absolutePath() + QDir::separator();</span></span>
+<span id="L400"><span class="lineNum">     400</span>                 :<span class="tlaGNC">         156 :   const QString abspath = QDir(m_store).absolutePath() + QDir::separator();</span></span>
 <span id="L401"><span class="lineNum">     401</span>                 :             :   if (!index.isValid()) {</span>
-<span id="L402"><span class="lineNum">     402</span>         [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 19 times"> + </span>]:<span class="tlaGNC">          28 :     return forPass ? QString() : abspath;</span></span>
+<span id="L402"><span class="lineNum">     402</span>         [<span class="tlaGBC" title="Branch 0 was taken 9 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 18 times"> + </span>]:<span class="tlaGNC">          27 :     return forPass ? QString() : abspath;</span></span>
 <span id="L403"><span class="lineNum">     403</span>                 :             :   }</span>
 <span id="L404"><span class="lineNum">     404</span>                 :<span class="tlaGNC">          51 :   const QFileInfo info = m_fs-&gt;fileInfo(m_proxy.mapToSource(index));</span></span>
 <span id="L405"><span class="lineNum">     405</span>                 :             :   QString filePath =</span>
@@ -504,16 +504,16 @@
 <span id="L411"><span class="lineNum">     411</span>                 :             :   return filePath;</span>
 <span id="L412"><span class="lineNum">     412</span>                 :<span class="tlaGNC">          51 : }</span></span>
 <span id="L413"><span class="lineNum">     413</span>                 :             : </span>
-<span id="L414"><span class="lineNum">     414</span>                 :<span class="tlaGNC">          56 : auto StoreTree::currentDir(bool forPass) const -&gt; QString {</span></span>
-<span id="L415"><span class="lineNum">     415</span>                 :<span class="tlaGNC">          56 :   return dirFor(selectedIndex(), forPass);</span></span>
+<span id="L414"><span class="lineNum">     414</span>                 :<span class="tlaGNC">          55 : auto StoreTree::currentDir(bool forPass) const -&gt; QString {</span></span>
+<span id="L415"><span class="lineNum">     415</span>                 :<span class="tlaGNC">          55 :   return dirFor(selectedIndex(), forPass);</span></span>
 <span id="L416"><span class="lineNum">     416</span>                 :             : }</span>
 <span id="L417"><span class="lineNum">     417</span>                 :             : </span>
-<span id="L418"><span class="lineNum">     418</span>                 :<span class="tlaGNC">         327 : auto StoreTree::selectedIndex() const -&gt; QModelIndex {</span></span>
-<span id="L419"><span class="lineNum">     419</span>                 :<span class="tlaGNC">         327 :   const QModelIndex current = m_view-&gt;currentIndex();</span></span>
-<span id="L420"><span class="lineNum">     420</span>                 :<span class="tlaGNC">         327 :   const QItemSelectionModel *selection = m_view-&gt;selectionModel();</span></span>
+<span id="L418"><span class="lineNum">     418</span>                 :<span class="tlaGNC">         326 : auto StoreTree::selectedIndex() const -&gt; QModelIndex {</span></span>
+<span id="L419"><span class="lineNum">     419</span>                 :<span class="tlaGNC">         326 :   const QModelIndex current = m_view-&gt;currentIndex();</span></span>
+<span id="L420"><span class="lineNum">     420</span>                 :<span class="tlaGNC">         326 :   const QItemSelectionModel *selection = m_view-&gt;selectionModel();</span></span>
 <span id="L421"><span class="lineNum">     421</span>   [<span class="tlaGBC" title="Branch 0 was taken 240 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 224 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 16 times"> + </span>]:<span class="tlaGNC">         480 :   if (!current.isValid() || selection == nullptr ||</span></span>
 <span id="L422"><span class="lineNum">     422</span>                 :<span class="tlaGNC">         240 :       !selection-&gt;isSelected(current)) {</span></span>
-<span id="L423"><span class="lineNum">     423</span>                 :<span class="tlaGNC">         103 :     return {};</span></span>
+<span id="L423"><span class="lineNum">     423</span>                 :<span class="tlaGNC">         102 :     return {};</span></span>
 <span id="L424"><span class="lineNum">     424</span>                 :             :   }</span>
 <span id="L425"><span class="lineNum">     425</span>                 :<span class="tlaGNC">         224 :   return current;</span></span>
 <span id="L426"><span class="lineNum">     426</span>                 :             : }</span>
@@ -532,11 +532,11 @@
 <span id="L439"><span class="lineNum">     439</span>                 :<span class="tlaGNC">           8 :   return true;</span></span>
 <span id="L440"><span class="lineNum">     440</span>                 :             : }</span>
 <span id="L441"><span class="lineNum">     441</span>                 :             : </span>
-<span id="L442"><span class="lineNum">     442</span>                 :<span class="tlaGNC">          87 : auto StoreTree::fileFor(const QModelIndex &amp;index, bool forPass) const</span></span>
+<span id="L442"><span class="lineNum">     442</span>                 :<span class="tlaGNC">          85 : auto StoreTree::fileFor(const QModelIndex &amp;index, bool forPass) const</span></span>
 <span id="L443"><span class="lineNum">     443</span>                 :             :     -&gt; QString {</span>
 <span id="L444"><span class="lineNum">     444</span>         [<span class="tlaGBC" title="Branch 0 was taken 79 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">          80 :   if (!index.isValid() ||</span></span>
-<span id="L445"><span class="lineNum">     445</span>      [<span class="tlaGBC" title="Branch 0 was taken 80 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 8 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 79 times"> + </span>]:<span class="tlaGNC">         167 :       !m_fs-&gt;fileInfo(m_proxy.mapToSource(index)).isFile()) {</span></span>
-<span id="L446"><span class="lineNum">     446</span>                 :<span class="tlaGNC">           8 :     return {};</span></span>
+<span id="L445"><span class="lineNum">     445</span>      [<span class="tlaGBC" title="Branch 0 was taken 80 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 6 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 79 times"> + </span>]:<span class="tlaGNC">         165 :       !m_fs-&gt;fileInfo(m_proxy.mapToSource(index)).isFile()) {</span></span>
+<span id="L446"><span class="lineNum">     446</span>                 :<span class="tlaGNC">           6 :     return {};</span></span>
 <span id="L447"><span class="lineNum">     447</span>                 :             :   }</span>
 <span id="L448"><span class="lineNum">     448</span>                 :<span class="tlaGNC">          79 :   QString filePath = m_fs-&gt;filePath(m_proxy.mapToSource(index));</span></span>
 <span id="L449"><span class="lineNum">     449</span>         [<span class="tlaGBC" title="Branch 0 was taken 71 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 8 times"> + </span>]:<span class="tlaGNC">          79 :   if (forPass) {</span></span>
@@ -546,12 +546,12 @@
 <span id="L453"><span class="lineNum">     453</span>                 :             :   return filePath;</span>
 <span id="L454"><span class="lineNum">     454</span>                 :             : }</span>
 <span id="L455"><span class="lineNum">     455</span>                 :             : </span>
-<span id="L456"><span class="lineNum">     456</span>                 :<span class="tlaGNC">          12 : auto StoreTree::currentFile(bool forPass) const -&gt; QString {</span></span>
-<span id="L457"><span class="lineNum">     457</span>                 :<span class="tlaGNC">          12 :   return fileFor(m_view-&gt;currentIndex(), forPass);</span></span>
+<span id="L456"><span class="lineNum">     456</span>                 :<span class="tlaGNC">          10 : auto StoreTree::currentFile(bool forPass) const -&gt; QString {</span></span>
+<span id="L457"><span class="lineNum">     457</span>                 :<span class="tlaGNC">          10 :   return fileFor(m_view-&gt;currentIndex(), forPass);</span></span>
 <span id="L458"><span class="lineNum">     458</span>                 :             : }</span>
 <span id="L459"><span class="lineNum">     459</span>                 :             : </span>
-<span id="L460"><span class="lineNum">     460</span>                 :<span class="tlaGNC">         115 : auto StoreTree::fileInfo(const QModelIndex &amp;index) const -&gt; QFileInfo {</span></span>
-<span id="L461"><span class="lineNum">     461</span>                 :<span class="tlaGNC">         115 :   return m_fs-&gt;fileInfo(m_proxy.mapToSource(index));</span></span>
+<span id="L460"><span class="lineNum">     460</span>                 :<span class="tlaGNC">         114 : auto StoreTree::fileInfo(const QModelIndex &amp;index) const -&gt; QFileInfo {</span></span>
+<span id="L461"><span class="lineNum">     461</span>                 :<span class="tlaGNC">         114 :   return m_fs-&gt;fileInfo(m_proxy.mapToSource(index));</span></span>
 <span id="L462"><span class="lineNum">     462</span>                 :             : }</span>
 <span id="L463"><span class="lineNum">     463</span>                 :             : </span>
 <span id="L464"><span class="lineNum">     464</span>                 :<span class="tlaGNC">         233 : auto StoreTree::indexFor(const QString &amp;path) const -&gt; QModelIndex {</span></span>
@@ -564,8 +564,8 @@
 <span id="L471"><span class="lineNum">     471</span>                 :<span class="tlaGNC">         233 :   return shown;</span></span>
 <span id="L472"><span class="lineNum">     472</span>                 :             : }</span>
 <span id="L473"><span class="lineNum">     473</span>                 :             : </span>
-<span id="L474"><span class="lineNum">     474</span>                 :<span class="tlaGNC">          33 : auto StoreTree::rootIndex() -&gt; QModelIndex {</span></span>
-<span id="L475"><span class="lineNum">     475</span>                 :<span class="tlaGNC">          33 :   return m_proxy.rootIndexFor(m_store);</span></span>
+<span id="L474"><span class="lineNum">     474</span>                 :<span class="tlaGNC">          34 : auto StoreTree::rootIndex() -&gt; QModelIndex {</span></span>
+<span id="L475"><span class="lineNum">     475</span>                 :<span class="tlaGNC">          34 :   return m_proxy.rootIndexFor(m_store);</span></span>
 <span id="L476"><span class="lineNum">     476</span>                 :             : }</span>
 <span id="L477"><span class="lineNum">     477</span>                 :             : </span>
 <span id="L478"><span class="lineNum">     478</span>                 :<span class="tlaUNC">           0 : auto StoreTree::currentIndex() const -&gt; QModelIndex {</span></span>

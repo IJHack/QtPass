@@ -52,7 +52,7 @@ var searchData=
   ['flagtostring_49',['flagToString',['../struct_profile.html#a5e7cc4f12dbd6e0e51a0ef93f9c37e7d',1,'Profile']]],
   ['flashtext_50',['flashText',['../class_main_window.html#aae7cd7af04cedf4a17ede44bffafec89',1,'MainWindow']]],
   ['focusinput_51',['focusInput',['../class_main_window.html#a6ba35e7bf11ebd5236990a00daa079d7',1,'MainWindow']]],
-  ['folder_52',['folder',['../struct_gpg_id_generation_1_1_header.html#a92343e0f9fe1c93c04c474defcc2829b',1,'GpgIdGeneration::Header::folder'],['../struct_imitate_pass_1_1_moved_reencrypt.html#a4cc5b0e9fbd384d7665bb4ee0b3511b0',1,'ImitatePass::MovedReencrypt::folder'],['../struct_imitate_pass_1_1_uncommitted_gpg_id.html#a5e7f216abca2472339985a00897495d2',1,'ImitatePass::UncommittedGpgId::folder']]],
+  ['folder_52',['folder',['../struct_gpg_id_generation_1_1_header.html#a92343e0f9fe1c93c04c474defcc2829b',1,'GpgIdGeneration::Header::folder'],['../struct_imitate_pass_1_1_pending_move.html#a3bcecc1e22f5b9d47f20c887f201b508',1,'ImitatePass::PendingMove::folder'],['../struct_imitate_pass_1_1_moved_reencrypt.html#a4cc5b0e9fbd384d7665bb4ee0b3511b0',1,'ImitatePass::MovedReencrypt::folder'],['../struct_imitate_pass_1_1_uncommitted_gpg_id.html#a5e7f216abca2472339985a00897495d2',1,'ImitatePass::UncommittedGpgId::folder']]],
   ['folderof_53',['folderOf',['../class_gpg_id_generation.html#a8400be9a8caa988172707186e9f457d4',1,'GpgIdGeneration']]],
   ['followactiveprofile_54',['followActiveProfile',['../class_config_dialog.html#ab3751f42ebb07cd299f6ad494ea21c55',1,'ConfigDialog']]],
   ['forgetifsaved_55',['forgetIfSaved',['../class_clipboard_manager.html#a764964ed0180589399caa5b03504283c',1,'ClipboardManager']]],

@@ -1,5 +1,8 @@
 var NAVTREEINDEX7 =
 {
+"functions_vars_l.html":[3,3,2,11],
+"functions_vars_m.html":[3,3,2,12],
+"functions_vars_n.html":[3,3,2,13],
 "functions_vars_o.html":[3,3,2,14],
 "functions_vars_p.html":[3,3,2,15],
 "functions_vars_q.html":[3,3,2,16],
@@ -246,8 +249,5 @@ var NAVTREEINDEX7 =
 "settingsconstants_8h_source.html":[4,0,1,88],
 "settingsserializer_8cpp.html":[4,0,1,89],
 "settingsserializer_8cpp_source.html":[4,0,1,89],
-"settingsserializer_8h.html":[4,0,1,90],
-"settingsserializer_8h_source.html":[4,0,1,90],
-"signalcolor_8h.html":[4,0,1,91],
-"signalcolor_8h_source.html":[4,0,1,91]
+"settingsserializer_8h.html":[4,0,1,90]
 };

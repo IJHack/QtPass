@@ -1,0 +1,16 @@
+<map id="ImitatePass::holdsAnotherEntry" name="ImitatePass::holdsAnotherEntry">
+<area shape="rect" id="Node000001" title="Whether a folder holds an entry that it did not hold earlier: what a moved folder must not,..." alt="" coords="5,24,197,68"/>
+<area shape="rect" id="Node000002" href="$class_imitate_pass.html#ad1b42cc0faedc16c78a512318c89d557" title="The entries in a folder, to know the folder again after a move." alt="" coords="245,32,435,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="197,43,232,46,226,46,197,48"/>
+<area shape="rect" id="Node000003" href="$class_imitate_pass.html#a8c757d0ad98e9808fca7b78bb82bf2b3" title="SHA&#45;256 of an entry&#39;s bytes, read as a regular file without following a link." alt="" coords="483,5,655,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="435,32,465,31,470,31,436,37"/>
+<area shape="rect" id="Node000007" href="$class_util.html#a96a37521700585a786166f0ae5be6d31" title="Regular files under dir whose name matches one of nameFilters, found by walking only real directories..." alt="" coords="486,57,653,85"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="435,54,473,60,467,60,435,59"/>
+<area shape="rect" id="Node000004" href="$class_util.html#ad9f5d96dee382e8f0bf1d8f03069f60b" title="readRegularFileUnder() for a file of the store at store, spelled under the store as configured or und..." alt="" coords="703,5,904,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="655,17,690,19,685,19,656,22"/>
+<area shape="rect" id="Node000005" href="$class_util.html#a2d4da86961fec8a5a3bbb6fedde00299" title="Whether path is absolute to the file system: as QDir::isAbsolutePath(), except that a name starting w..." alt="" coords="1193,5,1356,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="904,17,1180,19,1175,19,904,22"/>
+<area shape="rect" id="Node000006" href="$class_util.html#ab22e866d6db73831a0414056d34f6027" title="readRegularFile() for a file under root, with no link followed anywhere on the way down from it." alt="" coords="952,31,1145,58"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="904,27,939,33,933,33,904,32"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="1145,31,1175,30,1180,30,1145,36"/>
+</map>

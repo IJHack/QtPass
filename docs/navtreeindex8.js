@@ -1,5 +1,8 @@
 var NAVTREEINDEX8 =
 {
+"settingsserializer_8h_source.html":[4,0,1,90],
+"signalcolor_8h.html":[4,0,1,91],
+"signalcolor_8h_source.html":[4,0,1,91],
 "simpletransaction_8cpp.html":[4,0,1,92],
 "simpletransaction_8cpp.html#ac8b64f00258db4fec59578fddbe8ea69":[4,0,1,92,0],
 "simpletransaction_8cpp_source.html":[4,0,1,92],
@@ -140,11 +143,13 @@ var NAVTREEINDEX8 =
 "struct_imitate_pass_1_1_pending_insert.html#aabc2c7d1804c96e544e2c10d7d38856d":[1,0,0,3,2],
 "struct_imitate_pass_1_1_pending_insert.html#af5e2d28da0146d7d6a2fd8ed1bf78683":[1,0,0,3,1],
 "struct_imitate_pass_1_1_pending_move.html":[1,0,0,1],
-"struct_imitate_pass_1_1_pending_move.html#a2d31b186e51a677de5bbb685bc8ed259":[1,0,0,1,4],
+"struct_imitate_pass_1_1_pending_move.html#a2d31b186e51a677de5bbb685bc8ed259":[1,0,0,1,6],
+"struct_imitate_pass_1_1_pending_move.html#a3bcecc1e22f5b9d47f20c887f201b508":[1,0,0,1,2],
+"struct_imitate_pass_1_1_pending_move.html#a480eee8d217bf8728cadf08bdda99434":[1,0,0,1,1],
 "struct_imitate_pass_1_1_pending_move.html#aa0f8e48e4e9dba13a43698c191e232fb":[1,0,0,1,0],
-"struct_imitate_pass_1_1_pending_move.html#aae21844972c7a3dec073474296acbaca":[1,0,0,1,1],
-"struct_imitate_pass_1_1_pending_move.html#ab055bdbacc7e4e07641f97d460397a51":[1,0,0,1,2],
-"struct_imitate_pass_1_1_pending_move.html#ab37e6953543c6864bdd9326e3f8f4165":[1,0,0,1,3],
+"struct_imitate_pass_1_1_pending_move.html#aae21844972c7a3dec073474296acbaca":[1,0,0,1,3],
+"struct_imitate_pass_1_1_pending_move.html#ab055bdbacc7e4e07641f97d460397a51":[1,0,0,1,4],
+"struct_imitate_pass_1_1_pending_move.html#ab37e6953543c6864bdd9326e3f8f4165":[1,0,0,1,5],
 "struct_imitate_pass_1_1_previous_list.html":[1,0,0,6],
 "struct_imitate_pass_1_1_previous_list.html#a012012bb96c676d5327d901260ead492":[1,0,0,6,1],
 "struct_imitate_pass_1_1_previous_list.html#a397a7f826ae68d2c87149b85bf126d30":[1,0,0,6,2],
@@ -244,10 +249,5 @@ var NAVTREEINDEX8 =
 "struct_real_pass_1_1_link_commit.html":[1,0,5,0],
 "struct_real_pass_1_1_link_commit.html#ae0e83454b142149d3ce4971735ae4bbd":[1,0,5,0,1],
 "struct_real_pass_1_1_link_commit.html#ae7cbd97a14853c0e5af92617181d3151":[1,0,5,0,2],
-"struct_real_pass_1_1_link_commit.html#afc079a677428cbf782efa67e44c782c9":[1,0,5,0,0],
-"struct_real_pass_1_1_pass_move_target.html":[1,0,5,1],
-"struct_real_pass_1_1_pass_move_target.html#a2dd27473cbabda49499d5ed48c2dee8c":[1,0,5,1,1],
-"struct_real_pass_1_1_pass_move_target.html#a4a57993d5c3e435c2382e52cd4741d6a":[1,0,5,1,2],
-"struct_real_pass_1_1_pass_move_target.html#a68f9bf3e377c013711ba8553ec9f52aa":[1,0,5,1,0],
-"struct_real_pass_1_1_pass_move_target.html#ad54de709c4561dba831a2292b569c770":[1,0,5,1,3]
+"struct_real_pass_1_1_link_commit.html#afc079a677428cbf782efa67e44c782c9":[1,0,5,0,0]
 };
