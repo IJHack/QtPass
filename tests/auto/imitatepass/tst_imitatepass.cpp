@@ -747,6 +747,9 @@ private Q_SLOTS:
   void skippedGpgIdFailsClosedWhenTheRecordIsUnreadable();
   void aRemovedOrLinkedFolderListIsRefusedWhenSigning();
   void aListNeverUsedHereIsMissedOnceRemoved();
+  void whatIsMovedOrRunOverIsNotSavedHere_data();
+  void whatIsMovedOrRunOverIsNotSavedHere();
+  void aFolderWithoutItsListIsNotMovedOrCopied();
   void aRemovedFolderListFallsBackToTheParentWithoutSigning();
   void removeLinkedFolderWithGitUnlinksAndForgets();
   void gitInitAndPullRunThroughTheExecutor();
@@ -6043,8 +6046,8 @@ void tst_imitatepass::aListNeverUsedHereIsMissedOnceRemoved() {
              top);
   }
 
-  // Users saved for the lower folder re-encrypts what is in it: saved here,
-  // so the list above is missed as well.
+  // Users saved for the lower folder re-encrypts what is in it. That does
+  // not make the entry one saved here; the list above is missed as well.
   QVERIFY(root.mkpath(QStringLiteral("users/ci")));
   QVERIFY(list(QStringLiteral("users/")));
   QVERIFY(list(QStringLiteral("users/ci/")));
@@ -6054,7 +6057,9 @@ void tst_imitatepass::aListNeverUsedHereIsMissedOnceRemoved() {
     pass.Init(store + QStringLiteral("users/ci/"), {user(kSigner)});
     QVERIFY(endSpy.count() > 0 || endSpy.wait(15000));
   }
-  QTRY_VERIFY(EntryRecord::known(root.filePath("users/ci/e.gpg")));
+  QCOMPARE(GpgIdGeneration::seen(root.filePath("users/.gpg-id")),
+           std::optional<bool>(true));
+  QVERIFY(!EntryRecord::known(root.filePath("users/ci/e.gpg")));
   QVERIFY(unlist(QStringLiteral("users/")));
   QVERIFY2(refused(QStringLiteral("users/attack"), false,
                    QStringLiteral("users/.gpg-id")),
@@ -6068,7 +6073,8 @@ void tst_imitatepass::aListNeverUsedHereIsMissedOnceRemoved() {
   QVERIFY(write(QStringLiteral("team/e.gpg"), "not really encrypted"));
   QVERIFY(write(QStringLiteral("team/deep/e.gpg"), "not really encrypted"));
   pass.Move(root.filePath("team"), root.filePath("crew"), false);
-  QTRY_VERIFY(EntryRecord::known(root.filePath("crew/deep/e.gpg")));
+  QVERIFY(QFile::exists(root.filePath("crew/deep/e.gpg")));
+  QVERIFY(!EntryRecord::known(root.filePath("crew/deep/e.gpg")));
   QVERIFY(unlist(QStringLiteral("crew/deep/")));
   QVERIFY2(refused(QStringLiteral("crew/deep/new"), false,
                    QStringLiteral("crew/deep/.gpg-id")),
@@ -6087,6 +6093,368 @@ void tst_imitatepass::aListNeverUsedHereIsMissedOnceRemoved() {
   QCOMPARE(
       GpgIdGeneration::seen(root.filePath(QStringLiteral("unsigned/.gpg-id"))),
       std::optional<bool>(false));
+#endif
+}
+
+/** @brief Without Git, and with. */
+void tst_imitatepass::whatIsMovedOrRunOverIsNotSavedHere_data() {
+  QTest::addColumn<bool>("useGit");
+  QTest::newRow("without Git") << false;
+  QTest::newRow("with Git") << true;
+}
+
+/**
+ * @brief An entry someone else put in the store does not count as saved
+ *        here for being renamed, moved, copied or re-encrypted from this
+ *        device, alone or in a folder with entries that do. Those keep
+ *        counting where they go, but not in a folder that holds only
+ *        entries never seen here: one of them would vouch for all. A path
+ *        that was moved away from or deleted counts no more.
+ */
+void tst_imitatepass::whatIsMovedOrRunOverIsNotSavedHere() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QFETCH(const bool, useGit);
+  const QString git = QStandardPaths::findExecutable(QStringLiteral("git"));
+  if (useGit && git.isEmpty()) {
+    QSKIP("git not found");
+  }
+  QTemporaryDir storeDir;
+  QTemporaryDir tools;
+  QVERIFY(storeDir.isValid() && tools.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  const QDir root(storeDir.path());
+  const QString store = root.path() + QLatin1Char('/');
+  const auto at = [&root](const char *name) {
+    return root.filePath(QLatin1String(name));
+  };
+  const auto known = [&at](const char *name) {
+    return EntryRecord::known(at(name));
+  };
+  const auto write = [&](const char *name, const QByteArray &bytes) {
+    QFile f(at(name));
+    return root.mkpath(QFileInfo(f).absolutePath()) &&
+           f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  QVERIFY(write(".gpg-id", kSigner.toLatin1() + '\n'));
+  QVERIFY(write(".gpg-id.sig", "sig"));
+  const QString fakeGpg =
+      writeSigningGpg(tools.path(), tools.filePath("gpg-argv.log"));
+  QVERIFY(!fakeGpg.isEmpty());
+  AppSettings s = settingsFor(storeDir.path(), fakeGpg);
+  s.passSigningKey = kSigner;
+  if (useGit) {
+    QVERIFY(commitStoreToRealGit(git, storeDir.path()));
+    s.useGit = true;
+    // Git itself, but a commit says that it began and waits while told to.
+    s.gitExecutable = writeScriptedGit(
+        tools.path(), tools.filePath(QStringLiteral("git.log")),
+        QStringLiteral("*)\n"
+                       "  n=0\n"
+                       "  case \" $* \" in *' commit '*)\n"
+                       "    while [ -e '%1/hold' ] && [ $n -lt 300 ]; do\n"
+                       "      : > '%1/began'; sleep 0.1; n=$((n + 1))\n"
+                       "    done;;\n"
+                       "  esac\n"
+                       "  exec '%2' \"$@\";;")
+            .arg(tools.path(), git));
+    QVERIFY(!s.gitExecutable.isEmpty());
+  }
+  ImitatePass pass;
+  pass.init(s);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+  const auto save = [&](const char *name) {
+    insertSpy.clear();
+    pass.Insert(store + QLatin1String(name), QStringLiteral("secret\n"), false);
+    return insertSpy.count() > 0 || insertSpy.wait(15000);
+  };
+  // What a pull brings; git mv and git rm only take what is committed.
+  const auto pulled = [&](const char *name) {
+    const QString file = QLatin1String(name);
+    return write(name, QByteArrayLiteral("not really encrypted ") + name) &&
+           (!useGit ||
+            (QProcess::execute(git, {"-C", root.path(), "add", "-f", file}) ==
+                 0 &&
+             QProcess::execute(git, {"-C", root.path(), "commit", "-q", "-m",
+                                     "pulled", "--", file}) == 0));
+  };
+  const auto move = [&](const char *from, const char *to, bool force = false) {
+    QSignalSpy done(&pass, &Pass::finishedMove);
+    pass.Move(at(from), at(to), force);
+    return !useGit || done.count() > 0 || done.wait(15000);
+  };
+  const auto copy = [&](const char *from, const char *to) {
+    QSignalSpy done(&pass, &ImitatePass::endReencryptPath);
+    pass.Copy(at(from), at(to), false);
+    return done.count() > 0 || done.wait(15000);
+  };
+  const auto remove = [&](const char *name, bool folder) {
+    QSignalSpy done(&pass, &Pass::finishedRemove);
+    pass.Remove(QLatin1Char('/') + QLatin1String(name), folder);
+    return !useGit || done.count() > 0 || done.wait(15000);
+  };
+
+  QVERIFY(root.mkpath(QStringLiteral("web")));
+  QVERIFY(save("web/own") && save("web/more"));
+  QVERIFY(known("web/own.gpg"));
+  QVERIFY(pulled("web/admins/root-pw.gpg"));
+  QVERIFY(!known("web/admins/root-pw.gpg"));
+
+  // The folder renamed, and back: own entries count, the other does not.
+  QVERIFY(move("web", "websites"));
+  QTRY_VERIFY(known("websites/own.gpg"));
+  QVERIFY(!known("websites/admins/root-pw.gpg"));
+  QVERIFY(move("websites", "web"));
+  QTRY_VERIFY(known("web/own.gpg"));
+  QVERIFY(!known("web/admins/root-pw.gpg"));
+  QVERIFY(pulled("websites/own.gpg"));
+  QVERIFY2(!known("websites/own.gpg"), "put back under the old name");
+
+  // Renamed or copied alone.
+  QVERIFY(move("web/admins/root-pw.gpg", "web/admins/pw.gpg"));
+  QTRY_VERIFY(QFile::exists(at("web/admins/pw.gpg")));
+  QVERIFY(!known("web/admins/pw.gpg"));
+  QVERIFY(copy("web/admins/pw.gpg", "web/admins/copy.gpg"));
+  QVERIFY(QFile::exists(at("web/admins/copy.gpg")));
+  QVERIFY(!known("web/admins/copy.gpg"));
+  QVERIFY(copy("web/own.gpg", "web/own2.gpg"));
+  QVERIFY(known("web/own.gpg") && known("web/own2.gpg"));
+
+  // An own entry does not vouch for a folder of entries never seen here.
+  QVERIFY(copy("web/own.gpg", "web/admins/own.gpg"));
+  QVERIFY(QFile::exists(at("web/admins/own.gpg")));
+  QVERIFY(!known("web/admins/own.gpg"));
+  QVERIFY(move("web/more.gpg", "web/admins/more.gpg"));
+  QTRY_VERIFY(QFile::exists(at("web/admins/more.gpg")));
+  QVERIFY(!known("web/admins/more.gpg"));
+  // One that is empty says nothing.
+  QVERIFY(root.mkpath(QStringLiteral("fresh")));
+  QVERIFY(move("web/own2.gpg", "fresh/own2.gpg"));
+  QTRY_VERIFY(known("fresh/own2.gpg"));
+
+  // Renamed where it is the only one known: the folder was known by it.
+  QVERIFY(root.mkpath(QStringLiteral("mix")));
+  QVERIFY(save("mix/mine") && pulled("mix/theirs.gpg"));
+  QVERIFY(move("mix/mine.gpg", "mix/renamed.gpg"));
+  QTRY_VERIFY(known("mix/renamed.gpg"));
+  QVERIFY(!known("mix/theirs.gpg"));
+
+  // Re-encrypted under the same list.
+  {
+    QSignalSpy done(&pass, &ImitatePass::endReencryptPath);
+    pass.reencryptPath(root.path());
+    QVERIFY(done.count() > 0 || done.wait(15000));
+  }
+  QVERIFY(known("web/own.gpg"));
+  QVERIFY(!known("web/admins/pw.gpg"));
+
+  // In place of an own entry, with the user's yes to replacing it.
+  QVERIFY(move("web/admins/pw.gpg", "web/own.gpg", true));
+  QTRY_VERIFY(!known("web/own.gpg"));
+  QVERIFY(QFile::exists(at("web/own.gpg")));
+
+  // Nothing moved: still known.
+  criticalSpy.clear();
+  QVERIFY(save("top"));
+  pass.Move(at("top.gpg"), at("fresh/own2.gpg"), false);
+  QCOMPARE(criticalSpy.count(), 1);
+  QVERIFY(known("top.gpg") && known("fresh/own2.gpg"));
+
+  // Deleted, alone or with its folder, and put back by someone else.
+  QVERIFY(remove("top", false));
+  QVERIFY(!QFile::exists(at("top.gpg")));
+  QVERIFY(remove("fresh", true));
+  QVERIFY(!QFile::exists(at("fresh/own2.gpg")));
+  QVERIFY(pulled("top.gpg") && pulled("fresh/own2.gpg"));
+  QVERIFY(!known("top.gpg"));
+  QVERIFY(!known("fresh/own2.gpg"));
+
+  // Through Git a save may still wait its turn when the next step is asked
+  // for: it counts for that step all the same.
+  if (useGit) {
+    pass.Insert(store + QStringLiteral("fresh/late"), QStringLiteral("s\n"),
+                false);
+    QVERIFY(remove("fresh", true));
+    QVERIFY(!QFile::exists(at("fresh/late.gpg")));
+    QVERIFY2(!known("fresh/late.gpg"), "saved, then deleted with its folder");
+    pass.Insert(store + QStringLiteral("top"), QStringLiteral("s\n"), true);
+    QVERIFY(move("top.gpg", "renamed.gpg"));
+    QTRY_VERIFY(known("renamed.gpg"));
+    QVERIFY(!known("top.gpg"));
+
+    // A new entry and then its folder moved: the folder is that one still.
+    QVERIFY(root.mkpath(QStringLiteral("late")));
+    QVERIFY(save("late/old"));
+    criticalSpy.clear();
+    pass.Insert(store + QStringLiteral("late/new"), QStringLiteral("s\n"),
+                false);
+    QVERIFY(move("late", "later"));
+    QTRY_VERIFY(known("later/old.gpg") && known("later/new.gpg"));
+    QVERIFY(criticalSpy.isEmpty());
+
+    // Two moves into one empty folder: the first brings an entry never seen
+    // here, so the second's does not vouch for the folder.
+    QVERIFY(root.mkpath(QStringLiteral("both")));
+    QVERIFY(save("own") && pulled("other.gpg"));
+    {
+      QSignalSpy done(&pass, &Pass::finishedMove);
+      pass.Move(at("other.gpg"), at("both/other.gpg"), false);
+      pass.Move(at("own.gpg"), at("both/own.gpg"), false);
+      QTRY_COMPARE_WITH_TIMEOUT(done.count(), 2, 15000);
+    }
+    QVERIFY(QFile::exists(at("both/own.gpg")));
+    QVERIFY(!known("both/other.gpg") && !known("both/own.gpg"));
+
+    // No copy of such an entry over one that is being moved, nor to where
+    // it goes, or into a folder that is: also not once git mv has run and
+    // only the commit is left.
+    QVERIFY(root.mkpath(QStringLiteral("dir")));
+    QVERIFY(save("mine") && save("dir/in"));
+    const auto refused = [&] {
+      return criticalSpy.count() == 1 &&
+             criticalSpy.first().at(1).toString().contains(
+                 QStringLiteral("still being moved"));
+    };
+    const auto refusedCopy = [&](const char *to) {
+      criticalSpy.clear();
+      pass.Copy(at("both/other.gpg"), at(to), true);
+      return refused();
+    };
+    // Nor is the folder it goes to deleted: what is on its way there would
+    // stay on the record.
+    QVERIFY(root.mkpath(QStringLiteral("goal")));
+    QVERIFY(save("goal/there") && save("goes"));
+    const auto refusedRemoval = [&](const char *folder) {
+      criticalSpy.clear();
+      pass.Remove(QLatin1String(folder), true);
+      return refused();
+    };
+    {
+      QFile hold(tools.filePath(QStringLiteral("hold")));
+      QVERIFY(hold.open(QIODevice::WriteOnly));
+      hold.close();
+      QSignalSpy done(&pass, &Pass::finishedMove);
+      pass.Move(at("mine.gpg"), at("mine2.gpg"), false);
+      pass.Move(at("dir"), at("dir2"), false);
+      QVERIFY(refusedCopy("mine.gpg") && refusedCopy("mine2.gpg"));
+      QVERIFY(refusedCopy("dir/new.gpg"));
+      pass.Move(at("goes.gpg"), at("goal/goes.gpg"), false);
+      QVERIFY(refusedRemoval("goal") && refusedRemoval("dir"));
+      // The commit starts once what git mv said has been taken in.
+      QTRY_VERIFY_WITH_TIMEOUT(
+          QFile::exists(tools.filePath(QStringLiteral("began"))), 15000);
+      QVERIFY(QFile::exists(at("mine2.gpg")));
+      QCOMPARE(done.count(), 0);
+      QVERIFY(refusedCopy("mine.gpg") && refusedCopy("mine2.gpg"));
+      QVERIFY(hold.remove());
+      QTRY_COMPARE_WITH_TIMEOUT(done.count(), 3, 15000);
+    }
+    QVERIFY(known("mine2.gpg") && known("dir2/in.gpg"));
+    QVERIFY(known("goal/there.gpg") && known("goal/goes.gpg"));
+    QVERIFY(remove("goal", true));
+    QVERIFY(!known("goal/there.gpg") && !known("goal/goes.gpg"));
+    // Once it has settled the name is free.
+    criticalSpy.clear();
+    pass.Copy(at("both/other.gpg"), at("mine.gpg"), false);
+    QVERIFY(criticalSpy.isEmpty() && QFile::exists(at("mine.gpg")));
+    QVERIFY(!known("mine.gpg"));
+  }
+#endif
+}
+
+/**
+ * @brief A folder whose signed list is gone is not moved or renamed, nor is
+ *        a folder it is in or an entry in it, and that entry is not copied:
+ *        under another name nothing would tell that a list is missing, and
+ *        the next save there went to the parent's readers. Without a signing
+ *        key the parent's list applies and the move goes ahead.
+ */
+void tst_imitatepass::aFolderWithoutItsListIsNotMovedOrCopied() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  QTemporaryDir storeDir;
+  QTemporaryDir tools;
+  QVERIFY(storeDir.isValid() && tools.isValid());
+  QVERIFY(populateStore(storeDir.path(), 0));
+  const QDir root(storeDir.path());
+  const auto write = [&root](const QString &name, const QByteArray &bytes) {
+    QFile f(root.filePath(name));
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  QVERIFY(root.mkpath(QStringLiteral("ops/.old/ci")));
+  QVERIFY(root.mkpath(QStringLiteral("ops/aws")));
+  for (const char *folder : {"", "ops/.old/ci/", "ops/aws/"}) {
+    const QString list = QLatin1String(folder) + QStringLiteral(".gpg-id");
+    QVERIFY(write(list, kSigner.toLatin1() + '\n'));
+    QVERIFY(write(list + QStringLiteral(".sig"), "sig"));
+  }
+  QVERIFY(write(QStringLiteral("ops/aws/key.gpg"), "not really encrypted"));
+  QVERIFY(write(QStringLiteral("ops/.old/ci/k.gpg"), "not really encrypted"));
+  const QString fakeGpg =
+      writeSigningGpg(tools.path(), tools.filePath("gpg-argv.log"));
+  QVERIFY(!fakeGpg.isEmpty());
+  AppSettings s = settingsFor(storeDir.path(), fakeGpg);
+  s.passSigningKey = kSigner;
+  ImitatePass pass;
+  pass.init(s);
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QString note;
+  QVERIFY(
+      GpgIdGeneration::noteSeen({root.filePath("ops/.old/ci/.gpg-id")}, &note));
+
+  const auto refused = [&](const QString &from, const QString &to, bool copy,
+                           const QString &missing) {
+    criticalSpy.clear();
+    if (copy) {
+      pass.Copy(root.filePath(from), root.filePath(to), false);
+    } else {
+      pass.Move(root.filePath(from), root.filePath(to), false);
+    }
+    return criticalSpy.count() == 1 &&
+           criticalSpy.first().at(0).toString() ==
+               QStringLiteral("Recipient list missing") &&
+           criticalSpy.first().at(1).toString().contains(
+               QDir::toNativeSeparators(root.filePath(missing))) &&
+           QFileInfo::exists(root.filePath(from)) &&
+           !QFileInfo::exists(root.filePath(to));
+  };
+  const QString list = QStringLiteral("ops/aws/.gpg-id");
+  const QString key = QStringLiteral("ops/aws/key.gpg");
+  QVERIFY(QFile::remove(root.filePath(list)));
+  QVERIFY(refused("ops/aws", "ops/amazon", false, list));
+  QVERIFY(refused("ops", "operations", false, list));
+  QVERIFY(refused(key, "key.gpg", false, list));
+  QVERIFY(refused(key, "key.gpg", true, list));
+  // Also when the folder holds no entry yet: the next one saved there would
+  // go to the parent's readers.
+  QVERIFY(QFile::rename(root.filePath(key), root.filePath("aside")));
+  QVERIFY(refused("ops", "operations", false, list));
+  QVERIFY(QFile::rename(root.filePath("aside"), root.filePath(key)));
+  // Nor does anything go in there, where it could not be saved over nor
+  // moved out again.
+  QVERIFY(write(QStringLiteral("top.gpg"), "not really encrypted"));
+  QVERIFY(refused("top.gpg", "ops/aws/top.gpg", false, list));
+  QVERIFY(refused("top.gpg", "ops/aws/top.gpg", true, list));
+  // Its own list back, one in a hidden folder gone.
+  QVERIFY(write(list, kSigner.toLatin1() + '\n'));
+  QVERIFY(QFile::remove(root.filePath("ops/.old/ci/.gpg-id")));
+  QVERIFY(refused("ops", "operations", false, "ops/.old/ci/.gpg-id"));
+  QVERIFY(QFile::remove(root.filePath("ops/.old/ci/k.gpg")));
+  QVERIFY(refused("ops", "operations", false, "ops/.old/ci/.gpg-id"));
+  // That one is no reason to keep the folder beside it where it is.
+  criticalSpy.clear();
+  pass.Move(root.filePath("ops/aws"), root.filePath("ops/amazon"), false);
+  QVERIFY(criticalSpy.isEmpty());
+  QVERIFY(QFile::exists(root.filePath("ops/amazon/key.gpg")));
+
+  s.passSigningKey.clear();
+  pass.init(s);
+  pass.Move(root.filePath("ops"), root.filePath("operations"), false);
+  QVERIFY(criticalSpy.isEmpty());
+  QVERIFY(QFile::exists(root.filePath("operations/amazon/key.gpg")));
 #endif
 }
 

@@ -8,6 +8,7 @@
 #include "entryrecord.h"
 #include "gpgidgeneration.h"
 #include "qtpasslogging.h"
+#include "util.h"
 
 #include <QDir>
 #include <QFileInfo>
@@ -130,23 +131,25 @@ void collectEntries(const QString &dir, int limit, QStringList &found,
 }
 
 /**
- * @brief The entries @p path stands for: itself, or every `*.gpg` below it
- *        when it is a folder (collectEntries()).
- * @param path An entry or a folder.
- * @param limit At most this many.
- * @return Their absolute paths.
+ * @brief Whether an entry itself is at @p path: a regular file, no link.
+ * @param path Any path.
+ * @return true for a regular file.
  */
-auto entriesOf(const QString &path, int limit) -> QStringList {
+auto isEntry(const QString &path) -> bool {
   const QFileInfo info(path);
-  if (info.isSymLink()) {
-    return {};
-  }
-  if (!info.isDir()) {
-    return {info.absoluteFilePath()};
-  }
-  QStringList found;
-  collectEntries(path, limit, found);
-  return found;
+  return info.isFile() && !info.isSymLink() && !info.isJunction();
+}
+
+/**
+ * @brief Where an item of a snapshot is when the whole is at @p base.
+ * @param base The entry or folder.
+ * @param item One of its items.
+ * @return The item's path.
+ */
+auto placeOf(const QString &base, const EntryRecord::Snapshot::Item &item)
+    -> QString {
+  return item.relative.isEmpty() ? base
+                                 : base + QLatin1Char('/') + item.relative;
 }
 
 /**
@@ -216,19 +219,105 @@ auto EntryRecord::anyKnown(const QStringList &entryFiles) -> bool {
                                });
 }
 
-void EntryRecord::remember(const QStringList &paths) {
-  QStringList entries;
-  for (const QString &path : paths) {
-    entries << entriesOf(path, kMaxSeeded);
+void EntryRecord::remember(const QStringList &entryFiles) {
+  QStringList keys;
+  for (const QString &entryFile : entryFiles) {
+    if (isEntry(entryFile)) {
+      keys << GpgIdGeneration::key(entryFile);
+    }
   }
-  if (entries.isEmpty()) {
+  if (keys.isEmpty()) {
     return;
   }
-  update([&entries](Record &record) {
-    for (const QString &entry : std::as_const(entries)) {
-      record.entries.insert(GpgIdGeneration::key(entry), 1);
+  update([&keys](Record &record) {
+    for (const QString &key : std::as_const(keys)) {
+      record.entries.insert(key, 1);
     }
     return true;
+  });
+}
+
+void EntryRecord::Snapshot::update(const QString &entryFile, bool isKnown) {
+  const QString file = QDir::cleanPath(entryFile);
+  const QString below = path + QLatin1Char('/');
+  if (path.isEmpty() || (file != path && !file.startsWith(below))) {
+    return;
+  }
+  const QString name = file == path ? QString() : file.mid(below.size());
+  for (Item &item : items) {
+    if (item.relative == name) {
+      item.known = isKnown;
+      return;
+    }
+  }
+  items << Item{name, GpgIdGeneration::key(file), isKnown};
+}
+
+auto EntryRecord::snapshot(const QString &path) -> Snapshot {
+  Snapshot taken{QDir::cleanPath(path), {}};
+  const QFileInfo info(taken.path);
+  if (isEntry(taken.path)) {
+    taken.items << Snapshot::Item{{}, GpgIdGeneration::key(taken.path)};
+  } else if (info.isDir() && !info.isSymLink() && !info.isJunction()) {
+    const QDir base(taken.path);
+    const QStringList files =
+        Util::regularFilesUnder(taken.path, {QStringLiteral("*.gpg")}, nullptr,
+                                Util::HiddenEntries::FilesAndFolders);
+    for (const QString &file : files) {
+      taken.items << Snapshot::Item{base.relativeFilePath(file),
+                                    GpgIdGeneration::key(file)};
+    }
+  }
+  if (taken.items.isEmpty()) {
+    return taken;
+  }
+  QLockFile lock(recordFile() + QStringLiteral(".lock"));
+  if (!lock.tryLock(kLockTimeoutMs)) {
+    return taken;
+  }
+  if (const std::optional<Record> record = load()) {
+    for (Snapshot::Item &item : taken.items) {
+      item.known = record->entries.contains(item.key);
+    }
+  }
+  return taken;
+}
+
+void EntryRecord::settle(const Snapshot &before, const QString &to,
+                         bool carry) {
+  QSet<QString> known;
+  QSet<QString> forgotten;
+  for (const Snapshot::Item &item : before.items) {
+    if (const QString place = placeOf(to, item);
+        !to.isEmpty() && isEntry(place)) {
+      (carry && item.known ? known : forgotten)
+          .insert(GpgIdGeneration::key(place));
+    }
+    const QString old = placeOf(before.path, item);
+    if (!isEntry(old) || GpgIdGeneration::key(old) != item.key) {
+      forgotten.insert(item.key);
+    }
+  }
+  // A rename in case only may leave an entry its key.
+  forgotten.subtract(known);
+  if (known.isEmpty() && forgotten.isEmpty()) {
+    return;
+  }
+  update([&known, &forgotten](Record &record) {
+    bool changed = false;
+    for (const QString &key : std::as_const(forgotten)) {
+      if (record.entries.contains(key)) {
+        record.entries.remove(key);
+        changed = true;
+      }
+    }
+    for (const QString &key : std::as_const(known)) {
+      if (!record.entries.contains(key)) {
+        record.entries.insert(key, 1);
+        changed = true;
+      }
+    }
+    return changed;
   });
 }
 

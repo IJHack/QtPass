@@ -8,6 +8,7 @@
 #ifndef SRC_IMITATEPASS_H_
 #define SRC_IMITATEPASS_H_
 
+#include "entryrecord.h"
 #include "gpgidsigner.h"
 #include "nativegrep.h"
 #include "pass.h"
@@ -799,9 +800,14 @@ private:
     /// For a folder: the entries in it when Move() was called
     /// (entriesBelow()), to know it again where it landed.
     QHash<QString, QByteArray> entries;
+    /// What was on the entry record of it when Move() was called.
+    EntryRecord::Snapshot known;
   };
   /// Moves through Git, in order, each settled when its PASS_MOVE ends.
   QQueue<PendingMove> m_pendingMoves;
+  /// What was on the entry record of what each removal through Git takes
+  /// away, in order, settled when its PASS_REMOVE ends.
+  QQueue<EntryRecord::Snapshot> m_pendingRemovals;
   /**
    * @brief The run a settled move still needs, with what the user moved.
    */
@@ -844,6 +850,16 @@ private:
    * @param move The move, as Move() recorded it.
    */
   void reencryptMoved(const PendingMove &move);
+  /**
+   * @brief Refuse to copy to or delete @p file while a move from or to
+   * there, or a folder around or in it, has not settled. The move would
+   * vouch for the copy, or the copy's state would be taken for that of what
+   * moved; and a removal would not know of what is still on its way there.
+   * @param file The path to write or delete.
+   * @param title The title of the message.
+   * @return true if refused (the user told).
+   */
+  auto refuseWhileMoving(const QString &file, const QString &title) -> bool;
   /**
    * @brief Refuse a move of @p src to @p destFile that touches what an
    * earlier move or a re-encryption still has to settle: moving it again
@@ -913,12 +929,45 @@ private:
    */
   auto placePendingInsert(int exitCode, QString *error) -> int;
   /**
-   * @brief Count what is at @p paths as saved from this device. With signed
-   * lists, the lists that apply to it are noted first (noteListsAt()); when
-   * they cannot be, nothing is remembered.
-   * @param paths Entries, or folders this device moved.
+   * @brief With signed lists, note those that apply at @p paths
+   * (noteListsAt()): what counts as saved here relies on them.
+   * @param paths Entries and folders this device wrote, moved or copied.
+   * @return false when they could not be noted, which is logged: nothing
+   * there is to count as saved here then.
    */
-  void rememberSaved(const QStringList &paths);
+  auto noteLists(const QStringList &paths) -> bool;
+  /**
+   * @brief Whether a folder between @p path and the recipient list it takes
+   * holds entries, in it or below it, none of which this device saved or
+   * found when it first opened the store: one that may have been renamed
+   * past its own list.
+   * @param path An entry or folder, there or not. It does not count itself.
+   * @param moved What was moved or copied to @p path, if anything: a folder
+   * it was in before is passed over. If it was known, so was that folder; if
+   * not, there is nothing to carry (EntryRecord::settle()).
+   * @return false also when every such folder is empty.
+   */
+  auto inUnseenFolder(const QString &path,
+                      const EntryRecord::Snapshot &moved = {}) const -> bool;
+  /**
+   * @brief Tell the moves and removals still waiting for Git that this
+   * device saved an entry: they looked at it when they were asked for, and
+   * take what is there when their turn comes. None of them has begun: a
+   * save is placed before what was asked for after it, and after what was
+   * asked for before it has settled.
+   * @param file The entry, written and settled on the entry record.
+   */
+  void tellQueuedOf(const QString &file);
+  /**
+   * @brief Refuse to move or copy @p src while it, or a folder in it, has
+   * lost its signed recipient list: under another name nothing would tell
+   * that one is missing. Nor into a folder that lost its own: nothing can
+   * be saved there, and it could not be moved out again.
+   * @param src The entry or folder.
+   * @param dest The path it is to have.
+   * @return true when refused; critical() was emitted.
+   */
+  auto refuseMissingLists(const QString &src, const QString &dest) -> bool;
 
   /**
    * @brief Outcome of one reencryptPath() run; filled on the worker thread and

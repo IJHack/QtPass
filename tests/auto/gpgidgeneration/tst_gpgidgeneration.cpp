@@ -37,6 +37,7 @@ class tst_gpgidgeneration : public QObject {
 private slots:
   void initTestCase() { isolateTestSettings(); }
   void entryRecordSeedsOnceAndRemembersWrites();
+  void theRecordFollowsAMoveACopyAndARemoval();
   void entryRecordSeedsAStoreRootThatIsALink();
   void entryRecordDoesNotRetryAFailedSeed();
   void noteSeenMarksAListWithoutAcceptingIt();
@@ -73,6 +74,29 @@ private slots:
  *        generation line with one folder line is that header, anything else
  *        under our name is not a list to trust.
  */
+namespace {
+/**
+ * @brief Write a file, replacing what is there.
+ * @param path The file.
+ * @param bytes What it is to hold.
+ * @return Whether all of it was written.
+ */
+auto writeFile(const QString &path, const QByteArray &bytes) -> bool {
+  QFile f(path);
+  return f.open(QIODevice::WriteOnly | QIODevice::Truncate) &&
+         f.write(bytes) == bytes.size();
+}
+/**
+ * @brief Read a file.
+ * @param path The file.
+ * @return Its bytes; none when it cannot be read.
+ */
+auto readFile(const QString &path) -> QByteArray {
+  QFile f(path);
+  return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+}
+} // namespace
+
 /**
  * @brief EntryRecord takes a store's entries once, when first seen, and
  *        after that only what this device writes: an entry that appears
@@ -117,8 +141,12 @@ void tst_gpgidgeneration::entryRecordSeedsOnceAndRemembersWrites() {
   QVERIFY(EntryRecord::known(moved));
   QVERIFY(root.mkpath(QStringLiteral("copied")));
   QVERIFY(touch(QStringLiteral("copied/a.gpg")));
-  EntryRecord::remember({root.filePath(QStringLiteral("copied"))});
-  QVERIFY(EntryRecord::known(root.filePath(QStringLiteral("copied/a.gpg"))));
+  // Only an entry: a folder does not vouch for what is in it.
+  EntryRecord::remember({root.filePath(QStringLiteral("copied")),
+                         root.filePath(QStringLiteral("copied/none.gpg"))});
+  QVERIFY(!EntryRecord::known(root.filePath(QStringLiteral("copied/a.gpg"))));
+  QVERIFY(
+      !EntryRecord::known(root.filePath(QStringLiteral("copied/none.gpg"))));
 
   QFile record(EntryRecord::recordFile());
   QVERIFY(record.open(QIODevice::ReadOnly));
@@ -132,6 +160,119 @@ void tst_gpgidgeneration::entryRecordSeedsOnceAndRemembersWrites() {
   record.write("not json");
   record.close();
   QVERIFY(!EntryRecord::known(moved));
+  QVERIFY(QFile::remove(EntryRecord::recordFile()));
+}
+
+/**
+ * @brief What was known of an entry goes where the entry goes, what was not
+ *        known stays unknown, and a path that was emptied is forgotten: also
+ *        when a link took the name, and for hidden entries and folders.
+ */
+void tst_gpgidgeneration::theRecordFollowsAMoveACopyAndARemoval() {
+  QTemporaryDir store;
+  QVERIFY(store.isValid());
+  QDir root(store.path());
+  const auto at = [&root](const char *name) {
+    return root.filePath(QLatin1String(name));
+  };
+  const auto known = [&at](const char *name) {
+    return EntryRecord::known(at(name));
+  };
+  QVERIFY(root.mkpath(QStringLiteral("web/.old")));
+  for (const char *name :
+       {"web/own.gpg", "web/.own.gpg", "web/.old/own.gpg", "web/other.gpg"}) {
+    QVERIFY(writeFile(at(name), "x"));
+  }
+  EntryRecord::remember(
+      {at("web/own.gpg"), at("web/.own.gpg"), at("web/.old/own.gpg")});
+
+  // A folder moved: each entry keeps its own answer.
+  EntryRecord::Snapshot taken = EntryRecord::snapshot(at("web"));
+  QCOMPARE(taken.items.size(), 4);
+  QVERIFY(root.rename(QStringLiteral("web"), QStringLiteral("site")));
+  EntryRecord::settle(taken, at("site"), true);
+  QVERIFY(known("site/own.gpg") && known("site/.own.gpg") &&
+          known("site/.old/own.gpg"));
+  QVERIFY(!known("site/other.gpg"));
+  // What is put back under the old names was not saved here.
+  QVERIFY(root.mkpath(QStringLiteral("web/.old")));
+  for (const char *name : {"web/own.gpg", "web/.own.gpg", "web/.old/own.gpg"}) {
+    QVERIFY(writeFile(at(name), "x"));
+    QVERIFY2(!known(name), name);
+  }
+
+  // Saved after the folder was looked at, before it was moved: a new entry,
+  // and one that was not known until then. One elsewhere is no part of it.
+  QVERIFY(root.mkpath(QStringLiteral("late")));
+  QVERIFY(root.mkpath(QStringLiteral("later")));
+  QVERIFY(writeFile(at("late/old.gpg"), "x"));
+  taken = EntryRecord::snapshot(at("late"));
+  for (const char *name : {"late/old.gpg", "late/new.gpg", "later/x.gpg"}) {
+    QVERIFY(writeFile(at(name), "y"));
+    EntryRecord::remember({at(name)});
+    taken.update(at(name), true);
+  }
+  QCOMPARE(taken.items.size(), 2);
+  QVERIFY(root.rename(QStringLiteral("late"), QStringLiteral("there")));
+  EntryRecord::settle(taken, at("there"), true);
+  QVERIFY(known("there/old.gpg") && known("there/new.gpg"));
+  QVERIFY(!known("late/old.gpg") && !known("late/new.gpg"));
+  QVERIFY(known("later/x.gpg"));
+  // Replaced by one that is not known, before the folder moved back.
+  taken = EntryRecord::snapshot(at("there"));
+  taken.update(at("there/old.gpg"), false);
+  QVERIFY(root.rename(QStringLiteral("there"), QStringLiteral("back")));
+  EntryRecord::settle(taken, at("back"), true);
+  QVERIFY(!known("back/old.gpg") && known("back/new.gpg"));
+
+  // A copy leaves the original known.
+  taken = EntryRecord::snapshot(at("site/own.gpg"));
+  QCOMPARE(taken.items.size(), 1);
+  QVERIFY(QFile::copy(at("site/own.gpg"), at("site/copy.gpg")));
+  EntryRecord::settle(taken, at("site/copy.gpg"), true);
+  QVERIFY(known("site/own.gpg") && known("site/copy.gpg"));
+
+  // An entry not known, over one that was: what is there now is not known.
+  taken = EntryRecord::snapshot(at("site/other.gpg"));
+  QVERIFY(QFile::remove(at("site/copy.gpg")));
+  QVERIFY(QFile::copy(at("site/other.gpg"), at("site/copy.gpg")));
+  EntryRecord::settle(taken, at("site/copy.gpg"), true);
+  QVERIFY(!known("site/copy.gpg"));
+  // Nor is a known one that is not to be carried.
+  taken = EntryRecord::snapshot(at("site/own.gpg"));
+  EntryRecord::settle(taken, at("site/copy.gpg"), false);
+  QVERIFY(known("site/own.gpg") && !known("site/copy.gpg"));
+
+  // A removal that removed only some of a folder forgets only those.
+  taken = EntryRecord::snapshot(at("site"));
+  QVERIFY(QFile::remove(at("site/.own.gpg")));
+  EntryRecord::settle(taken, {}, false);
+  QVERIFY(known("site/own.gpg") && known("site/.old/own.gpg"));
+  QVERIFY(writeFile(at("site/.own.gpg"), "x"));
+  QVERIFY(!known("site/.own.gpg"));
+
+#ifndef Q_OS_WIN
+  // A link in place of the entry is not the entry: its path is forgotten,
+  // and what the link points to keeps its own answer.
+  taken = EntryRecord::snapshot(at("site/own.gpg"));
+  QVERIFY(QFile::rename(at("site/own.gpg"), at("site/away.gpg")));
+  QVERIFY(QFile::link(at("site/.old/own.gpg"), at("site/own.gpg")));
+  EntryRecord::settle(taken, at("site/away.gpg"), true);
+  QVERIFY(known("site/away.gpg") && known("site/.old/own.gpg"));
+  QVERIFY(EntryRecord::snapshot(at("site/own.gpg")).items.isEmpty());
+  QVERIFY(QFile::remove(at("site/own.gpg")));
+  QVERIFY(writeFile(at("site/own.gpg"), "x"));
+  QVERIFY(!known("site/own.gpg"));
+#endif
+
+  // A record that cannot be read: nothing is known, so nothing is carried.
+  const QByteArray good = readFile(EntryRecord::recordFile());
+  QVERIFY(writeFile(EntryRecord::recordFile(), "not json"));
+  taken = EntryRecord::snapshot(at("site/.old/own.gpg"));
+  QCOMPARE(taken.items.size(), 1);
+  QVERIFY(!taken.items.first().known);
+  QVERIFY(writeFile(EntryRecord::recordFile(), good));
+  QVERIFY(known("site/.old/own.gpg"));
   QVERIFY(QFile::remove(EntryRecord::recordFile()));
 }
 
@@ -188,29 +329,6 @@ void tst_gpgidgeneration::entryRecordDoesNotRetryAFailedSeed() {
   QVERIFY(!EntryRecord::known(root.filePath(QStringLiteral("pulled.gpg"))));
   QVERIFY(!EntryRecord::known(root.filePath(QStringLiteral("old.gpg"))));
 }
-
-namespace {
-/**
- * @brief Write a file, replacing what is there.
- * @param path The file.
- * @param bytes What it is to hold.
- * @return Whether all of it was written.
- */
-auto writeFile(const QString &path, const QByteArray &bytes) -> bool {
-  QFile f(path);
-  return f.open(QIODevice::WriteOnly | QIODevice::Truncate) &&
-         f.write(bytes) == bytes.size();
-}
-/**
- * @brief Read a file.
- * @param path The file.
- * @return Its bytes; none when it cannot be read.
- */
-auto readFile(const QString &path) -> QByteArray {
-  QFile f(path);
-  return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
-}
-} // namespace
 
 /**
  * @brief noteSeen() puts a list on the record without accepting it: seen()
