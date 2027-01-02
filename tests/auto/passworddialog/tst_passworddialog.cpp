@@ -103,6 +103,8 @@ public:
   /// What readersAnEditWouldAdd() answers, one per call; the last one
   /// stays once the list is used up.
   QList<QStringList> wouldAdd;
+  /// Whether those answers say the entry was never saved from this device.
+  bool wouldAddNotSavedHere = false;
   int wouldAddAsked = 0;
   auto readersAnEditWouldAdd(const QString &) -> EditReaders override {
     ++wouldAddAsked;
@@ -110,7 +112,7 @@ public:
       return {};
     }
     return {wouldAdd.size() > 1 ? wouldAdd.takeFirst() : wouldAdd.first(),
-            false};
+            wouldAddNotSavedHere};
   }
 
   /// What readersANewEntryWouldGet() answers, one per call; the last one
@@ -179,6 +181,7 @@ private Q_SLOTS:
   void copiesOutOfTheEditorAreReported();
   void savingOverAnEntryAsksWhenItWouldGainReaders();
   void savingANewEntryAsksInAFolderNeverSeenHere();
+  void theReadersQuestionShowsAMarkedUpNameAsText();
   void aFieldRenamedAwayFromOtpStillReportsCopies();
   void aCopyOutOfTheNameEditorIsMarkedAndReported();
   void leavingTheNameEditorKeepsThePassword_data();
@@ -2232,6 +2235,101 @@ void tst_passworddialog::savingOverAnEntryAsksWhenItWouldGainReaders() {
   okButton(d)->click();
   QCOMPARE(pass.wouldAddAsked, 0);
   QVERIFY(!pass.inserted.isEmpty());
+}
+
+namespace {
+/// What a question box showed, read while it was up.
+struct SeenQuestion {
+  int count = 0;                ///< Boxes seen.
+  bool plain = false;           ///< Every box and its label were plain text.
+  bool cancelIsDefault = false; ///< Enter presses Cancel in every box.
+  QString text;                 ///< The last box's text.
+};
+
+/// Read the next modal question box into @p seen and cancel it.
+void readNextQuestion(SeenQuestion *seen, int tries = 50) {
+  QTimer::singleShot(10, [seen, tries] {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box == nullptr) {
+      if (tries > 0) {
+        readNextQuestion(seen, tries - 1);
+      }
+      return;
+    }
+    const auto *label =
+        box->findChild<QLabel *>(QStringLiteral("qt_msgbox_label"));
+    const bool plain = box->textFormat() == Qt::PlainText && label != nullptr &&
+                       label->textFormat() == Qt::PlainText &&
+                       label->text() == box->text();
+    seen->plain = seen->count == 0 ? plain : (seen->plain && plain);
+    const bool cancels =
+        box->defaultButton() == box->button(QMessageBox::Cancel);
+    seen->cancelIsDefault =
+        seen->count == 0 ? cancels : (seen->cancelIsDefault && cancels);
+    seen->text = box->text();
+    ++seen->count;
+    box->button(QMessageBox::Cancel)->click();
+  });
+}
+} // namespace
+
+/**
+ * @brief The question about new readers quotes the entry's path, which is
+ *        whatever a co-writer named the folder. Shown as rich text, a tag
+ *        in that name hid the readers the question is about, or replaced
+ *        the question with words of the co-writer's own. It is plain text:
+ *        the name shows as written and the readers stay in the box, for
+ *        both wordings of an edit and for a new entry. Cancel is what Enter
+ *        presses.
+ */
+void tst_passworddialog::theReadersQuestionShowsAMarkedUpNameAsText() {
+  const QString folder = QStringLiteral("private<title>");
+  const QString entry = folder + QStringLiteral("/bank");
+  const QString mallory =
+      QStringLiteral("Mallory <mallory@example.org> (35E6F3F99EA5AA63)");
+  for (const bool notSavedHere : {false, true}) {
+    FakePass pass;
+    PasswordDialog d(&pass, QtPassSettings::load(), entry, false);
+    d.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&d));
+    pass.deliverShow(QStringLiteral("hunter2\n"));
+    pass.wouldAdd = {{mallory}};
+    pass.wouldAddNotSavedHere = notSavedHere;
+    SeenQuestion seen;
+    readNextQuestion(&seen);
+    okButton(d)->click();
+    QCOMPARE(seen.count, 1);
+    QVERIFY2(seen.plain, "the question must be plain text");
+    QVERIFY2(seen.cancelIsDefault, "Enter must not save");
+    QVERIFY2(seen.text.contains(entry), qPrintable(seen.text));
+    QVERIFY2(seen.text.contains(mallory), qPrintable(seen.text));
+    QCOMPARE(seen.text.contains(QStringLiteral("from this device")),
+             notSavedHere);
+    QVERIFY2(pass.inserted.isEmpty(), "Cancel must save nothing");
+  }
+
+  // A new entry in such a folder.
+  QTemporaryDir store;
+  if (!QDir(store.path()).mkdir(folder)) {
+    QSKIP("this file system takes no < or > in a name");
+  }
+  FakePass pass;
+  PasswordDialog d(&pass, QtPassSettings::load(), QString(), true);
+  d.setNewEntryLocation(store.path(), {QString(), folder}, folder);
+  d.findChild<QLineEdit *>(QStringLiteral("nameEdit"))
+      ->setText(QStringLiteral("bank"));
+  d.findChild<QLineEdit *>(QStringLiteral("lineEditPassword"))
+      ->setText(QStringLiteral("s3cret"));
+  pass.newGets = {{mallory}};
+  SeenQuestion seen;
+  readNextQuestion(&seen);
+  okButton(d)->click();
+  QCOMPARE(seen.count, 1);
+  QVERIFY2(seen.plain, "the question must be plain text");
+  QVERIFY2(seen.cancelIsDefault, "Enter must not save");
+  QVERIFY2(seen.text.contains(entry), qPrintable(seen.text));
+  QVERIFY2(seen.text.contains(mallory), qPrintable(seen.text));
+  QVERIFY2(pass.inserted.isEmpty(), "Cancel must save nothing");
 }
 
 /**

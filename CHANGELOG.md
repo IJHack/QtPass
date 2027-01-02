@@ -178,6 +178,16 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- **The question about new readers shows a name as it is written.** Before
+  a save that would give an entry new readers, QtPass asks, and the question
+  starts with the entry's path. The box read its text as rich text when it
+  looked like it, so a folder a co-writer had named `private<title>` left
+  only "private" in the box: the readers and the warning were gone, and a
+  longer name could put a question of the co-writer's own wording there.
+  The question is plain text now, as the other boxes that quote a name
+  already were: the name shows as written, and the readers are always in
+  the box. A long path is shortened in the middle. The label of "New
+  folder", which names the folder the new one goes into, is plain text too.
 - **The first-run wizard keeps a key unticked.** On "Your key", a key the
   user had unticked was ticked again when the key dialog closed (a key made,
   or the dialog cancelled) and after Back and Next, and Finish wrote it to

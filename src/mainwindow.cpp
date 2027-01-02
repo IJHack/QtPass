@@ -2233,11 +2233,13 @@ void MainWindow::addFolder() {
   const AppSettings s = QtPassSettings::load();
   bool ok;
   QString dir = m_tree->currentDir(false);
-  QString newdir = QInputDialog::getText(
+  // The label names the folder, whatever a co-writer called it: as plain
+  // text.
+  QString newdir = PlainMessageBox::getText(
       this, tr("New folder"),
       tr("New folder: \n(Will be placed in %1 )")
           .arg(Util::shownName(s.passStore + m_tree->currentDir(true))),
-      QLineEdit::Normal, "", &ok);
+      QString(), &ok);
   if (!ok || newdir.isEmpty()) {
     return;
   }
