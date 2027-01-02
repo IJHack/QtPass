@@ -640,6 +640,25 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
   if (isSource && written == normalizedSrc) {
     return;
   }
+  // An entry handed a name, not a folder, that pass reads as a folder all
+  // the same: a folder beside the entry it was dropped on (pass takes
+  // "y" for y/ before y.gpg), or one named like the entry's file. pass
+  // would put the entry inside and encrypt it for that folder's readers,
+  // and a Yes to replacing an entry is no Yes to that.
+  if (!srcIsDir && !isSource && QFileInfo(newPath).isDir() &&
+      !QFileInfo(normalizedDest).isDir()) {
+    emit critical(subcommand == QStringLiteral("mv") ? tr("Not moved")
+                                                     : tr("Not copied"),
+                  tr("A folder named %1 already exists, and pass would put "
+                     "this inside it. Nothing was changed; rename one of "
+                     "them first.")
+                      .arg(QDir::toNativeSeparators(newPath)));
+    if (subcommand == QStringLiteral("mv"))
+      emit finishedMove(QString(), QString());
+    else
+      emit finishedCopy(QString(), QString());
+    return;
+  }
   if (QFileInfo::exists(written) && !isSource &&
       !(force && srcFileInfo.isFile() && written == normalizedDest)) {
     emit critical(subcommand == QStringLiteral("mv") ? tr("Not moved")

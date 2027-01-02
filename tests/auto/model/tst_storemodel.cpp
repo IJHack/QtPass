@@ -1161,6 +1161,36 @@ void tst_storemodel::folderDroppedWhereOneOfItsNameIsCallsNoBackend() {
   QCOMPARE(texts.size(), 2);
   QVERIFY2(pass.calls.isEmpty(), qPrintable(pass.calls.join(QLatin1Char('|'))));
 
+  // An entry dropped on a folder that holds a folder with the entry's file
+  // name: Git would put the entry inside that one.
+  QVERIFY(root.mkpath(QStringLiteral("folder/file.gpg")));
+  auto entry =
+      makeMimeData(dragAndDropInfoPasswordStore::ItemKind::File, fx.filePath);
+  QVERIFY(!fx.sm.dropMimeData(entry.get(), Qt::MoveAction, -1, 0,
+                              fx.folderProxy()));
+  QCOMPARE(texts.size(), 3);
+  QVERIFY2(texts.last().startsWith(QStringLiteral("A folder named ")) &&
+               texts.last().contains(QDir::toNativeSeparators(
+                   root.filePath(QStringLiteral("folder/file.gpg")))),
+           qPrintable(texts.last()));
+  // A folder dropped where a file has its name: refused, and not called a
+  // folder.
+  QVERIFY(root.mkpath(QStringLiteral("plain")));
+  {
+    QFile f(root.filePath(QStringLiteral("folder/plain")));
+    QVERIFY(f.open(QIODevice::WriteOnly));
+  }
+  auto plain = makeMimeData(dragAndDropInfoPasswordStore::ItemKind::Directory,
+                            root.filePath(QStringLiteral("plain")));
+  QVERIFY(!fx.sm.dropMimeData(plain.get(), Qt::CopyAction, -1, 0,
+                              fx.folderProxy()));
+  QCOMPARE(texts.size(), 4);
+  QVERIFY2(!texts.last().contains(QStringLiteral("A folder named")) &&
+               texts.last().contains(QStringLiteral("already exists")),
+           qPrintable(texts.last()));
+  QVERIFY(allPlain);
+  QVERIFY2(pass.calls.isEmpty(), qPrintable(pass.calls.join(QLatin1Char('|'))));
+
   // The name is free: handed over as the path in that folder.
   auto free = makeMimeData(dragAndDropInfoPasswordStore::ItemKind::Directory,
                            root.filePath(QStringLiteral("free")));
@@ -1169,7 +1199,7 @@ void tst_storemodel::folderDroppedWhereOneOfItsNameIsCallsNoBackend() {
   QCOMPARE(pass.calls,
            QStringList{QStringLiteral("move %1 0")
                            .arg(QDir::cleanPath(fx.folderPath + "/free"))});
-  QCOMPARE(texts.size(), 2);
+  QCOMPARE(texts.size(), 4);
 }
 
 QTEST_MAIN(tst_storemodel)

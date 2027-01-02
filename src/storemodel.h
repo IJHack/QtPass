@@ -84,6 +84,12 @@ private:
   [[nodiscard]] auto isFolderRow(int row, const QModelIndex &parent) const
       -> bool;
   /**
+   * @brief Tell the user that a drop was refused because @p path is taken.
+   * @param path What already has the name the dragged item would get.
+   * @param action Qt::MoveAction or Qt::CopyAction, for the title.
+   */
+  void warnTaken(const QString &path, Qt::DropAction action) const;
+  /**
    * @brief Perform the actual Move/Copy for a validated drop.
    * @param cleanedSrc Canonical source path (inside the store).
    * @param cleanedDest Canonical destination path (inside the store).

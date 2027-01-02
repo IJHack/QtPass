@@ -1378,19 +1378,29 @@ void warnPlain(QWidget *parent, const QString &title, const QString &text) {
 /**
  * @brief The folder a rename to @p newPath would go into, not become: both
  *        backends take a name that a folder already has for "put it in
- *        there". pass reads an entry's name without ".gpg" too.
+ *        there". For an entry they look at the name with ".gpg" as well,
+ *        which they append: the native one after removing a ".gpg" typed in
+ *        any case, pass to the name as typed.
  * @param newPath The path the item is to have, as built from the typed
  *        name.
+ * @param entry true for an entry, false for a folder.
  * @return That folder's path, or an empty string when there is none.
  */
-auto folderOfThatName(const QString &newPath) -> QString {
+auto folderOfThatName(const QString &newPath, bool entry) -> QString {
   const QString cleaned = QDir::cleanPath(newPath);
-  if (QFileInfo(cleaned).isDir()) {
-    return cleaned;
+  QStringList names{cleaned};
+  if (entry) {
+    const QLatin1String suffix(".gpg");
+    QString bare = cleaned;
+    if (bare.endsWith(suffix, Qt::CaseInsensitive)) {
+      bare.chop(4);
+    }
+    names << bare + suffix << cleaned + suffix;
   }
-  if (cleaned.endsWith(QLatin1String(".gpg"), Qt::CaseInsensitive) &&
-      QFileInfo(cleaned.chopped(4)).isDir()) {
-    return cleaned.chopped(4);
+  for (const QString &name : std::as_const(names)) {
+    if (QFileInfo(name).isDir()) {
+      return name;
+    }
   }
   return {};
 }
@@ -2093,7 +2103,8 @@ void MainWindow::renameFolder() {
   // The name typed here is a name: a folder that already has it would get
   // this folder put inside it, with pass re-encrypted for that folder's
   // readers.
-  if (const QString taken = folderOfThatName(destDir); !taken.isEmpty()) {
+  if (const QString taken = folderOfThatName(destDir, false);
+      !taken.isEmpty()) {
     warnPlain(this, tr("Rename file"), folderOfThatNameText(taken));
     return;
   }
@@ -2155,7 +2166,8 @@ void MainWindow::renamePassword() {
   // The name typed here is a name: a folder that already has it would get
   // the entry put inside it, with pass re-encrypted for that folder's
   // readers. To move it there, it is dragged.
-  if (const QString taken = folderOfThatName(newFile); !taken.isEmpty()) {
+  if (const QString taken = folderOfThatName(newFile, true);
+      !taken.isEmpty()) {
     warnPlain(this, tr("Rename file"), folderOfThatNameText(taken));
     return;
   }

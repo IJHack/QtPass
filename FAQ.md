@@ -148,7 +148,9 @@ Saving recipients in the **Users** dialog changes the recipient list (`.gpg-id`)
 
 ### A rename says "A folder named ... already exists"
 
-The name you type in "Rename" is the new name, never a folder to move into. `pass` and Git both read a name that a folder already has as "put it in there", and `pass` then re-encrypts what it moved for that folder's readers. QtPass refuses such a rename, and a folder dragged onto a folder that already holds a folder of its name.
+The name you type in "Rename" is the new name, never a folder to move into. Both backends read a name that a folder already has as "put it in there", and `pass` then re-encrypts what it moved for that folder's readers. That goes for a folder named like the entry's file too: `x` typed beside a folder `x.gpg`.
+
+QtPass refuses such a rename, and a drop onto a folder that already holds a folder of that name.
 
 - To move something into a folder, drag it there, or type `folder/name`.
 - Otherwise rename one of the two first.

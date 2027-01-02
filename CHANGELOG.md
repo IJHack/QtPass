@@ -34,17 +34,24 @@
 - **"Rename" takes a name, never a folder to move into.** A rename to the
   name of a folder that was already there moved the entry or the folder
   into that folder: both backends take such a name for "put it in there".
-  With the `pass` backend it was then re-encrypted for that folder's
-  readers, without a question about the entry itself. A folder dragged onto
-  a folder that already held a folder of its name was put inside that one.
-  Both are now refused with "A folder named ... already exists", before a
-  backend is asked; OK on the name the item already has does nothing.
+  The same went for an entry renamed to `x` beside a folder named `x.gpg`,
+  for a folder dragged onto a folder that already held a folder of its
+  name, and for an entry dragged onto a folder that held a folder named
+  like the entry's file. With the `pass` backend what was moved was then
+  re-encrypted for that folder's readers, without a question about the
+  entry itself; so was an entry dropped, with Yes to replacing it, on an
+  entry that has a folder of its name beside it. All of these are now
+  refused with "A folder named ... already exists", and nothing is moved.
+  OK on the name the item already has does nothing, and neither does a
+  folder dropped on the folder it is in.
 
   What you lose: typing the name of an existing folder in "Rename" no
   longer moves the item into that folder. Drag it there, or type
-  `folder/name`. An entry cannot be renamed to the name of a folder beside
-  it. QtPass checks when you confirm the name: a folder that appears after
-  that (a pull, another program) is still entered.
+  `folder/name`. An entry gets the name of a folder beside it only when you
+  type that name with `.gpg`, and only with the native backend. With `pass`
+  a drop cannot replace an entry that has a folder of its name beside it.
+  QtPass checks when you confirm: a folder that appears after that (a pull,
+  another program) is still entered.
 
 - **A click on a folder's arrow no longer deselects the folder.** Opening or
   closing the selected folder with the arrow in front of its name counted as
