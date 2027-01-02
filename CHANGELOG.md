@@ -16,6 +16,12 @@
   first row below a folder, also below an open folder's contents, is such a
   line too. A drop between two entries of one folder still goes to that
   folder.
+- **Three more questions show names as they are written.** "Force
+  overwrite?" after a drop, "Delete password?" / "Delete folder?" and
+  "Re-encrypt passwords" name an entry or a folder. A name with markup in it
+  (`<b>`, `<br>`, a table) was laid out as such, so the question could show
+  another name than the one it was about. Names come from the store, which
+  others can write. They are now shown character for character.
 - **No to "Force overwrite?" moves nothing.** An entry dropped on another
   entry asks before it replaces that one. After a No, the drop was still
   handed to the backend as "not forced", which looked at the store again:

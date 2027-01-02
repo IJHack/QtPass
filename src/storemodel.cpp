@@ -507,11 +507,16 @@ auto StoreModel::executeDropAction(const dragAndDropInfoPasswordStore &info,
     // No is no: the backend is not called at all. Handed on as "not
     // forced", it judged the destination again from the disk, and a folder
     // that had taken the entry's place meanwhile got the entry.
-    if (QMessageBox::question(
-            qobject_cast<QWidget *>(QObject::parent()), tr("Force overwrite?"),
-            tr("overwrite %1 with %2?").arg(cleanedDest, cleanedSrc),
-            QMessageBox::Yes | QMessageBox::No) != QMessageBox::Yes) {
-      return false;
+    {
+      // Plain text: the names come from the store, which others can write.
+      QMessageBox box(QMessageBox::Question, tr("Force overwrite?"), QString(),
+                      QMessageBox::Yes | QMessageBox::No,
+                      qobject_cast<QWidget *>(QObject::parent()));
+      box.setTextFormat(Qt::PlainText);
+      box.setText(tr("overwrite %1 with %2?").arg(cleanedDest, cleanedSrc));
+      if (box.exec() != QMessageBox::Yes) {
+        return false;
+      }
     }
     return performDrop(cleanedSrc, cleanedDest, action, true);
   default:
