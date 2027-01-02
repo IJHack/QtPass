@@ -2049,6 +2049,26 @@ auto Pass::gpgIdVerdictIn(const QString &dir) -> std::optional<SkippedWalk> {
   return std::nullopt;
 }
 
+auto Pass::noteListsAbove(const QString &forFile, const QString &passStore,
+                          QString *error) -> bool {
+  const GpgIdLookup lookup = gpgIdLookup(forFile, passStore);
+  QStringList lists;
+  // The folders skippedGpgId() asks about: short of the store root.
+  QString dir = lookup.folder;
+  while (dir.startsWith(lookup.storePrefix, kPathCase)) {
+    const QFileInfo candidate(dir + QStringLiteral("/.gpg-id"));
+    if (isOwnGpgId(candidate)) {
+      lists << candidate.absoluteFilePath();
+    }
+    const QString parent = QDir::cleanPath(QFileInfo(dir).absolutePath());
+    if (parent == dir) {
+      break;
+    }
+    dir = parent;
+  }
+  return GpgIdGeneration::noteSeen(lists, error);
+}
+
 auto Pass::skippedGpgId(const QString &forFile, const QString &passStore,
                         QString *recordError, SkippedWalks *walks)
     -> std::optional<QString> {

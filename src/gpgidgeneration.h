@@ -10,6 +10,7 @@
 
 #include <QByteArray>
 #include <QString>
+#include <QStringList>
 #include <optional>
 
 /**
@@ -200,6 +201,20 @@ public:
   static auto seen(const QString &gpgIdFile, QString *error = nullptr)
       -> std::optional<bool>;
 
+  /**
+   * @brief Note that a list is there at each of @p gpgIdFiles, without
+   * accepting any: a list not yet on the record is added at generation 0
+   * with no digest, what is on the record stays as it is. Nothing is read
+   * or verified, and accept(), reserveNext() and recordWritten() go on as
+   * for a list never seen; only seen() changes, so a list that is removed
+   * later is missed. One transaction under the lock, one write.
+   * @param gpgIdFiles The `.gpg-id` files; none is nothing to do.
+   * @param error Receives why the record could not be read or written.
+   * @return false when the record is unavailable or was not written:
+   *         nothing is noted then.
+   */
+  static auto noteSeen(const QStringList &gpgIdFiles, QString *error = nullptr)
+      -> bool;
   /**
    * @brief The outcome of accept(). Only Accepted means the list may be
    * used; the others say why not, and Rollback alone is an authentic list

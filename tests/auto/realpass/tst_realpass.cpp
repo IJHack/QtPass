@@ -121,6 +121,7 @@ private slots:
   void signedListIsCheckedAsTheNativeBackendDoes();
   void aColonNameIsCheckedInTheStore();
   void folderWithAnUnreadableNameIsRefusedBeforePassRuns();
+  void aListNeverUsedHereIsMissedOnceRemoved();
   void removeFileAndFolder();
   void initIfUnchangedRefusesAChangedListOrABusyQueue();
   void initWritesEnabledKeysRelativeToTheStore();
@@ -833,6 +834,106 @@ void tst_realpass::refusesToInsertWhileAPullIsInFlight() {
   QCOMPARE(inserted.count(), 0);
   QVERIFY2(!QFile::exists(calls),
            "pass insert must not run while a pull is in flight");
+}
+
+/**
+ * @brief With a signing key, a folder's own list that this device never
+ *        used is missed once it is removed, and pass is not started: one
+ *        that was there when the store was first opened, and one above a
+ *        folder this device saved in. pass would take the parent's list.
+ */
+void tst_realpass::aListNeverUsedHereIsMissedOnceRemoved() {
+#ifdef Q_OS_WIN
+  QSKIP("uses a shell script as a fake gpg");
+#else
+  const QString signer =
+      QStringLiteral("0123456789ABCDEF0123456789ABCDEF01234567");
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  const QString store = QDir::cleanPath(storeDir.path());
+  const QDir root(store);
+  // A gpg that verifies anything as signed by `signer`.
+  const QString gpg = QDir(m_dir.path()).filePath(QStringLiteral("seen-gpg"));
+  {
+    QFile f(gpg);
+    QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Text));
+    f.write(QStringLiteral(
+                "#!/bin/sh\ncat >/dev/null\n"
+                "printf '[GNUPG:] VALIDSIG %1 2026-09-19 1758200000 0 4 0 1 "
+                "10 00 %1\\n'\n"
+                "printf 'pub:u:4096:1:X:1:::u:::scSC:\\n'\nexit 0\n")
+                .arg(signer)
+                .toUtf8());
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  const auto write = [&root](const QString &name, const QByteArray &bytes) {
+    QFile f(root.filePath(name));
+    return f.open(QIODevice::WriteOnly) && f.write(bytes) == bytes.size();
+  };
+  const auto list = [&write](const QString &folder) {
+    return write(folder + QStringLiteral(".gpg-id"), "ALICE\n") &&
+           write(folder + QStringLiteral(".gpg-id.sig"), "sig");
+  };
+  const auto unlist = [&root](const QString &folder) {
+    return QFile::remove(root.filePath(folder + QStringLiteral(".gpg-id"))) &&
+           QFile::remove(root.filePath(folder + QStringLiteral(".gpg-id.sig")));
+  };
+  // There when this device opens the store for the first time.
+  QVERIFY(root.mkpath(QStringLiteral("secret")));
+  QVERIFY(root.mkpath(QStringLiteral("plain")));
+  QVERIFY(list(QString()));
+  QVERIFY(list(QStringLiteral("secret/")));
+  QVERIFY(write(QStringLiteral("secret/entry.gpg"), "x"));
+  AppSettings settings = m_settings;
+  settings.passStore = store;
+  settings.gpgExecutable = gpg;
+  settings.passSigningKey = signer;
+  RealPass pass;
+  pass.init(settings);
+  pass.updateEnv();
+  QSignalSpy critical(&pass, &Pass::critical);
+  const auto refused = [&](const QString &name, bool overwrite,
+                           const QString &missing) {
+    QFile::remove(m_log);
+    critical.clear();
+    pass.Insert(name, QStringLiteral("v"), overwrite);
+    QTest::qWait(300);
+    return !QFile::exists(m_log) && critical.count() == 1 &&
+           critical.first().value(0).toString() ==
+               QStringLiteral("Recipient list missing") &&
+           critical.first().value(1).toString().contains(
+               QDir::toNativeSeparators(root.filePath(missing)));
+  };
+  const auto passRan = [&](const QString &name) {
+    QFile::remove(m_log);
+    critical.clear();
+    pass.Insert(name, QStringLiteral("v"), false);
+    return QTest::qWaitFor([this] { return QFile::exists(m_log); }, 5000) &&
+           critical.isEmpty();
+  };
+
+  QVERIFY(unlist(QStringLiteral("secret/")));
+  QVERIFY2(refused(QStringLiteral("secret/entry"), true,
+                   QStringLiteral("secret/.gpg-id")),
+           "a save over an entry that was there at the first open");
+  QVERIFY2(refused(QStringLiteral("secret/new"), false,
+                   QStringLiteral("secret/.gpg-id")),
+           "a new entry in that folder");
+  QVERIFY2(passRan(QStringLiteral("plain/x")),
+           "a folder that never had a list takes the root's");
+
+  // A pull brings two folders, each with a list of its own.
+  QVERIFY(root.mkpath(QStringLiteral("admins/ci")));
+  QVERIFY(list(QStringLiteral("admins/")));
+  QVERIFY(list(QStringLiteral("admins/ci/")));
+  QVERIFY(passRan(QStringLiteral("admins/ci/deploy")));
+  QVERIFY(unlist(QStringLiteral("admins/")));
+  QVERIFY2(refused(QStringLiteral("admins/attack"), false,
+                   QStringLiteral("admins/.gpg-id")),
+           "a new entry beside the folder saved in");
+#endif
 }
 
 /**

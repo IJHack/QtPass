@@ -1228,6 +1228,13 @@ void RealPass::Insert(QString file, QString newValue, bool overwrite) {
   if (refuseKeyLinesHeldTwice(getRecipientList(entry, m_settings.passStore))) {
     return;
   }
+  // With signed lists the lists above the entry are noted: one removed
+  // later is then missed, not passed over for a parent's.
+  if (QString why; listSigner().enabled() &&
+                   !noteListsAbove(entry, m_settings.passStore, &why)) {
+    qCWarning(lcQtPass) << "Recipient lists above" << entry
+                        << "not noted:" << why;
+  }
   m_insertQueue.enqueue(entry);
   // Past every refusal: this insert is now queued and will report once.
   queueInsert(entry);

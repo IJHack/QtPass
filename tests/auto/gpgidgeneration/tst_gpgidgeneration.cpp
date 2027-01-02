@@ -39,6 +39,11 @@ private slots:
   void entryRecordSeedsOnceAndRemembersWrites();
   void entryRecordSeedsAStoreRootThatIsALink();
   void entryRecordDoesNotRetryAFailedSeed();
+  void noteSeenMarksAListWithoutAcceptingIt();
+  void seedNotesTheListsBelowTheStoreRoot();
+  void seedThatCannotNoteTheListsSeedsNothing();
+  void aStoreSeededWithoutListsGetsThemNotedOnce();
+  void noteListsAboveTakesEveryListUpToTheRoot();
   void parseIsStrict();
   void headerRoundTripsAndIsIgnoredByTheRecipientParser();
   void folderOfIsStoreRelativeAndCanonical();
@@ -181,6 +186,297 @@ void tst_gpgidgeneration::entryRecordDoesNotRetryAFailedSeed() {
   EntryRecord::seedStore(store.path());
   QVERIFY(!EntryRecord::known(root.filePath(QStringLiteral("pulled.gpg"))));
   QVERIFY(!EntryRecord::known(root.filePath(QStringLiteral("old.gpg"))));
+}
+
+namespace {
+/// Write @p bytes to @p path, replacing what is there.
+auto writeFile(const QString &path, const QByteArray &bytes) -> bool {
+  QFile f(path);
+  return f.open(QIODevice::WriteOnly | QIODevice::Truncate) &&
+         f.write(bytes) == bytes.size();
+}
+/// The bytes of @p path; none when it cannot be read.
+auto readFile(const QString &path) -> QByteArray {
+  QFile f(path);
+  return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+}
+} // namespace
+
+/**
+ * @brief noteSeen() puts a list on the record without accepting it: seen()
+ *        turns true and nothing else changes. A list on the record keeps
+ *        its generation and digest, nothing new is nothing written, a held
+ *        record notes nothing, and a noted list is accepted afterwards as
+ *        one never seen is, with or without a header.
+ */
+void tst_gpgidgeneration::noteSeenMarksAListWithoutAcceptingIt() {
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  const QString store = dir.path();
+  const QDir root(store);
+  const auto listIn = [&root](const char *folder) {
+    return root.mkpath(QLatin1String(folder))
+               ? root.filePath(QLatin1String(folder) +
+                               QStringLiteral("/.gpg-id"))
+               : QString();
+  };
+  const QString a = listIn("a");
+  const QString b = listIn("b");
+  const QString c = listIn("c");
+  const QString d = listIn("d");
+  const QString e = listIn("e");
+  QVERIFY(!e.isEmpty());
+  using Verdict = GpgIdGeneration::Verdict;
+  const QByteArray accepted =
+      GpgIdGeneration::withHeader(3, QStringLiteral("a"), "ALICE\n");
+  QCOMPARE(GpgIdGeneration::accept(a, accepted, store), Verdict::Accepted);
+
+  // Nothing new: nothing written.
+  const QByteArray before = readFile(GpgIdGeneration::recordFile());
+  QVERIFY(!before.isEmpty());
+  QVERIFY(GpgIdGeneration::noteSeen({}));
+  QVERIFY(GpgIdGeneration::noteSeen({a}));
+  QCOMPARE(readFile(GpgIdGeneration::recordFile()), before);
+
+  QCOMPARE(GpgIdGeneration::seen(b), std::optional<bool>(false));
+  QVERIFY(GpgIdGeneration::noteSeen({a, b, c, d}));
+  for (const QString &noted : {b, c, d}) {
+    QCOMPARE(GpgIdGeneration::seen(noted), std::optional<bool>(true));
+    QCOMPARE(GpgIdGeneration::remembered(noted), std::optional<qint64>(0));
+  }
+  // What was on the record is as it was: the generation, and the bytes.
+  QCOMPARE(GpgIdGeneration::remembered(a), std::optional<qint64>(3));
+  QCOMPARE(GpgIdGeneration::accept(a, accepted, store), Verdict::Accepted);
+  QCOMPARE(GpgIdGeneration::accept(
+               a,
+               GpgIdGeneration::withHeader(3, QStringLiteral("a"), "MALLORY\n"),
+               store),
+           Verdict::Conflict);
+
+  // A noted list is no accepted one: any list there is taken as a first.
+  QCOMPARE(GpgIdGeneration::accept(b, "ALICE\n", store), Verdict::Accepted);
+  QCOMPARE(GpgIdGeneration::accept(b, "BOB\n", store), Verdict::Accepted);
+  QCOMPARE(GpgIdGeneration::accept(
+               c,
+               GpgIdGeneration::withHeader(1, QStringLiteral("c"), "ALICE\n"),
+               store),
+           Verdict::Accepted);
+  QCOMPARE(GpgIdGeneration::remembered(c), std::optional<qint64>(1));
+  QCOMPARE(GpgIdGeneration::reserveNext(d, std::nullopt),
+           std::optional<qint64>(1));
+
+  // A record someone else holds: nothing is noted, and the caller is told.
+  QString why;
+  {
+    QLockFile other(GpgIdGeneration::recordFile() + QStringLiteral(".lock"));
+    QVERIFY(other.tryLock(0));
+    QVERIFY(!GpgIdGeneration::noteSeen({e}, &why));
+  }
+  QVERIFY2(why.contains(QStringLiteral("locked")), qPrintable(why));
+  QCOMPARE(GpgIdGeneration::seen(e), std::optional<bool>(false));
+}
+
+/**
+ * @brief The first seed notes the recipient list of every folder below the
+ *        store root, so one that is removed before this device used it is
+ *        missed: the walk up from an entry there stops at it instead of
+ *        going on to a parent's list. Not the root's own list, not a link
+ *        under the name, not a list in a folder the walk leaves out.
+ */
+void tst_gpgidgeneration::seedNotesTheListsBelowTheStoreRoot() {
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  const QString store = dir.path();
+  const QDir root(store);
+  QVERIFY(root.mkpath(QStringLiteral("admins/ci")));
+  QVERIFY(root.mkpath(QStringLiteral("plain")));
+  QVERIFY(root.mkpath(QStringLiteral("linked")));
+  QVERIFY(root.mkpath(QStringLiteral(".hidden")));
+  for (const char *name :
+       {"top.gpg", "admins/root-pw.gpg", "admins/ci/deploy.gpg", "plain/x.gpg",
+        ".gpg-id", "admins/.gpg-id", "admins/ci/.gpg-id", ".hidden/.gpg-id"}) {
+    QVERIFY(writeFile(root.filePath(QLatin1String(name)), "ALICE\n"));
+  }
+#ifndef Q_OS_WIN
+  // A link is nobody's own list. It points at the root's, whose key the
+  // record would then hold.
+  QVERIFY(QFile::link(root.filePath(QStringLiteral(".gpg-id")),
+                      root.filePath(QStringLiteral("linked/.gpg-id"))));
+#endif
+  const QString admins = root.filePath(QStringLiteral("admins/.gpg-id"));
+  const QString ci = root.filePath(QStringLiteral("admins/ci/.gpg-id"));
+  QCOMPARE(GpgIdGeneration::seen(admins), std::optional<bool>(false));
+
+  EntryRecord::seedStore(store);
+  QCOMPARE(GpgIdGeneration::seen(admins), std::optional<bool>(true));
+  QCOMPARE(GpgIdGeneration::seen(ci), std::optional<bool>(true));
+  QCOMPARE(GpgIdGeneration::seen(root.filePath(QStringLiteral(".gpg-id"))),
+           std::optional<bool>(false));
+  QCOMPARE(
+      GpgIdGeneration::seen(root.filePath(QStringLiteral(".hidden/.gpg-id"))),
+      std::optional<bool>(false));
+  QCOMPARE(
+      GpgIdGeneration::seen(root.filePath(QStringLiteral("plain/.gpg-id"))),
+      std::optional<bool>(false));
+  QVERIFY(
+      EntryRecord::known(root.filePath(QStringLiteral("admins/root-pw.gpg"))));
+
+  // Removed without this device ever having used it: missed all the same,
+  // for an entry the seed took and for a new one.
+  const QString entry = root.filePath(QStringLiteral("admins/root-pw.gpg"));
+  QCOMPARE(Pass::skippedGpgId(entry, store), std::optional<QString>());
+  QVERIFY(QFile::remove(admins));
+  QCOMPARE(Pass::skippedGpgId(entry, store), std::optional<QString>(admins));
+  QCOMPARE(Pass::skippedGpgId(root.filePath(QStringLiteral("admins/new.gpg")),
+                              store),
+           std::optional<QString>(admins));
+  // The folder below has its own list, and one that never had a list still
+  // takes its parent's.
+  QCOMPARE(Pass::skippedGpgId(
+               root.filePath(QStringLiteral("admins/ci/deploy.gpg")), store),
+           std::optional<QString>());
+  QCOMPARE(
+      Pass::skippedGpgId(root.filePath(QStringLiteral("plain/x.gpg")), store),
+      std::optional<QString>());
+}
+
+/**
+ * @brief A seed that cannot note the lists takes no entry either and leaves
+ *        the store unmarked: an entry known without the lists above it is
+ *        what lets a list be removed unmissed. Every entry is then asked
+ *        about, and the seed is not tried again in this run.
+ */
+void tst_gpgidgeneration::seedThatCannotNoteTheListsSeedsNothing() {
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  const QString store = dir.path();
+  const QDir root(store);
+  QVERIFY(root.mkpath(QStringLiteral("admins")));
+  const QString list = root.filePath(QStringLiteral("admins/.gpg-id"));
+  const QString entry = root.filePath(QStringLiteral("admins/root-pw.gpg"));
+  QVERIFY(writeFile(list, "ALICE\n"));
+  QVERIFY(writeFile(entry, "x"));
+  QDir().mkpath(QFileInfo(GpgIdGeneration::recordFile()).absolutePath());
+  {
+    QLockFile busy(GpgIdGeneration::recordFile() + QStringLiteral(".lock"));
+    QVERIFY(busy.tryLock(0));
+    EntryRecord::seedStore(store);
+  }
+  QVERIFY(!EntryRecord::known(entry));
+  QCOMPARE(GpgIdGeneration::seen(list), std::optional<bool>(false));
+  const QString mark = GpgIdGeneration::key(QDir::cleanPath(store));
+  QVERIFY(!QJsonDocument::fromJson(readFile(EntryRecord::recordFile()))
+               .object()
+               .value(QLatin1String("stores"))
+               .toObject()
+               .contains(mark));
+  EntryRecord::seedStore(store);
+  QVERIFY(!EntryRecord::known(entry));
+}
+
+/**
+ * @brief A store that a release candidate of 2.0 seeded has its entries on
+ *        the record and none of its lists. Its lists are noted once, at the
+ *        next open; an entry that came in since stays unknown, as it was.
+ */
+void tst_gpgidgeneration::aStoreSeededWithoutListsGetsThemNotedOnce() {
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  const QString store = dir.path();
+  const QDir root(store);
+  QVERIFY(root.mkpath(QStringLiteral("admins")));
+  const QString list = root.filePath(QStringLiteral("admins/.gpg-id"));
+  const QString seeded = root.filePath(QStringLiteral("admins/root-pw.gpg"));
+  const QString since = root.filePath(QStringLiteral("admins/pulled.gpg"));
+  QVERIFY(writeFile(list, "ALICE\n"));
+  QVERIFY(writeFile(seeded, "x"));
+  QVERIFY(writeFile(since, "x"));
+  // The record as the release candidate left it: the entry, and the store
+  // marked 1. What other tests put there stays.
+  const QString mark = GpgIdGeneration::key(QDir::cleanPath(store));
+  QDir().mkpath(QFileInfo(EntryRecord::recordFile()).absolutePath());
+  QJsonObject record =
+      QJsonDocument::fromJson(readFile(EntryRecord::recordFile())).object();
+  QJsonObject entries = record.value(QLatin1String("entries")).toObject();
+  QJsonObject stores = record.value(QLatin1String("stores")).toObject();
+  entries.insert(GpgIdGeneration::key(seeded), 1);
+  stores.insert(mark, 1);
+  record.insert(QLatin1String("format"), 1);
+  record.insert(QLatin1String("entries"), entries);
+  record.insert(QLatin1String("stores"), stores);
+  QVERIFY(writeFile(EntryRecord::recordFile(),
+                    QJsonDocument(record).toJson(QJsonDocument::Compact)));
+  QVERIFY(EntryRecord::known(seeded));
+  QCOMPARE(GpgIdGeneration::seen(list), std::optional<bool>(false));
+
+  EntryRecord::seedStore(store);
+  QCOMPARE(GpgIdGeneration::seen(list), std::optional<bool>(true));
+  QVERIFY(EntryRecord::known(seeded));
+  QVERIFY(!EntryRecord::known(since));
+  QCOMPARE(QJsonDocument::fromJson(readFile(EntryRecord::recordFile()))
+               .object()
+               .value(QLatin1String("stores"))
+               .toObject()
+               .value(mark)
+               .toInt(),
+           2);
+}
+
+/**
+ * @brief A save notes every list from the entry's folder up to the store
+ *        root, not only the one its readers come from: the list of a folder
+ *        above, which arrived after the first open and was never used
+ *        here, is missed once removed, so a new entry there does not go to
+ *        the root's readers.
+ */
+void tst_gpgidgeneration::noteListsAboveTakesEveryListUpToTheRoot() {
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  const QString store = dir.path();
+  const QDir root(store);
+  QVERIFY(root.mkpath(QStringLiteral("admins/ci")));
+  QVERIFY(root.mkpath(QStringLiteral("other")));
+  for (const char *name :
+       {".gpg-id", "admins/.gpg-id", "admins/ci/.gpg-id", "other/.gpg-id"}) {
+    QVERIFY(writeFile(root.filePath(QLatin1String(name)), "ALICE\n"));
+  }
+  const QString admins = root.filePath(QStringLiteral("admins/.gpg-id"));
+  const QString attack = root.filePath(QStringLiteral("admins/attack.gpg"));
+  QVERIFY(Pass::noteListsAbove(
+      root.filePath(QStringLiteral("admins/ci/deploy.gpg")), store));
+  QCOMPARE(GpgIdGeneration::seen(admins), std::optional<bool>(true));
+  QCOMPARE(
+      GpgIdGeneration::seen(root.filePath(QStringLiteral("admins/ci/.gpg-id"))),
+      std::optional<bool>(true));
+  QCOMPARE(GpgIdGeneration::seen(root.filePath(QStringLiteral(".gpg-id"))),
+           std::optional<bool>(false));
+  QCOMPARE(
+      GpgIdGeneration::seen(root.filePath(QStringLiteral("other/.gpg-id"))),
+      std::optional<bool>(false));
+  QVERIFY(QFile::remove(admins));
+  QCOMPARE(Pass::skippedGpgId(attack, store), std::optional<QString>(admins));
+
+#ifndef Q_OS_WIN
+  // A link under the name is nobody's own list: what it points at is not
+  // noted for it.
+  QVERIFY(root.mkpath(QStringLiteral("linked")));
+  QVERIFY(QFile::link(root.filePath(QStringLiteral("other/.gpg-id")),
+                      root.filePath(QStringLiteral("linked/.gpg-id"))));
+  QVERIFY(Pass::noteListsAbove(root.filePath(QStringLiteral("linked/x.gpg")),
+                               store));
+  QCOMPARE(
+      GpgIdGeneration::seen(root.filePath(QStringLiteral("other/.gpg-id"))),
+      std::optional<bool>(false));
+#endif
+
+  // An entry in the store root has no list to note, and that is no failure.
+  QVERIFY(
+      Pass::noteListsAbove(root.filePath(QStringLiteral("top.gpg")), store));
+  // A held record is one: the caller then does not count the entry as saved.
+  QLockFile other(GpgIdGeneration::recordFile() + QStringLiteral(".lock"));
+  QVERIFY(other.tryLock(0));
+  QVERIFY(!Pass::noteListsAbove(root.filePath(QStringLiteral("other/x.gpg")),
+                                store));
 }
 
 void tst_gpgidgeneration::parseIsStrict() {

@@ -3353,6 +3353,16 @@ auto ImitatePass::placePendingInsert(int exitCode, QString *error) -> int {
   if (!m_insertPlaced) {
     return 1;
   }
+  // With signed lists the lists above the entry are noted first: the entry
+  // then counts as saved here, and a list above it that is removed later
+  // must be missed, not passed over for a parent's. Not noted is not
+  // remembered: the entry is asked about at its next edit.
+  if (QString why; gpgIdSigner().enabled() &&
+                   !noteListsAbove(pending.file, m_settings.passStore, &why)) {
+    qCWarning(lcQtPass) << "Recipient lists above" << pending.file
+                        << "not noted, entry not remembered:" << why;
+    return 0;
+  }
   EntryRecord::remember({pending.file});
   return 0;
 }

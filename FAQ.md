@@ -213,7 +213,7 @@ Saving recipients in the **Users** dialog changes the recipient list (`.gpg-id`)
   ```
 
   - Without a signing key: delete a copy you do not need, then use **Share › Re-encrypt all passwords** on that folder.
-  - With a signing key: open **Users** for that folder, untick the person and save. A deleted list that this device has accepted is not replaced by the parent's list, also one without a generation line (written by `pass` or by QtPass before 2.0), and saving into that folder then stops with "Recipient list missing".
+  - With a signing key: open **Users** for that folder, untick the person and save. A deleted list that this device knows was there is not replaced by the parent's list, also one without a generation line (written by `pass` or by QtPass before 2.0), and saving into that folder then stops with "Recipient list missing" (see below).
   - If someone removed such a list on purpose, the folder cannot go back to the parent's list on this device. If Git still lists the deletion as a change, commit it first. Then open **Users** for it and save the recipients it should have, which gives it a fresh signed list of its own.
 
 - **Copies elsewhere.** Re-encrypting does not take back what the person could already read: Git history, backups and synced copies keep the old files. Change the passwords that matter.
@@ -244,6 +244,23 @@ Open **Users** for that folder, check the recipients and press **OK**. QtPass th
 
 With a signing key, a linked list was already refused, also with the native backend.
 
+### Saving says "Recipient list missing"
+
+With a signing key for recipient lists, a folder that had its own list does not go back to the list of the folder above it when that list is removed or replaced by a link. The list above was not signed for this folder, and anyone who can push could remove a list to hand the folder's entries to a wider group.
+
+QtPass takes it that a folder had a list when this device:
+
+- accepted that list or wrote it;
+- found it the first time it opened the store (folders whose name starts with a dot are left out);
+- saved an entry in that folder or in a folder below it.
+
+What to do:
+
+- If the list should still be there, restore `.gpg-id` and `.gpg-id.sig` from the Git history of the store.
+- If it was removed on purpose, a holder of the signing key opens **Users** for that folder, checks the recipients and saves. That writes and signs a fresh list. Until then, no device that knew the list can save in that folder.
+
+A list that came in with a pull and was removed again before this device saved anything in or below its folder is not missed: the list above applies there.
+
 ### Saving says "A recipient key is only a subkey"
 
 A line in `.gpg-id` names a key by a key ID or fingerprint that your keyring has only as a subkey of another key, and the line does not end in `!`.
@@ -266,7 +283,7 @@ With the native backend, QtPass asks before some saves that may hand an entry to
 - You edit an entry that this device does not know, in a folder that takes its recipients from a folder above it. The question names everyone the entry would be encrypted to. This case needs a signing key for recipient lists.
 - You add an entry, and a folder between it and the recipient list it takes holds entries (in it or below it), none of which this device knows. The question names everyone the entry would be encrypted to. This case needs a signing key too.
 
-"Know" means: saved from this device, or found when this device first opened the store. That first walk leaves out links and names that start with a dot. If it could not write its record, no entry of the store is known until this device saves it.
+"Know" means: saved from this device, or found when this device first opened the store. That first walk leaves out links and names that start with a dot. If it could not write its record, or could not note the recipient lists the folders have then, no entry of the store is known until this device saves it.
 
 A folder that someone renamed after removing its own recipient list looks like the last two cases. So does a folder a teammate made and filled after you first opened the store: there the question is a false alarm.
 It comes once per entry you edit. For new entries it stops when every folder between the entry and its list holds an entry saved from this device.

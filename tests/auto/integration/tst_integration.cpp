@@ -488,6 +488,7 @@ private Q_SLOTS:
   void imitatePass_multiRecipientReencryptChangesRecipients();
   void imitatePass_editNamesWhoWouldGainTheEntry();
   void imitatePass_editAsksForARenamedFolderWhateverItsIdsSay();
+  void imitatePass_aListThereAtFirstOpenIsMissedOnceRemoved();
   void mainWindow_asksBeforeTakingAnotherStoresId();
   void imitatePass_reencryptKeyListingWritesNoFile();
   void imitatePass_gitAttributesPinnedForStore();
@@ -2874,6 +2875,129 @@ void tst_integration::imitatePass_editAsksForARenamedFolderWhateverItsIdsSay() {
   QVERIFY2(
       reopened.readersANewEntryWouldGet(QStringLiteral("web/new")).isEmpty(),
       "a folder the store held when first opened is not asked about");
+}
+
+/**
+ * @brief A device opens a signed store for the first time and saves
+ *        nothing. Someone who can push, and is on the top list but not on
+ *        a folder's own, removes that folder's signed list. A save over an
+ *        entry there is refused and leaves its bytes as they were: the
+ *        entry counts as saved here since the first open, so without the
+ *        list on this device's record the save went to the top list's
+ *        readers with no question. Saving Users for the folder writes a
+ *        fresh list, and the save then goes to that list alone.
+ */
+void tst_integration::imitatePass_aListThereAtFirstOpenIsMissedOnceRemoved() {
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QtPassSettings::setPassStore(storeDir.path());
+  {
+    AppSettings s = QtPassSettings::load();
+    s.passSigningKey = m_keyFingerprint;
+    QtPassSettings::save(s);
+  }
+  const auto unsign = qScopeGuard([] {
+    AppSettings s = QtPassSettings::load();
+    s.passSigningKey.clear();
+    QtPassSettings::save(s);
+  });
+  // The store as a colleague made it: both keys at the top, the first
+  // alone in admins/, and an entry there.
+  {
+    ImitatePass pass;
+    {
+      AppSettings s = QtPassSettings::load();
+      s.useGit = false;
+      pass.init(s);
+      pass.updateEnv();
+    }
+    QSignalSpy errors(&pass, &Pass::processErrorExit);
+    QSignalSpy critical(&pass, &Pass::critical);
+    const auto initAndWait = [&](const QString &folder,
+                                 const QList<UserInfo> &users) {
+      QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+      pass.Init(folder + QLatin1Char('/'), users);
+      return waitForSignal(endSpy, 60000) && critical.isEmpty();
+    };
+    QVERIFY(initAndWait(storeDir.path(), {enabledUser(m_keyFingerprint),
+                                          enabledUser(m_keyFingerprint2)}));
+    QVERIFY(QDir(storeDir.path()).mkpath(QStringLiteral("admins")));
+    QVERIFY(initAndWait(QDir(storeDir.path()).filePath("admins"),
+                        {enabledUser(m_keyFingerprint)}));
+    QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+    pass.Insert(QStringLiteral("admins/root-pw"), QStringLiteral("secret\n"),
+                false);
+    QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(errors));
+  }
+
+  // This device's first sight of it: a copy at a path this run has not
+  // opened, as a fresh clone is.
+  QTemporaryDir clone;
+  QVERIFY(clone.isValid());
+  QDirIterator files(storeDir.path(), QDir::Files | QDir::Hidden,
+                     QDirIterator::Subdirectories);
+  while (files.hasNext()) {
+    const QString from = files.next();
+    const QString to =
+        QDir(clone.path())
+            .filePath(QDir(storeDir.path()).relativeFilePath(from));
+    QVERIFY(QDir().mkpath(QFileInfo(to).absolutePath()));
+    QVERIFY2(QFile::copy(from, to), qPrintable(from));
+  }
+  const QDir store(clone.path());
+  const QString list = store.filePath(QStringLiteral("admins/.gpg-id"));
+  const QString entry = store.filePath(QStringLiteral("admins/root-pw.gpg"));
+  QtPassSettings::setPassStore(clone.path());
+  ImitatePass pass;
+  {
+    AppSettings s = QtPassSettings::load();
+    s.useGit = false;
+    pass.init(s);
+    pass.updateEnv();
+  }
+  const std::optional<QString> shared = pass.storeIdKnownForAnotherStore();
+  QVERIFY(shared.has_value());
+  QVERIFY(pass.adoptStoreId(*shared));
+  QSignalSpy errors(&pass, &Pass::processErrorExit);
+  QSignalSpy critical(&pass, &Pass::critical);
+  QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+  QVERIFY(EntryRecord::known(entry));
+  QCOMPARE(GpgIdGeneration::seen(list), std::optional<bool>(true));
+
+  // The push: the folder's signed list is gone. Nothing was saved here.
+  const QByteArray before = readFileBytes(entry);
+  QVERIFY(!before.isEmpty());
+  QVERIFY(QFile::remove(list));
+  QVERIFY(QFile::remove(list + QStringLiteral(".sig")));
+  pass.Insert(QStringLiteral("admins/root-pw"), QStringLiteral("changed\n"),
+              true);
+  QTest::qWait(500);
+  QVERIFY(insertSpy.isEmpty());
+  QCOMPARE(critical.count(), 1);
+  QCOMPARE(critical.first().at(0).toString(),
+           QStringLiteral("Recipient list missing"));
+  QVERIFY2(critical.first().at(1).toString().contains(
+               QDir::toNativeSeparators(list)),
+           qPrintable(critical.first().at(1).toString()));
+  QCOMPARE(readFileBytes(entry), before);
+
+  // Users, saved for the folder by a holder of the signing key.
+  critical.clear();
+  {
+    QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+    pass.Init(store.filePath(QStringLiteral("admins")) + QLatin1Char('/'),
+              {enabledUser(m_keyFingerprint)});
+    QVERIFY(waitForSignal(endSpy, 60000));
+  }
+  QVERIFY2(critical.isEmpty(),
+           qPrintable(critical.isEmpty() ? QString()
+                                         : critical.last().at(1).toString()));
+  pass.Insert(QStringLiteral("admins/root-pw"), QStringLiteral("changed\n"),
+              true);
+  QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(errors));
+  QCOMPARE(
+      recipientKeyIds(m_gnupgHome.path(), entry),
+      QStringList{encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint)});
 }
 
 /**

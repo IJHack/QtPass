@@ -591,6 +591,18 @@ public:
   static auto getGpgIdPath(const QString &for_file, const QString &passStore)
       -> QString;
   /**
+   * @brief Note the own recipient list of every folder from that of
+   *        @p forFile up to, and not including, the store root
+   *        (GpgIdGeneration::noteSeen()): a save relies on the folders
+   *        above it keeping their lists, so one removed later is missed.
+   * @param forFile An entry, or a folder with a trailing separator.
+   * @param passStore The store's root.
+   * @param error Receives why the record could not be written.
+   * @return false when the lists could not be noted.
+   */
+  static auto noteListsAbove(const QString &forFile, const QString &passStore,
+                             QString *error = nullptr) -> bool;
+  /**
    * @brief The folder list getGpgIdPath() passed over on its way up to the
    * one it returns, if it passed one over that a signed store must not.
    *
