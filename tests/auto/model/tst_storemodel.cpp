@@ -39,6 +39,7 @@ private Q_SLOTS:
   void canDropFileOnDir();
   void canDropFileOnFile();
   void canDropDirOnFile();
+  void aDropAtTheEdgeOfAFolderRowIsRefused();
   void dropMimeDataRejectsSourceOutsideStore();
   void dropMimeDataRejectsAbsoluteOutsideSource();
   void dropMimeDataRejectsSymlinkEscape();
@@ -680,6 +681,77 @@ void tst_storemodel::canDropDirOnFile() {
                            fx.folderPath);
   QVERIFY(
       !fx.sm.canDropMimeData(mime.get(), Qt::MoveAction, 0, 0, fx.fileProxy()));
+}
+
+/**
+ * @brief A drop between two rows names the folder that holds them. Qt
+ *        reports the upper and lower edge of every row that way, so a drop
+ *        let go at the edge of a folder's row went to the folder one level
+ *        up and was re-encrypted for its readers. Refused next to a folder
+ *        row; between entries it still goes to the folder that holds them.
+ */
+void tst_storemodel::aDropAtTheEdgeOfAFolderRowIsRefused() {
+  QTemporaryDir dir;
+  QVERIFY(dir.isValid());
+  const QDir root(dir.path());
+  // Sorted: the folders first or last, as the platform has it; the rows
+  // are looked up, not assumed.
+  QVERIFY(root.mkpath(QStringLiteral("admins")));
+  QVERIFY(root.mkpath(QStringLiteral("alice")));
+  for (const QString &name :
+       {QStringLiteral("admins/vpn.gpg"), QStringLiteral("admins/wiki.gpg"),
+        QStringLiteral("alice/mail.gpg"), QStringLiteral("bank.gpg"),
+        QStringLiteral("card.gpg")}) {
+    QFile f(root.filePath(name));
+    QVERIFY(f.open(QFile::WriteOnly));
+    f.close();
+  }
+  QFileSystemModel fsm;
+  StoreModel sm;
+  fsm.setRootPath(dir.path());
+  sm.setModelAndStore(&fsm, dir.path());
+  sm.sort(0);
+  // Looked up where used: the model fills from a thread of its own, and an
+  // index held over a wait may name a row that is gone.
+  const auto top = [&]() { return sm.mapFromSource(fsm.index(dir.path())); };
+  const auto proxy = [&](const QString &name) {
+    return sm.mapFromSource(fsm.index(root.filePath(name)));
+  };
+  QTRY_COMPARE(sm.rowCount(top()), 4);
+  fsm.fetchMore(fsm.index(root.filePath(QStringLiteral("admins"))));
+  QTRY_COMPARE(sm.rowCount(proxy(QStringLiteral("admins"))), 2);
+  const QModelIndex admins = proxy(QStringLiteral("admins"));
+  const QString dragged = root.filePath(QStringLiteral("alice/mail.gpg"));
+  auto mime =
+      makeMimeData(dragAndDropInfoPasswordStore::ItemKind::File, dragged);
+  const auto can = [&](int row, const QModelIndex &parent) {
+    return sm.canDropMimeData(mime.get(), Qt::MoveAction, row, 0, parent);
+  };
+
+  // On the folder itself: into it.
+  QVERIFY(can(-1, admins));
+  // The upper and the lower edge of the row "admins": between it and a
+  // neighbour, which Qt reports as the store root. Refused.
+  QVERIFY2(!can(admins.row(), top()), "the upper edge of a folder's row");
+  QVERIFY2(!can(admins.row() + 1, top()), "the lower edge of a folder's row");
+  const QModelIndex alice = proxy(QStringLiteral("alice"));
+  QVERIFY(!can(alice.row(), top()));
+  QVERIFY(!can(alice.row() + 1, top()));
+  // dropMimeData() itself refuses it too, not only the hover check.
+  QVERIFY(
+      !sm.dropMimeData(mime.get(), Qt::MoveAction, admins.row() + 1, 0, top()));
+
+  // Between two entries of the store root: the root, as the line shows.
+  const QModelIndex bank = proxy(QStringLiteral("bank.gpg"));
+  const QModelIndex card = proxy(QStringLiteral("card.gpg"));
+  QCOMPARE(qAbs(bank.row() - card.row()), 1);
+  QVERIFY(can(qMax(bank.row(), card.row()), top()));
+  // Inside the folder, between and around its entries: the folder.
+  QVERIFY(can(0, admins));
+  QVERIFY(can(1, admins));
+  QVERIFY(can(2, admins));
+  // A row number past the end names no row: nothing to refuse it for.
+  QVERIFY(can(99, admins));
 }
 
 // ---------------------------------------------------------------------------

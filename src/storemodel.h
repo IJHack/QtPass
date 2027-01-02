@@ -76,6 +76,14 @@ private:
                          Qt::DropAction action, const QModelIndex &parent)
       -> bool;
   /**
+   * @brief Whether a row is a folder.
+   * @param row Row under @p parent; may be out of range.
+   * @param parent Proxy index of the folder that holds the row.
+   * @return true for a folder's row; false for an entry or no row at all.
+   */
+  [[nodiscard]] auto isFolderRow(int row, const QModelIndex &parent) const
+      -> bool;
+  /**
    * @brief Perform the actual Move/Copy for a validated drop.
    * @param cleanedSrc Canonical source path (inside the store).
    * @param cleanedDest Canonical destination path (inside the store).
@@ -245,9 +253,14 @@ public:
 
   /**
    * @brief Check if drop is possible.
+   *
+   * A drop between two rows (@p row >= 0) is refused when one of those rows
+   * is a folder's: the pointer is then on the edge of that folder's row,
+   * and the drop would go to the folder one level up.
    * @param data MIME data to drop.
    * @param action Drop action.
-   * @param row Target row.
+   * @param row -1 for a drop on @p parent itself; else the row under
+   *        @p parent the drop would go before.
    * @param column Target column.
    * @param parent Target parent index.
    * @return true if drop is possible.
