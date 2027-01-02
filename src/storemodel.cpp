@@ -381,8 +381,13 @@ auto StoreModel::executeDropAction(const StoreDragItem &info,
   // The backend is handed the path the item is to have, never the folder
   // it was dropped on: "into this folder" is decided here, from what the
   // user saw, and not again from the disk when the backend runs.
-  const QString inFolder =
-      QDir::cleanPath(Util::joinPath(cleanedDest, srcFileInfo.fileName()));
+  // The name comes from the cleaned source, the one the backend gets: a
+  // crafted payload that ends in "/." has no file name of its own.
+  const QString name = QFileInfo(cleanedSrc).fileName();
+  if (name.isEmpty()) {
+    return false;
+  }
+  const QString inFolder = QDir::cleanPath(Util::joinPath(cleanedDest, name));
   switch (info.kind) {
   case StoreDragItem::ItemKind::Directory:
     // Dropping a folder onto a folder: move/copy it *into* the target.
@@ -423,8 +428,9 @@ auto StoreModel::performDrop(const QString &cleanedSrc,
   if (action != Qt::MoveAction && action != Qt::CopyAction) {
     return true;
   }
-  // The pass backend re-encrypts the whole destination folder: asked first
-  // when an entry already there would gain a reader it does not have.
+  // The pass backend re-encrypts what it moves or copies where that lands:
+  // asked first when an entry already there would gain a reader it does
+  // not have.
   if (!PlainMessageBox::confirmPassRun(QApplication::activeWindow(), store,
                                        [this, &cleanedSrc, &cleanedDest] {
                                          return m_pass->entriesMoveWouldWiden(
@@ -436,7 +442,7 @@ auto StoreModel::performDrop(const QString &cleanedSrc,
   // for what was dragged, an entry or a folder: what lies there now must
   // still be that, or the name would be read for the other kind.
   const QFileInfo dragged(cleanedSrc);
-  if (dragged.isSymLink() || (folder ? !dragged.isDir() : !dragged.isFile())) {
+  if (folder ? !dragged.isDir() : !dragged.isFile()) {
     PlainMessageBox::warning(
         qobject_cast<QWidget *>(QObject::parent()),
         action == Qt::MoveAction ? tr("Not moved") : tr("Not copied"),

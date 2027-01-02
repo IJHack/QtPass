@@ -11,6 +11,7 @@
 #include "executor.h"
 #include "gpgidgeneration.h"
 #include "passbackendfactory.h"
+#include "pathvalidator.h"
 #include "util.h"
 #include <QCryptographicHash>
 #include <QDateTime>
@@ -2898,9 +2899,21 @@ auto ImitatePass::resolveMoveDestination(const QString &src,
   // the disk at this moment, so a folder that took the name since the user
   // chose it (a pull, another program) got the item, and everything in it
   // then passed for what the user moved.
-  const QString destFile = namedDestination(src, dest);
+  QString destFile = namedDestination(src, dest);
   const QFileInfo destInfo(destFile);
   const QString shown = QDir::toNativeSeparators(destFile);
+  // The callers check the name they were given. The path it makes is
+  // another one when that name is the store itself ("..", typed in Rename):
+  // with .gpg appended it lies beside the store.
+  if (const QString store = QDir::cleanPath(m_settings.passStore);
+      !m_settings.passStore.isEmpty() &&
+      PathValidator::storeRelativePath(store, destFile)
+          .value_or(QString())
+          .isEmpty()) {
+    return refuse(
+        tr("%1 is not inside the password store. Nothing was changed.")
+            .arg(shown));
+  }
   if (!QFileInfo(destInfo.path()).isDir()) {
     // No folder is made on the way: one dropped on and removed since would
     // come back under a name the user did not choose.
@@ -3161,7 +3174,7 @@ auto ImitatePass::copyDestination(const QString &src, const QString &dest,
   // The name the copy gets, judged as Move() judges it: .gpg appended, no
   // folder entered, nothing replaced without force.
   QString why;
-  const QString destFile = resolveMoveDestination(src, dest, force, &why);
+  QString destFile = resolveMoveDestination(src, dest, force, &why);
   if (destFile.isEmpty()) {
     return refuse(dest, why);
   }

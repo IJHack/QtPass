@@ -239,7 +239,10 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   - renaming a folder to the name of an existing folder is refused (it was
     put inside that folder);
   - the folder to move into must exist: one that is gone gives a message,
-    not an entry named after it;
+    not an entry named after it, and `pass` no longer makes it again
+    without its recipients list;
+  - a name that leaves the store (`..` typed in "Rename") is refused: the
+    native backend would have put the entry beside the store;
   - a rename to the name an entry already has says so (the native backend
     did nothing, without a word);
   - if what you dragged or renamed is no longer an entry, or no longer a
@@ -249,7 +252,14 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   What you lose: typing the name of an existing folder in "Rename" no longer
   moves the item into that folder. Drag it there, or type `folder/name`.
   With the native backend, an entry renamed to the name of a folder beside
-  it becomes an entry of that name next to the folder.
+  it becomes an entry of that name next to the folder. With the `pass`
+  backend you also lose three things `pass mv` itself does: `folder/name`
+  in "Rename" no longer makes a folder that is not there, an entry cannot
+  go into a folder that holds a folder of the entry's name (`pass` would
+  put it inside that one), and a folder cannot get a name that ends in
+  `.gpg` (`pass` takes it for an entry from then on). QtPass checks before
+  `pass` runs; a folder that takes the name after that check is still
+  entered by `pass` itself.
 
 - **"Force overwrite?" is about one entry.** An entry dropped on another
   entry asks before it replaces that one. After a No, the drop was still

@@ -731,6 +731,19 @@ void tst_storemodel::dropFolderOntoFolderNestsIt() {
   QCOMPARE(pass.ops.first().dest,
            QDir::cleanPath(fx.folderPath + QStringLiteral("/other")));
   QVERIFY(!pass.ops.first().force);
+
+  // A payload that ends in "/." (another program can offer one) has no
+  // file name of its own. The name comes from the source as the backend
+  // gets it, so the folder dropped on is still not handed over as a name.
+  pass.ops.clear();
+  auto dotted = makeMimeData(StoreDragItem::ItemKind::Directory,
+                             other + QStringLiteral("/."));
+  QVERIFY(
+      fx.sm.dropMimeData(dotted.get(), Qt::CopyAction, 0, 0, fx.folderProxy()));
+  QCOMPARE(pass.ops.size(), 1);
+  QCOMPARE(pass.ops.first().src, QDir::cleanPath(other));
+  QCOMPARE(pass.ops.first().dest,
+           QDir::cleanPath(fx.folderPath + QStringLiteral("/other")));
 }
 
 /**

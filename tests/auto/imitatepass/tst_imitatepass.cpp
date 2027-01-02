@@ -792,6 +792,7 @@ private Q_SLOTS:
   void removeWithoutGitReportsWhatItCannotRemove();
   void moveWithoutGitReportsAFailedMove();
   void moveOntoANameAFolderHasIsRefused();
+  void aNameThatLeavesTheStoreIsRefused();
   void aFailedForcedMoveWithoutGitKeepsTheDestination();
   void moveWithGitUsesGitMvAndCommits();
   void copyFailsWhenTheDestinationFolderDoesNotExist();
@@ -7901,6 +7902,81 @@ void tst_imitatepass::removeWithoutGitReportsWhatItCannotRemove() {
  *        entry handed a folder's name becomes an entry of that name beside
  *        the folder.
  */
+/**
+ * @brief The callers check the name they hand over; the path it makes is
+ *        another one when that name is the store itself, as ".." typed in
+ *        Rename is: with .gpg appended it lies beside the store. Nothing
+ *        is moved or copied to a path that is not inside the store.
+ */
+void tst_imitatepass::aNameThatLeavesTheStoreIsRefused() {
+  QTemporaryDir outer;
+  QVERIFY(outer.isValid());
+  const QString store = outer.filePath(QStringLiteral("store"));
+  QVERIFY(QDir().mkpath(store + QStringLiteral("/sub")));
+  QVERIFY(populateStore(store, 1));
+  const QDir root(store);
+  const QString entry = root.filePath(QStringLiteral("entry0.gpg"));
+  const QString inner = root.filePath(QStringLiteral("sub/x.gpg"));
+  QVERIFY(QFile::copy(entry, inner));
+  ImitatePass pass;
+  pass.init(settingsFor(store, unstartableGpg()));
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy started(&pass, &ImitatePass::startReencryptPath);
+  const auto listing = [&outer] {
+    QStringList all;
+    QDirIterator it(outer.path(), QDir::AllEntries | QDir::NoDotAndDotDot,
+                    QDirIterator::Subdirectories);
+    while (it.hasNext()) {
+      all << it.next();
+    }
+    all.sort();
+    return all;
+  };
+  const QStringList before = listing();
+  const auto refused = [&](const char *title) {
+    const bool ok =
+        criticalSpy.count() == 1 &&
+        criticalSpy.first().at(0).toString() == QLatin1String(title) &&
+        criticalSpy.first().at(1).toString().contains(
+            QStringLiteral("is not inside the password store"));
+    if (!ok) {
+      qWarning("%d message(s)%s", int(criticalSpy.count()),
+               criticalSpy.isEmpty()
+                   ? ""
+                   : qPrintable(QStringLiteral(": ") +
+                                criticalSpy.first().at(1).toString()));
+    }
+    criticalSpy.clear();
+    return ok;
+  };
+  // ".." typed in Rename, in a folder of the store's root.
+  pass.Move(inner, root.filePath(QStringLiteral("sub/..")), false);
+  QVERIFY(refused("Move failed"));
+  // The store itself, and "." typed for an entry in the root.
+  pass.Move(entry, store, false);
+  QVERIFY(refused("Move failed"));
+  pass.Move(entry, root.filePath(QStringLiteral(".")), false);
+  QVERIFY(refused("Move failed"));
+  pass.Copy(entry, store, false);
+  QVERIFY(refused("Copy failed"));
+  // A path outside it, for an entry and for a folder.
+  pass.Move(entry, outer.filePath(QStringLiteral("elsewhere")), false);
+  QVERIFY(refused("Move failed"));
+  pass.Copy(entry, root.filePath(QStringLiteral("../elsewhere.gpg")), false);
+  QVERIFY(refused("Copy failed"));
+  pass.Move(root.filePath(QStringLiteral("sub")),
+            outer.filePath(QStringLiteral("elsewhere")), false);
+  QVERIFY(refused("Move failed"));
+  QCOMPARE(listing(), before);
+  QCOMPARE(started.count(), 0);
+
+  // Inside the store the same spelling is a name like any other.
+  pass.Move(inner, root.filePath(QStringLiteral("sub/../up")), false);
+  QCOMPARE(criticalSpy.count(), 0);
+  QVERIFY(QFileInfo(root.filePath(QStringLiteral("up.gpg"))).isFile());
+  QVERIFY(!QFileInfo::exists(inner));
+}
+
 void tst_imitatepass::moveOntoANameAFolderHasIsRefused() {
   QTemporaryDir storeDir;
   QVERIFY(storeDir.isValid());

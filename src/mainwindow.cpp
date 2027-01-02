@@ -2349,7 +2349,7 @@ void MainWindow::renameFolder() {
   }
   // The new name was made for a folder, and questions stood open since.
   const QFileInfo renamed(srcDir);
-  if (renamed.isSymLink() || !renamed.isDir()) {
+  if (!renamed.isDir()) {
     PlainMessageBox::warning(this, tr("Rename folder"),
                              sourceChangedText(srcDir));
     return;
@@ -2410,7 +2410,7 @@ void MainWindow::renamePassword() {
   }
   // The new name was made for an entry, and questions stood open since.
   const QFileInfo renamed(file);
-  if (renamed.isSymLink() || !renamed.isFile()) {
+  if (!renamed.isFile()) {
     PlainMessageBox::warning(this, tr("Rename file"), sourceChangedText(file));
     return;
   }

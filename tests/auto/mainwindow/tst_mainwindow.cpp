@@ -7462,7 +7462,10 @@ void tst_mainwindow::renameTakesTheNameAsANameOnly() {
   }
   const QDir store(m_storeDir.path());
   const auto cleanup = qScopeGuard([&store] {
-    for (const char *name : {"rn-team", "rn-other", "rn-new", "rn-flip.gpg"}) {
+    QFile::remove(store.filePath(QStringLiteral("rn-link")));
+    QFile::remove(QDir::cleanPath(store.path()) + QStringLiteral(".gpg"));
+    for (const char *name :
+         {"rn-team", "rn-other", "rn-new", "rn-flip.gpg", "rn-deep"}) {
       QDir(store.filePath(QLatin1String(name))).removeRecursively();
     }
     for (const char *name : {"rn-a.gpg", "rn-team.gpg", "rn-other",
@@ -7472,7 +7475,8 @@ void tst_mainwindow::renameTakesTheNameAsANameOnly() {
   });
   QVERIFY(store.mkpath(QStringLiteral("rn-team")));
   QVERIFY(store.mkpath(QStringLiteral("rn-other")));
-  for (const char *name : {"rn-a.gpg", "rn-flip.gpg"}) {
+  QVERIFY(store.mkpath(QStringLiteral("rn-deep")));
+  for (const char *name : {"rn-a.gpg", "rn-flip.gpg", "rn-deep/in.gpg"}) {
     QFile f(store.filePath(QLatin1String(name)));
     QVERIFY(f.open(QIODevice::WriteOnly));
     f.write("not really encrypted");
@@ -7545,6 +7549,42 @@ void tst_mainwindow::renameTakesTheNameAsANameOnly() {
              qPrintable(driver.boxTexts.join(QStringLiteral(" | "))));
   }
   QVERIFY(QFileInfo(store.filePath(QStringLiteral("rn-flip.gpg"))).isFile());
+
+  // ".." names the store itself here, and the entry's path would lie
+  // beside the store: refused, the entry stays where it is.
+  QVERIFY(selectPath(store.filePath(QStringLiteral("rn-deep/in.gpg"))));
+  {
+    ModalDriver driver(typeIntoInputDialog(QStringLiteral("..")));
+    QVERIFY(QMetaObject::invokeMethod(m_window.data(), "renamePassword",
+                                      Qt::DirectConnection));
+    COMPARE_BOX_TITLES(driver.boxTitles,
+                       QStringList{QStringLiteral("Move failed")});
+    QVERIFY2(driver.boxTexts.join(QChar(u' '))
+                 .contains(QStringLiteral("is not inside the password store")),
+             qPrintable(driver.boxTexts.join(QStringLiteral(" | "))));
+  }
+  QVERIFY(QFileInfo(store.filePath(QStringLiteral("rn-deep/in.gpg"))).isFile());
+  QVERIFY(!QFileInfo::exists(QDir::cleanPath(store.path()) +
+                             QStringLiteral(".gpg")));
+
+#ifndef Q_OS_WIN
+  // A link is told it is a link, not that it changed in the meantime.
+  QVERIFY(QFile::link(store.filePath(QStringLiteral("rn-team")),
+                      store.filePath(QStringLiteral("rn-link"))));
+  QVERIFY(waitForQuietTree());
+  QVERIFY(selectPath(store.filePath(QStringLiteral("rn-link"))));
+  {
+    ModalDriver driver(typeIntoInputDialog(QStringLiteral("rn-linked")));
+    QVERIFY(QMetaObject::invokeMethod(m_window.data(), "renameFolder",
+                                      Qt::DirectConnection));
+    const QString said = driver.boxTexts.join(QStringLiteral(" | "));
+    QVERIFY2(said.contains(QStringLiteral("symbolic link")) &&
+                 !said.contains(QStringLiteral("changed in the meantime")),
+             qPrintable(said));
+  }
+  QVERIFY(QFile::remove(store.filePath(QStringLiteral("rn-link"))));
+  QVERIFY(!QFileInfo::exists(store.filePath(QStringLiteral("rn-linked"))));
+#endif
 
   // While the name is asked for, a folder takes the entry's place, and an
   // entry the folder's: nothing is renamed.

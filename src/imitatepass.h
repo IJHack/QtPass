@@ -849,7 +849,8 @@ private:
    * earlier move or a re-encryption still has to settle: moving it again
    * meanwhile would leave the run for the place it is no longer at.
    * @param src What is to be moved.
-   * @param destFile Where to, as resolveMoveDestination() gave it.
+   * @param destFile The path it is to have, `.gpg` included for an entry;
+   * nothing need be known about what is there.
    * @return true if refused (the user told).
    */
   auto refuseOverlappingMove(const QString &src, const QString &destFile)

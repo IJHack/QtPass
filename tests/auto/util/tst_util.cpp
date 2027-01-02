@@ -1335,6 +1335,12 @@ void tst_util::imitatePassResolveMoveDestinationDir() {
                  why.contains(QDir::toNativeSeparators(folder)),
              qPrintable(why));
   }
+  // Nor does it replace an entry, with a Yes that was about an entry.
+  why.clear();
+  QVERIFY(pass.resolveMoveDestination(other, srcPath, true, &why).isEmpty());
+  QVERIFY2(why.contains(QStringLiteral("already exists")) &&
+               !why.contains(QStringLiteral("A folder named")),
+           qPrintable(why));
   why.clear();
   QCOMPARE(pass.resolveMoveDestination(other, folder + "/other", false, &why),
            folder + "/other");
@@ -1388,6 +1394,18 @@ void tst_util::imitatePassResolveMoveDestinationOwnName() {
   QCOMPARE(pass.resolveMoveDestination(entry, respelled, false, &why),
            respelled);
   QVERIFY2(why.isEmpty(), qPrintable(why));
+
+  // Another entry whose name differs in case only is not the entry.
+  const QString cased = tmpDir.path() + "/LOGIN.gpg";
+  if (!QFileInfo::exists(cased)) {
+    QFile file(cased);
+    QVERIFY(file.open(QFile::WriteOnly));
+    file.write("another");
+    file.close();
+    QVERIFY(pass.resolveMoveDestination(entry, cased, false, &why).isEmpty());
+    QVERIFY2(why.contains(QStringLiteral("already exists")), qPrintable(why));
+    why.clear();
+  }
 
   const QString linked = tmpDir.path() + "/other.gpg";
   QCOMPARE(::link(QFile::encodeName(entry).constData(),

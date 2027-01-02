@@ -134,8 +134,11 @@ Git would put the entry inside that folder and call the move done. QtPass would 
 - Rename or remove one of the two, then move again. A folder called `something.gpg` is unusual: look at what it holds and who made it (`git log -- team/wifi.gpg`) before you trust it.
 - A folder dropped on a folder goes into that folder. A folder of its own name already in there is refused, and so is renaming a folder to the name of an existing folder: QtPass does not merge two folders or put one inside the other by name.
 - The name you type in "Rename" is the new name, never a folder to move into. To move something into a folder, drag it there, or type `folder/name`. With the native backend, an entry renamed to the name of a folder beside it becomes an entry of that name next to the folder. The `pass` backend refuses that rename ("pass would put this inside it"): `pass mv` would put the entry inside the folder.
-- "The folder ... does not exist" means the folder you dropped on, or named, is gone: another program or a pull removed it. Nothing was moved.
-- "... changed in the meantime" means that what you dragged or renamed was an entry and is now a folder, or the reverse. Nothing was changed; do it again once the list shows the store as it is.
+- "The folder ... does not exist" means the folder you dropped on, or named, is gone: another program or a pull removed it. Nothing was moved. QtPass makes no folder on the way, also not with the `pass` backend: make the folder first.
+- With the `pass` backend, an entry cannot be moved or copied into a folder that holds a folder of the entry's name (`wifi` into `team` when `team/wifi` is a folder): `pass mv` would put it inside that one. Rename one of them first, or use the native backend.
+- With the `pass` backend, a folder cannot get a name that ends in `.gpg`: `pass` takes such a folder for an entry and reports it as not re-encrypted, every time.
+- "... is not inside the password store" follows a name such as `..` that ends outside the store. Nothing was changed.
+- "... changed in the meantime" means that what you dragged or renamed was an entry and is now a folder, or the reverse, or is gone. Nothing was changed; do it again once the list shows the store as it is.
 - "Only an entry can replace an entry" follows a Yes to "Force overwrite?" when what you dropped on is no longer an entry but a folder. Nothing was changed; look at that folder first.
 
 ### A move says "Moved, but not where you meant"

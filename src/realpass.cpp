@@ -28,10 +28,6 @@
 #include <algorithm>
 #include <utility>
 
-#ifndef Q_OS_WIN
-#include <sys/stat.h>
-#endif
-
 using Enums::GIT_COMMIT;
 using Enums::GIT_INIT;
 using Enums::GIT_PULL;
@@ -1765,6 +1761,30 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
     return;
   }
 
+  const auto refuse = [this, id](const QString &why) {
+    emit startingExecuteWrapper();
+    emit critical(id == PASS_MOVE ? tr("Not moved") : tr("Not copied"), why);
+    emit processErrorExit(1, why);
+  };
+  const QFileInfo newInfo(target.newPath);
+  if (!QFileInfo(newInfo.path()).isDir()) {
+    // pass makes the folders on the way (mkdir -p). One that was dropped
+    // on and removed since would come back without its recipients list,
+    // and what is moved would be encrypted for the list above it.
+    refuse(tr("The folder %1 does not exist. Nothing was changed.")
+               .arg(QDir::toNativeSeparators(newInfo.path())));
+    return;
+  }
+  if (srcFileInfo.isDir() &&
+      newInfo.fileName().endsWith(QLatin1String(".gpg"), Qt::CaseInsensitive)) {
+    // pass finds what to re-encrypt by name (find -iname '*.gpg'), files
+    // or not: it would take the folder for an entry, now and in every
+    // later run over it, and report it as not re-encrypted.
+    refuse(tr("pass takes a folder whose name ends in .gpg for an entry, "
+              "and would report it as not re-encrypted. Nothing was "
+              "changed; choose another name."));
+    return;
+  }
   if (stopsAtOccupiedTarget(id, src, srcFileInfo, dest, target.newPath,
                             force) ||
       refuseMoveOrCopyRisks(id, src, srcFileInfo, target)) {

@@ -1259,14 +1259,13 @@ void tst_realpass::signedListIsCheckedAsTheNativeBackendDoes() {
   QVERIFY2(passRan(), "re-initialising a folder whose list was removed");
   QCOMPARE(critical.count(), before + 8);
 
-  // A target in a folder that does not exist yet gets the list above it,
-  // as pass looks it up: a rolled-back one there is refused.
+  // A target in a folder that does not exist is refused whatever the list
+  // above it says: pass would make the folder.
   QVERIFY(rolledBack(QStringLiteral("a")));
   QFile::remove(m_log);
   pass.Move(QDir(store).filePath(QStringLiteral("entry.gpg")),
             QDir(store).filePath(QStringLiteral("a/new/renamed.gpg")), false);
-  QVERIFY2(!passRan(), "a target under a missing folder is checked against "
-                       "the list above it");
+  QVERIFY2(!passRan(), "no folder is made on the way");
   QCOMPARE(critical.count(), before + 9);
 }
 
@@ -2279,6 +2278,7 @@ void tst_realpass::moveAndCopyJudgeWherePassWrites() {
   });
   QVERIFY(QDir(base).mkpath(QStringLiteral("team/sub")));
   QVERIFY(QDir(base).mkpath(QStringLiteral("drop/sub/sub")));
+  QVERIFY(QDir(base).mkpath(QStringLiteral("named.gpg")));
   for (const char *name : {"team/sub/e.gpg", "team.gpg", "x.gpg", "y.gpg",
                            "keep.gpg", "drop/x.gpg"}) {
     QFile f(base + QString::fromLatin1(name));
@@ -2298,18 +2298,6 @@ void tst_realpass::moveAndCopyJudgeWherePassWrites() {
 
   QScopedPointer<RealPass> pass(makePass());
   QSignalSpy criticalSpy(pass.data(), &Pass::critical);
-  // Rename folder to "out.gpg": a folder keeps the name it is given, so
-  // pass is handed "out.gpg", not "out", the linked folder it would move
-  // the folder into.
-  pass->Move(base + QStringLiteral("team"), base + QStringLiteral("out.gpg"),
-             false);
-  QCOMPARE(waitForCall().args,
-           (QStringList{QStringLiteral("mv"), QStringLiteral("--"),
-                        QStringLiteral("resolve/team/"),
-                        QStringLiteral("resolve/out.gpg")}));
-  QCOMPARE(criticalSpy.count(), 0);
-  QFile::remove(m_log);
-
   const auto shown = [](const QString &path) {
     return QDir::toNativeSeparators(QDir::cleanPath(path));
   };
@@ -2318,7 +2306,30 @@ void tst_realpass::moveAndCopyJudgeWherePassWrites() {
       QStringLiteral("A folder named %1 already exists");
   const QString entryThere =
       QStringLiteral("%1 already exists, and pass would replace it");
+  const QString missing = QStringLiteral("The folder %1 does not exist");
   QStringList expected;
+  // Rename folder to "out.gpg": a folder keeps the name it is given, and
+  // pass takes a folder of such a name for an entry from then on. Not
+  // "out" either, the linked folder it would move the folder into.
+  pass->Move(base + QStringLiteral("team"), base + QStringLiteral("out.gpg"),
+             false);
+  expected << QStringLiteral("whose name ends in .gpg");
+  pass->Copy(base + QStringLiteral("team/sub"),
+             base + QStringLiteral("drop/new.GPG"), false);
+  expected << QStringLiteral("whose name ends in .gpg");
+  // A folder that is not there: pass would make it (mkdir -p), without
+  // the recipients list the folder dropped on had.
+  pass->Move(base + QStringLiteral("x.gpg"),
+             base + QStringLiteral("gone/x.gpg"), false);
+  expected << missing.arg(shown(base + QStringLiteral("gone")));
+  pass->Copy(base + QStringLiteral("team/sub"),
+             base + QStringLiteral("gone/deeper/sub"), false);
+  expected << missing.arg(shown(base + QStringLiteral("gone/deeper")));
+  // An entry dropped on a folder that holds a folder of the entry's name:
+  // pass would put it inside that one.
+  pass->Move(base + QStringLiteral("x.gpg"),
+             base + QStringLiteral("drop/sub.gpg"), false);
+  expected << folderThere.arg(shown(base + QStringLiteral("drop/sub")));
   // Rename folder to "out": pass moves it into the linked folder "out".
   pass->Move(base + QStringLiteral("team"), base + QStringLiteral("out"),
              false);
@@ -2336,6 +2347,11 @@ void tst_realpass::moveAndCopyJudgeWherePassWrites() {
   pass->Move(base + QStringLiteral("x.gpg"), base + QStringLiteral("drop"),
              false);
   expected << folderThere.arg(shown(base + QStringLiteral("drop")));
+  // A Yes to replacing an entry, and a folder has that very name by now:
+  // the Yes was about an entry.
+  pass->Move(base + QStringLiteral("x.gpg"), base + QStringLiteral("named.gpg"),
+             true);
+  expected << folderThere.arg(shown(base + QStringLiteral("named.gpg")));
   // A folder dropped on one that holds a folder of its name, handed over as
   // the path in that folder (drop/sub): pass would nest it at drop/sub/sub,
   // and cp -r would merge into what is there and write through the link
