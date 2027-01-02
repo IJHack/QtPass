@@ -64,6 +64,7 @@ private Q_SLOTS:
   void rootIndexForMatchesManualMapping();
   void filterAcceptsAColonName();
   void dropAsksBeforeAPassRunGivesEntriesNewReaders();
+  void noToForceOverwriteCallsNoBackend();
 };
 
 /**
@@ -999,6 +1000,77 @@ void tst_storemodel::dropAsksBeforeAPassRunGivesEntriesNewReaders() {
   QCOMPARE(asked.size(), 2);
   QCOMPARE(pass.moved.size(), 1);
   QVERIFY2(allPlain, "entry names are never read as markup");
+}
+
+namespace {
+/// A pass that records the moves and copies it is asked for.
+class MoveCopyPass : public Pass {
+public:
+  void GitInit() override {}
+  void GitPull() override {}
+  void GitPull_b() override {}
+  void GitPush() override {}
+  void Show(QString) override {}
+  void OtpGenerate(QString) override {}
+  void Insert(QString, QString, bool) override {}
+  void Remove(QString, bool) override {}
+  void Move(const QString, const QString dest, const bool force) override {
+    calls << QStringLiteral("move %1 %2").arg(dest).arg(force ? 1 : 0);
+  }
+  void Copy(const QString, const QString dest, const bool force) override {
+    calls << QStringLiteral("copy %1 %2").arg(dest).arg(force ? 1 : 0);
+  }
+  void Init(QString, const QList<UserInfo> &) override {}
+  void Grep(QString, bool) override {}
+  QStringList calls;
+};
+} // namespace
+
+/**
+ * @brief An entry dropped on another entry asks "Force overwrite?". After
+ *        a No the drop was handed to the backend all the same, as "not
+ *        forced": the backend looked at the store again, and moved or
+ *        copied the entry into a folder that had taken the place of the
+ *        entry dropped on. No calls no backend; Yes is one forced move.
+ */
+void tst_storemodel::noToForceOverwriteCallsNoBackend() {
+  DropFixture fx;
+  const QString other = fx.tempDir.path() + QStringLiteral("/other.gpg");
+  {
+    QFile f(other);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+  }
+  MoveCopyPass pass;
+  fx.sm.setPass(&pass);
+  QMessageBox::StandardButton answer = QMessageBox::No;
+  int asked = 0;
+  QTimer poker;
+  poker.setInterval(20);
+  QObject::connect(&poker, &QTimer::timeout, [&asked, &answer]() {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box == nullptr || box->property("tst_driven").toBool()) {
+      return;
+    }
+    box->setProperty("tst_driven", true);
+    ++asked;
+    box->button(answer)->click();
+  });
+  poker.start();
+  for (const Qt::DropAction action : {Qt::MoveAction, Qt::CopyAction}) {
+    auto mime =
+        makeMimeData(dragAndDropInfoPasswordStore::ItemKind::File, other);
+    QVERIFY(!fx.sm.dropMimeData(mime.get(), action, -1, 0, fx.fileProxy()));
+  }
+  QCOMPARE(asked, 2);
+  QVERIFY2(pass.calls.isEmpty(), qPrintable(pass.calls.join(';')));
+  answer = QMessageBox::Yes;
+  auto mime = makeMimeData(dragAndDropInfoPasswordStore::ItemKind::File, other);
+  QVERIFY(
+      fx.sm.dropMimeData(mime.get(), Qt::MoveAction, -1, 0, fx.fileProxy()));
+  QCOMPARE(asked, 3);
+  QCOMPARE(pass.calls,
+           QStringList{
+               QStringLiteral("move %1 1").arg(QDir::cleanPath(fx.filePath))});
 }
 
 QTEST_MAIN(tst_storemodel)
