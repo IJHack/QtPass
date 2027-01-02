@@ -29,6 +29,7 @@ var class_real_pass =
     [ "listLinesUnder", "class_real_pass.html#ac529c24c10f386ba45af0896eaebf6f1", null ],
     [ "listSigner", "class_real_pass.html#af4b087c502643f89c605c2c80e172cda", null ],
     [ "Move", "class_real_pass.html#acbbb510bd58cdceae53d34985453fc83", null ],
+    [ "noteLists", "class_real_pass.html#ac2c146906b5f33fcdaa52bd28f1276d8", null ],
     [ "onDequeuing", "class_real_pass.html#a6d7163b691663d92f31ca20886f9979f", null ],
     [ "passMoveOrCopy", "class_real_pass.html#a7dc41cbf604316f975dfb6dc2786a794", null ],
     [ "passMoveTarget", "class_real_pass.html#a31a3137e7df0e1e3929f0c9e30e18662", null ],

@@ -1,0 +1,9 @@
+<map id="RealPass::noteLists" name="RealPass::noteLists">
+<area shape="rect" id="Node000001" title="With signed lists, note the lists that apply at path (noteListsAt()), so one removed later is missed...." alt="" coords="448,32,594,60"/>
+<area shape="rect" id="Node000002" href="$class_real_pass.html#ad5a3fe972f0a97279d4d342c82166afa" title="Finish a pass init, mv or cp: hold the automatic push for a run that left entries to the previous rec..." alt="" coords="192,5,400,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="430,35,401,34,401,29,435,35"/>
+<area shape="rect" id="Node000004" href="$class_real_pass.html#a5b057992bb1c2a55d9febbca4535f830" title="Insert new password." alt="" coords="234,57,358,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="435,56,359,67,358,62,430,56"/>
+<area shape="rect" id="Node000003" href="$class_real_pass.html#acd99293fa04b5b21721a75f3afe0fe2b" title="Finish a process; a linked&#45;folder removal commit (GIT_COMMIT, which RealPass uses for nothing else) i..." alt="" coords="5,5,144,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="174,20,144,22,143,17,179,18"/>
+</map>

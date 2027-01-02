@@ -86,6 +86,7 @@ var class_pass =
     [ "loggableArgs", "class_pass.html#abaa0009c06b9b53f6c5963763532c7d9", null ],
     [ "maxOutputArgs", "class_pass.html#a5a0b433814c3701da1bdb0b7bd87052a", null ],
     [ "Move", "class_pass.html#a386cbd930f4feac9275170912d45b3a3", null ],
+    [ "noteListsAt", "class_pass.html#ad8a9aec2ec61835dbc57dc711cc0a7f7", null ],
     [ "parseRecipients", "class_pass.html#af96d0b4d081c5e1801e84f568ccb8d0f", null ],
     [ "passReadsDifferently", "class_pass.html#a21da5fca64287d0e305b4ad36af154eb", null ],
     [ "pinStoreGitAttributes", "class_pass.html#a1526999ab49ca03ff5da126bbab21215", null ],

@@ -1,7 +1,9 @@
 <map id="src/entryrecord.h" name="src/entryrecord.h">
-<area shape="rect" id="Node000001" title="EntryRecord: the entry paths this device has saved, kept outside the store." alt="" coords="26,5,158,33"/>
+<area shape="rect" id="Node000001" title="EntryRecord: the entry paths this device has saved, kept outside the store." alt="" coords="80,5,211,33"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,81,75,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,32,60,70,56,67,80,35"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,33,72,74,69,70,124,34"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="99,81,192,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="103,31,130,68,124,68,100,36"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,32,148,66,143,64,144,36"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="216,81,290,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="165,31,224,72,219,72,164,36"/>
 </map>

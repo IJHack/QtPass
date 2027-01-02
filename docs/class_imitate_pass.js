@@ -101,6 +101,7 @@ var class_imitate_pass =
     [ "refuseInitBeforeWrite", "class_imitate_pass.html#ac2b10e33bee018dd0803ac0f2fcf1d62", null ],
     [ "refuseLinkedGpgIdFolder", "class_imitate_pass.html#abe06761236eb789f13dd4e8814ce7f15", null ],
     [ "refuseOverlappingMove", "class_imitate_pass.html#a25f2bfd2e3f97cf4d4ae8696ac81709f", null ],
+    [ "rememberSaved", "class_imitate_pass.html#af35deff8dfe14343f65e27f1cd1e0873", null ],
     [ "rememberUnexpected", "class_imitate_pass.html#a7d7f1824009c1218dcfb4dd5c5f82c4c", null ],
     [ "Remove", "class_imitate_pass.html#a181e512eff4b82f5078af432c369d4ee", null ],
     [ "reportFailedEntries", "class_imitate_pass.html#aed34b743092e5a488e1bd96749f76977", null ],

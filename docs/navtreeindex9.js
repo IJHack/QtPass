@@ -1,5 +1,10 @@
 var NAVTREEINDEX9 =
 {
+"struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073aa1a914735b205424ba6c40b85528d78a":[1,0,3,2,0,0],
+"struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073ad37b1f6c0512e2118cee17fea015b699":[1,0,3,2,0,3],
+"struct_pass_1_1_skipped_walk.html":[1,0,3,0],
+"struct_pass_1_1_skipped_walk.html#a00b5c0c7d471035bded05e3eb3d4e679":[1,0,3,0,1],
+"struct_pass_1_1_skipped_walk.html#aca19a6cf99efa09ed47299a049a76eda":[1,0,3,0,0],
 "struct_password_configuration.html":[1,3,4],
 "struct_password_configuration.html#a1f0990ce1daaecb8852976eeb7df61bd":[1,3,4,3],
 "struct_password_configuration.html#a6a47dc673e03fd9a8f71f7b44ddb16d3":[1,3,4,4],

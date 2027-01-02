@@ -47,13 +47,13 @@
   </g>
 </defs>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
-<svg id="graph" class="graph" data-view-width="795" data-view-height="74" data-section-id="dynsection-9">
+<svg id="graph" class="graph" data-view-width="795" data-view-height="74" data-section-id="dynsection-10">
 <g id="viewport">
 <title>EntryRecord::seedStore</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Record every entry of a store the first time it is seen; later calls for the same store do nothing....">
+<g id="a_Node000001"><a xlink:title="Record every entry of a store the first time it is seen, and note the recipient list of every folder ...">
 <polygon fill="#999999" stroke="#666666" points="787.25,-39.75 657.25,-39.75 657.25,-19 787.25,-19 787.25,-39.75"/>
 <text xml:space="preserve" text-anchor="middle" x="722.25" y="-26.25" font-family="Helvetica,sans-Serif" font-size="10.00">EntryRecord::seedStore</text>
 </a>

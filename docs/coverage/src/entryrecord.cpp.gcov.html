@@ -42,27 +42,27 @@
             <td class="headerValue">QtPass</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryHi">96.0&nbsp;%</td>
-            <td class="headerCovTableEntry">100</td>
-            <td class="headerCovTableEntry">96</td>
+            <td class="headerCovTableEntryHi">97.0&nbsp;%</td>
+            <td class="headerCovTableEntry">134</td>
+            <td class="headerCovTableEntry">130</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 13:44:30</td>
+            <td class="headerValue">2027-01-02 16:55:43</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
-            <td class="headerCovTableEntry">14</td>
-            <td class="headerCovTableEntry">14</td>
+            <td class="headerCovTableEntry">16</td>
+            <td class="headerCovTableEntry">16</td>
           </tr>
           <tr>
             <td></td>
             <td></td>
             <td></td>
             <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryMed">78.2&nbsp;%</td>
-            <td class="headerCovTableEntry">101</td>
-            <td class="headerCovTableEntry">79</td>
+            <td class="headerCovTableEntryMed">80.6&nbsp;%</td>
+            <td class="headerCovTableEntry">139</td>
+            <td class="headerCovTableEntry">112</td>
           </tr>
                   <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -105,215 +105,297 @@
 <span id="L23"><span class="lineNum">      23</span>                 :             : namespace {</span>
 <span id="L24"><span class="lineNum">      24</span>                 :             : </span>
 <span id="L25"><span class="lineNum">      25</span>                 :             : constexpr int kRecordFormat = 1;</span>
-<span id="L26"><span class="lineNum">      26</span>                 :             : /// More entries than any store holds: past it a seed stops rather than</span>
-<span id="L27"><span class="lineNum">      27</span>                 :             : /// fill the record with a runaway tree.</span>
-<span id="L28"><span class="lineNum">      28</span>                 :             : constexpr int kMaxSeeded = 200000;</span>
-<span id="L29"><span class="lineNum">      29</span>                 :             : constexpr int kLockTimeoutMs = 2000;</span>
-<span id="L30"><span class="lineNum">      30</span>                 :             : </span>
-<span id="L31"><span class="lineNum">      31</span>                 :             : /**</span>
-<span id="L32"><span class="lineNum">      32</span>                 :             :  * @brief The record: hashed entry paths and hashed store roots seeded.</span>
-<span id="L33"><span class="lineNum">      33</span>                 :             :  */</span>
-<span id="L34"><span class="lineNum">      34</span>                 :<span class="tlaGNC">         724 : struct Record {</span></span>
-<span id="L35"><span class="lineNum">      35</span>                 :             :   QJsonObject entries; ///&lt; Path hash to 1.</span>
-<span id="L36"><span class="lineNum">      36</span>                 :             :   QJsonObject stores;  ///&lt; Store root hash to 1.</span>
-<span id="L37"><span class="lineNum">      37</span>                 :             : };</span>
-<span id="L38"><span class="lineNum">      38</span>                 :             : </span>
-<span id="L39"><span class="lineNum">      39</span>                 :             : /**</span>
-<span id="L40"><span class="lineNum">      40</span>                 :             :  * @brief Read the record.</span>
-<span id="L41"><span class="lineNum">      41</span>                 :             :  * @return It, empty when there is none yet; nothing when it cannot be read.</span>
+<span id="L26"><span class="lineNum">      26</span>                 :             : /// A store's mark once its entries were taken; a release candidate of 2.0</span>
+<span id="L27"><span class="lineNum">      27</span>                 :             : /// stopped there.</span>
+<span id="L28"><span class="lineNum">      28</span>                 :             : constexpr int kSeededEntries = 1;</span>
+<span id="L29"><span class="lineNum">      29</span>                 :             : /// A store's mark once the recipient lists of its folders were noted too.</span>
+<span id="L30"><span class="lineNum">      30</span>                 :             : constexpr int kSeededLists = 2;</span>
+<span id="L31"><span class="lineNum">      31</span>                 :             : /// More entries than any store holds: past it a seed stops rather than</span>
+<span id="L32"><span class="lineNum">      32</span>                 :             : /// fill the record with a runaway tree.</span>
+<span id="L33"><span class="lineNum">      33</span>                 :             : constexpr int kMaxSeeded = 200000;</span>
+<span id="L34"><span class="lineNum">      34</span>                 :             : /// More recipient lists than any store holds. The record they are noted in</span>
+<span id="L35"><span class="lineNum">      35</span>                 :             : /// is read whole at every save, and holds the accepted lists of all stores:</span>
+<span id="L36"><span class="lineNum">      36</span>                 :             : /// a push of countless folders must not fill it.</span>
+<span id="L37"><span class="lineNum">      37</span>                 :             : constexpr int kMaxLists = 10000;</span>
+<span id="L38"><span class="lineNum">      38</span>                 :             : constexpr int kLockTimeoutMs = 2000;</span>
+<span id="L39"><span class="lineNum">      39</span>                 :             : </span>
+<span id="L40"><span class="lineNum">      40</span>                 :             : /**</span>
+<span id="L41"><span class="lineNum">      41</span>                 :             :  * @brief The record: hashed entry paths and hashed store roots seeded.</span>
 <span id="L42"><span class="lineNum">      42</span>                 :             :  */</span>
-<span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaGNC">         363 : auto load() -&gt; std::optional&lt;Record&gt; {</span></span>
-<span id="L44"><span class="lineNum">      44</span>                 :<span class="tlaGNC">         363 :   const QString path = EntryRecord::recordFile();</span></span>
-<span id="L45"><span class="lineNum">      45</span>      [<span class="tlaGBC" title="Branch 0 was taken 363 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 8 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 355 times"> + </span>]:<span class="tlaGNC">         363 :   if (!QFileInfo::exists(path)) {</span></span>
-<span id="L46"><span class="lineNum">      46</span>                 :<span class="tlaGNC">          16 :     return Record{};</span></span>
-<span id="L47"><span class="lineNum">      47</span>                 :             :   }</span>
-<span id="L48"><span class="lineNum">      48</span>                 :<span class="tlaGNC">         355 :   QFile file(path);</span></span>
-<span id="L49"><span class="lineNum">      49</span>      [<span class="tlaGBC" title="Branch 0 was taken 355 times"> + </span><span class="tlaUNC" title="Branch &quot;2&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 355 times"> + </span>]:<span class="tlaGNC">         355 :   if (!file.open(QIODevice::ReadOnly)) {</span></span>
-<span id="L50"><span class="lineNum">      50</span>                 :<span class="tlaUNC">           0 :     return std::nullopt;</span></span>
-<span id="L51"><span class="lineNum">      51</span>                 :             :   }</span>
-<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">         355 :   QJsonParseError parse{};</span></span>
-<span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">         355 :   const QJsonDocument doc = QJsonDocument::fromJson(file.readAll(), &amp;parse);</span></span>
-<span id="L54"><span class="lineNum">      54</span>   [<span class="tlaGBC" title="Branch 0 was taken 354 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 354 times"> + </span><span class="tlaUNC" title="Branch &quot;4&quot; was not taken"> - </span> :<span class="tlaGNC">         709 :   if (parse.error != QJsonParseError::NoError || !doc.isObject() ||</span></span>
-<span class="lineNum">        </span>       <span class="tlaGBC" title="Branch &quot;5&quot; was taken 354 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 354 times"> + </span><span class="tlaUNC" title="Branch &quot;7&quot; was not taken"> - </span>]
-<span id="L55"><span class="lineNum">      55</span>   [<span class="tlaGBC" title="Branch 0 was taken 354 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 354 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 354 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 354 times"> + </span> :<span class="tlaGNC">         709 :       doc.object().value(QLatin1String(&quot;format&quot;)).toInt() != kRecordFormat) {</span></span>
-<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch &quot;7&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;8&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 354 times"> + </span><span class="tlaUNC" title="Branch &quot;10&quot; was not taken"> - </span> 
+<span id="L43"><span class="lineNum">      43</span>                 :<span class="tlaGNC">         800 : struct Record {</span></span>
+<span id="L44"><span class="lineNum">      44</span>                 :             :   QJsonObject entries; ///&lt; Path hash to 1.</span>
+<span id="L45"><span class="lineNum">      45</span>                 :             :   QJsonObject stores;  ///&lt; Store root hash to 1.</span>
+<span id="L46"><span class="lineNum">      46</span>                 :             : };</span>
+<span id="L47"><span class="lineNum">      47</span>                 :             : </span>
+<span id="L48"><span class="lineNum">      48</span>                 :             : /**</span>
+<span id="L49"><span class="lineNum">      49</span>                 :             :  * @brief Read the record.</span>
+<span id="L50"><span class="lineNum">      50</span>                 :             :  * @return It, empty when there is none yet; nothing when it cannot be read.</span>
+<span id="L51"><span class="lineNum">      51</span>                 :             :  */</span>
+<span id="L52"><span class="lineNum">      52</span>                 :<span class="tlaGNC">         401 : auto load() -&gt; std::optional&lt;Record&gt; {</span></span>
+<span id="L53"><span class="lineNum">      53</span>                 :<span class="tlaGNC">         401 :   const QString path = EntryRecord::recordFile();</span></span>
+<span id="L54"><span class="lineNum">      54</span>      [<span class="tlaGBC" title="Branch 0 was taken 401 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 8 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 393 times"> + </span>]:<span class="tlaGNC">         401 :   if (!QFileInfo::exists(path)) {</span></span>
+<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">          16 :     return Record{};</span></span>
+<span id="L56"><span class="lineNum">      56</span>                 :             :   }</span>
+<span id="L57"><span class="lineNum">      57</span>                 :<span class="tlaGNC">         393 :   QFile file(path);</span></span>
+<span id="L58"><span class="lineNum">      58</span>      [<span class="tlaGBC" title="Branch 0 was taken 393 times"> + </span><span class="tlaUNC" title="Branch &quot;2&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 393 times"> + </span>]:<span class="tlaGNC">         393 :   if (!file.open(QIODevice::ReadOnly)) {</span></span>
+<span id="L59"><span class="lineNum">      59</span>                 :<span class="tlaUNC">           0 :     return std::nullopt;</span></span>
+<span id="L60"><span class="lineNum">      60</span>                 :             :   }</span>
+<span id="L61"><span class="lineNum">      61</span>                 :<span class="tlaGNC">         393 :   QJsonParseError parse{};</span></span>
+<span id="L62"><span class="lineNum">      62</span>                 :<span class="tlaGNC">         393 :   const QJsonDocument doc = QJsonDocument::fromJson(file.readAll(), &amp;parse);</span></span>
+<span id="L63"><span class="lineNum">      63</span>   [<span class="tlaGBC" title="Branch 0 was taken 392 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 392 times"> + </span><span class="tlaUNC" title="Branch &quot;4&quot; was not taken"> - </span> :<span class="tlaGNC">         785 :   if (parse.error != QJsonParseError::NoError || !doc.isObject() ||</span></span>
+<span class="lineNum">        </span>       <span class="tlaGBC" title="Branch &quot;5&quot; was taken 392 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 392 times"> + </span><span class="tlaUNC" title="Branch &quot;7&quot; was not taken"> - </span>]
+<span id="L64"><span class="lineNum">      64</span>   [<span class="tlaGBC" title="Branch 0 was taken 392 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 392 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 392 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 392 times"> + </span> :<span class="tlaGNC">         785 :       doc.object().value(QLatin1String(&quot;format&quot;)).toInt() != kRecordFormat) {</span></span>
+<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch &quot;7&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;8&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 392 times"> + </span><span class="tlaUNC" title="Branch &quot;10&quot; was not taken"> - </span> 
 <span class="lineNum">        </span>             <span class="tlaUNC" title="Branch &quot;11&quot; was not taken"> - </span>]
-<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC">           1 :     return std::nullopt;</span></span>
-<span id="L57"><span class="lineNum">      57</span>                 :             :   }</span>
-<span id="L58"><span class="lineNum">      58</span>                 :<span class="tlaGNC">        1062 :   return Record{doc.object().value(QLatin1String(&quot;entries&quot;)).toObject(),</span></span>
-<span id="L59"><span class="lineNum">      59</span>                 :<span class="tlaGNC">         708 :                 doc.object().value(QLatin1String(&quot;stores&quot;)).toObject()};</span></span>
-<span id="L60"><span class="lineNum">      60</span>                 :<span class="tlaGNC">         355 : }</span></span>
-<span id="L61"><span class="lineNum">      61</span>                 :             : </span>
-<span id="L62"><span class="lineNum">      62</span>                 :             : /**</span>
-<span id="L63"><span class="lineNum">      63</span>                 :             :  * @brief Write the record, owner-only, replacing it whole.</span>
-<span id="L64"><span class="lineNum">      64</span>                 :             :  * @param record What to write.</span>
-<span id="L65"><span class="lineNum">      65</span>                 :             :  * @return Whether it was written.</span>
-<span id="L66"><span class="lineNum">      66</span>                 :             :  */</span>
-<span id="L67"><span class="lineNum">      67</span>                 :<span class="tlaGNC">         335 : auto save(const Record &amp;record) -&gt; bool {</span></span>
-<span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">         335 :   QJsonObject root;</span></span>
-<span id="L69"><span class="lineNum">      69</span>                 :<span class="tlaGNC">         335 :   root.insert(QLatin1String(&quot;format&quot;), kRecordFormat);</span></span>
-<span id="L70"><span class="lineNum">      70</span>                 :<span class="tlaGNC">         335 :   root.insert(QLatin1String(&quot;entries&quot;), record.entries);</span></span>
-<span id="L71"><span class="lineNum">      71</span>                 :<span class="tlaGNC">         335 :   root.insert(QLatin1String(&quot;stores&quot;), record.stores);</span></span>
-<span id="L72"><span class="lineNum">      72</span>                 :<span class="tlaGNC">         335 :   QSaveFile file(EntryRecord::recordFile());</span></span>
-<span id="L73"><span class="lineNum">      73</span>      [<span class="tlaGBC" title="Branch 0 was taken 335 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 335 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">         335 :   if (!file.open(QIODevice::WriteOnly)) {</span></span>
-<span id="L74"><span class="lineNum">      74</span>                 :             :     return false;</span>
-<span id="L75"><span class="lineNum">      75</span>                 :             :   }</span>
-<span id="L76"><span class="lineNum">      76</span>                 :<span class="tlaGNC">         335 :   file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);</span></span>
-<span id="L77"><span class="lineNum">      77</span>                 :<span class="tlaGNC">         335 :   const QByteArray bytes = QJsonDocument(root).toJson(QJsonDocument::Compact);</span></span>
-<span id="L78"><span class="lineNum">      78</span>   [<span class="tlaGBC" title="Branch 0 was taken 335 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 335 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 335 times"> + </span> :<span class="tlaGNC">         335 :   return file.write(bytes) == bytes.size() &amp;&amp; file.commit();</span></span>
-<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch &quot;6&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 335 times"> + </span>]
-<span id="L79"><span class="lineNum">      79</span>                 :<span class="tlaGNC">         335 : }</span></span>
-<span id="L80"><span class="lineNum">      80</span>                 :             : </span>
-<span id="L81"><span class="lineNum">      81</span>                 :             : /**</span>
-<span id="L82"><span class="lineNum">      82</span>                 :             :  * @brief Add the `*.gpg` entries in @p dir and its folders to @p found, up</span>
-<span id="L83"><span class="lineNum">      83</span>                 :             :  *        to @p limit. A name starting with &quot;.&quot; is left out before the walk</span>
-<span id="L84"><span class="lineNum">      84</span>                 :             :  *        goes into it (.git, say, which QDir does not count as hidden on</span>
-<span id="L85"><span class="lineNum">      85</span>                 :             :  *        Windows), and so are links and junctions, as the tree shows them.</span>
-<span id="L86"><span class="lineNum">      86</span>                 :             :  * @param dir A folder.</span>
-<span id="L87"><span class="lineNum">      87</span>                 :             :  * @param limit At most this many entries in all.</span>
-<span id="L88"><span class="lineNum">      88</span>                 :             :  * @param found Receives the entries' absolute paths.</span>
-<span id="L89"><span class="lineNum">      89</span>                 :             :  */</span>
-<span id="L90"><span class="lineNum">      90</span>                 :<span class="tlaGNC">          81 : void collectEntries(const QString &amp;dir, int limit, QStringList &amp;found) {</span></span>
-<span id="L91"><span class="lineNum">      91</span>                 :<span class="tlaGNC">         162 :   const QFileInfoList children = QDir(dir).entryInfoList(</span></span>
-<span id="L92"><span class="lineNum">      92</span>                 :<span class="tlaGNC">          81 :       QDir::Dirs | QDir::Files | QDir::Hidden | QDir::NoDotAndDotDot);</span></span>
-<span id="L93"><span class="lineNum">      93</span>         [<span class="tlaGBC" title="Branch 0 was taken 191 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 81 times"> + </span>]:<span class="tlaGNC">         272 :   for (const QFileInfo &amp;child : children) {</span></span>
-<span id="L94"><span class="lineNum">      94</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 191 times"> + </span>]:<span class="tlaGNC">         191 :     if (found.size() &gt;= limit) {</span></span>
-<span id="L95"><span class="lineNum">      95</span>                 :             :       return;</span>
-<span id="L96"><span class="lineNum">      96</span>                 :             :     }</span>
-<span id="L97"><span class="lineNum">      97</span>                 :             :     // A junction is no link to Qt on Windows, so it is named here too.</span>
-<span id="L98"><span class="lineNum">      98</span>   [<span class="tlaGBC" title="Branch 0 was taken 191 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 191 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 131 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 60 times"> + </span> :<span class="tlaGNC">         382 :     if (child.fileName().startsWith(QLatin1Char('.')) || child.isSymLink() ||</span></span>
-<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;6&quot; was taken 131 times"> + </span><span class="tlaUNC" title="Branch &quot;8&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 131 times"> + </span><span class="tlaUNC" title="Branch &quot;10&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;11&quot; was taken 131 times"> + </span> 
-<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch &quot;12&quot; was taken 60 times"> + </span><span class="tlaGBC" title="Branch &quot;13&quot; was taken 131 times"> + </span><span class="tlaUNC" title="Branch &quot;14&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;15&quot; was not taken"> - </span>]
-<span id="L99"><span class="lineNum">      99</span>                 :<span class="tlaGNC">         131 :         child.isJunction()) {</span></span>
-<span id="L100"><span class="lineNum">     100</span>                 :<span class="tlaGNC">          60 :       continue;</span></span>
-<span id="L101"><span class="lineNum">     101</span>                 :             :     }</span>
-<span id="L102"><span class="lineNum">     102</span>      [<span class="tlaGBC" title="Branch 0 was taken 131 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 21 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 110 times"> + </span>]:<span class="tlaGNC">         131 :     if (child.isDir()) {</span></span>
-<span id="L103"><span class="lineNum">     103</span>                 :<span class="tlaGNC">          42 :       collectEntries(child.absoluteFilePath(), limit, found);</span></span>
-<span id="L104"><span class="lineNum">     104</span>   [<span class="tlaGBC" title="Branch 0 was taken 110 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 110 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 89 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 21 times"> + </span>]:<span class="tlaGNC">         110 :     } else if (child.fileName().endsWith(QLatin1String(&quot;.gpg&quot;),</span></span>
-<span id="L105"><span class="lineNum">     105</span>                 :             :                                          Qt::CaseInsensitive)) {</span>
-<span id="L106"><span class="lineNum">     106</span>                 :<span class="tlaGNC">         178 :       found &lt;&lt; child.absoluteFilePath();</span></span>
-<span id="L107"><span class="lineNum">     107</span>                 :             :     }</span>
-<span id="L108"><span class="lineNum">     108</span>                 :             :   }</span>
-<span id="L109"><span class="lineNum">     109</span>                 :             : }</span>
-<span id="L110"><span class="lineNum">     110</span>                 :             : </span>
-<span id="L111"><span class="lineNum">     111</span>                 :             : /**</span>
-<span id="L112"><span class="lineNum">     112</span>                 :             :  * @brief The entries @p path stands for: itself, or every `*.gpg` below it</span>
-<span id="L113"><span class="lineNum">     113</span>                 :             :  *        when it is a folder (collectEntries()).</span>
-<span id="L114"><span class="lineNum">     114</span>                 :             :  * @param path An entry or a folder.</span>
-<span id="L115"><span class="lineNum">     115</span>                 :             :  * @param limit At most this many.</span>
-<span id="L116"><span class="lineNum">     116</span>                 :             :  * @return Their absolute paths.</span>
-<span id="L117"><span class="lineNum">     117</span>                 :             :  */</span>
-<span id="L118"><span class="lineNum">     118</span>                 :<span class="tlaGNC">         359 : auto entriesOf(const QString &amp;path, int limit) -&gt; QStringList {</span></span>
-<span id="L119"><span class="lineNum">     119</span>                 :<span class="tlaGNC">         359 :   const QFileInfo info(path);</span></span>
-<span id="L120"><span class="lineNum">     120</span>      [<span class="tlaGBC" title="Branch 0 was taken 359 times"> + </span><span class="tlaUNC" title="Branch &quot;2&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 359 times"> + </span>]:<span class="tlaGNC">         359 :   if (info.isSymLink()) {</span></span>
-<span id="L121"><span class="lineNum">     121</span>                 :<span class="tlaUNC">           0 :     return {};</span></span>
-<span id="L122"><span class="lineNum">     122</span>                 :             :   }</span>
-<span id="L123"><span class="lineNum">     123</span>      [<span class="tlaGBC" title="Branch 0 was taken 359 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 299 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 60 times"> + </span>]:<span class="tlaGNC">         359 :   if (!info.isDir()) {</span></span>
-<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">         598 :     return {info.absoluteFilePath()};</span></span>
-<span id="L125"><span class="lineNum">     125</span>                 :             :   }</span>
-<span id="L126"><span class="lineNum">     126</span>                 :<span class="tlaGNC">          60 :   QStringList found;</span></span>
-<span id="L127"><span class="lineNum">     127</span>                 :<span class="tlaGNC">          60 :   collectEntries(path, limit, found);</span></span>
-<span id="L128"><span class="lineNum">     128</span>                 :             :   return found;</span>
-<span id="L129"><span class="lineNum">     129</span>                 :<span class="tlaGNC">         658 : }</span></span>
-<span id="L130"><span class="lineNum">     130</span>                 :             : </span>
-<span id="L131"><span class="lineNum">     131</span>                 :             : /**</span>
-<span id="L132"><span class="lineNum">     132</span>                 :             :  * @brief Run @p change on the record under its lock and save it.</span>
-<span id="L133"><span class="lineNum">     133</span>                 :             :  * @param change Edits the record; returns whether anything changed.</span>
-<span id="L134"><span class="lineNum">     134</span>                 :             :  */</span>
-<span id="L135"><span class="lineNum">     135</span>                 :<span class="tlaGNC">         337 : template &lt;typename Change&gt; void update(Change change) {</span></span>
-<span id="L136"><span class="lineNum">     136</span>                 :<span class="tlaGNC">         337 :   const QString path = EntryRecord::recordFile();</span></span>
-<span id="L137"><span class="lineNum">     137</span>                 :<span class="tlaGNC">        1011 :   QDir().mkpath(QFileInfo(path).absolutePath());</span></span>
-<span id="L138"><span class="lineNum">     138</span>                 :<span class="tlaGNC">         674 :   QLockFile lock(path + QStringLiteral(&quot;.lock&quot;));</span></span>
-<span id="L139"><span class="lineNum">     139</span>      [<span class="tlaGBC" title="Branch 0 was taken 337 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 335 times"> + </span>]:<span class="tlaGNC">         337 :   if (!lock.tryLock(kLockTimeoutMs)) {</span></span>
-<span id="L140"><span class="lineNum">     140</span>                 :<span class="tlaGNC">           4 :     qCWarning(lcQtPass) &lt;&lt; &quot;Entry record busy, not updated:&quot; &lt;&lt; path;</span></span>
-<span id="L141"><span class="lineNum">     141</span>                 :<span class="tlaGNC">           2 :     return;</span></span>
-<span id="L142"><span class="lineNum">     142</span>                 :             :   }</span>
-<span id="L143"><span class="lineNum">     143</span>                 :<span class="tlaGNC">         335 :   std::optional&lt;Record&gt; record = load();</span></span>
-<span id="L144"><span class="lineNum">     144</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 335 times"> + </span>]:<span class="tlaGNC">         335 :   if (!record) {</span></span>
-<span id="L145"><span class="lineNum">     145</span>                 :<span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;Entry record unreadable, not updated:&quot; &lt;&lt; path;</span></span>
-<span id="L146"><span class="lineNum">     146</span>                 :             :     return;</span>
-<span id="L147"><span class="lineNum">     147</span>                 :             :   }</span>
-<span id="L148"><span class="lineNum">     148</span>   [<span class="tlaGBC" title="Branch 0 was taken 335 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 335 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 43 times"> + </span> :<span class="tlaGNC">         335 :   if (change(*record) &amp;&amp; !save(*record)) {</span></span>
-<span class="lineNum">        </span>       <span class="tlaGBC" title="Branch &quot;5&quot; was taken 292 times"> + </span><span class="tlaUNC" title="Branch &quot;6&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 43 times"> + </span>]
-<span id="L149"><span class="lineNum">     149</span>                 :<span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;Entry record not written:&quot; &lt;&lt; path;</span></span>
-<span id="L150"><span class="lineNum">     150</span>                 :             :   }</span>
-<span id="L151"><span class="lineNum">     151</span>                 :<span class="tlaGNC">         337 : }</span></span>
-<span id="L152"><span class="lineNum">     152</span>                 :             : </span>
-<span id="L153"><span class="lineNum">     153</span>                 :             : } // namespace</span>
-<span id="L154"><span class="lineNum">     154</span>                 :             : </span>
-<span id="L155"><span class="lineNum">     155</span>                 :<span class="tlaGNC">        1067 : auto EntryRecord::recordFile() -&gt; QString {</span></span>
-<span id="L156"><span class="lineNum">     156</span>                 :<span class="tlaGNC">        3201 :   return QFileInfo(GpgIdGeneration::recordFile()).absolutePath() +</span></span>
-<span id="L157"><span class="lineNum">     157</span>                 :<span class="tlaGNC">        2134 :          QStringLiteral(&quot;/QtPass-entries.json&quot;);</span></span>
-<span id="L158"><span class="lineNum">     158</span>                 :             : }</span>
-<span id="L159"><span class="lineNum">     159</span>                 :             : </span>
-<span id="L160"><span class="lineNum">     160</span>                 :<span class="tlaGNC">          19 : auto EntryRecord::known(const QString &amp;entryFile) -&gt; bool {</span></span>
-<span id="L161"><span class="lineNum">     161</span>                 :<span class="tlaGNC">          57 :   return anyKnown({entryFile});</span></span>
-<span id="L162"><span class="lineNum">     162</span>                 :             : }</span>
-<span id="L163"><span class="lineNum">     163</span>                 :             : </span>
-<span id="L164"><span class="lineNum">     164</span>                 :<span class="tlaGNC">          28 : auto EntryRecord::anyKnown(const QStringList &amp;entryFiles) -&gt; bool {</span></span>
-<span id="L165"><span class="lineNum">     165</span>                 :<span class="tlaGNC">          28 :   const QString path = recordFile();</span></span>
-<span id="L166"><span class="lineNum">     166</span>                 :<span class="tlaGNC">          56 :   QLockFile lock(path + QStringLiteral(&quot;.lock&quot;));</span></span>
-<span id="L167"><span class="lineNum">     167</span>      [<span class="tlaGBC" title="Branch 0 was taken 28 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 28 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">          28 :   if (!lock.tryLock(kLockTimeoutMs)) {</span></span>
-<span id="L168"><span class="lineNum">     168</span>                 :             :     return false;</span>
-<span id="L169"><span class="lineNum">     169</span>                 :             :   }</span>
-<span id="L170"><span class="lineNum">     170</span>                 :             :   // Read once, however many entries are asked about.</span>
-<span id="L171"><span class="lineNum">     171</span>                 :<span class="tlaGNC">          28 :   const std::optional&lt;Record&gt; record = load();</span></span>
-<span id="L172"><span class="lineNum">     172</span>   [<span class="tlaGBC" title="Branch 0 was taken 27 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 16 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 11 times"> + </span>]:<span class="tlaGNC">          55 :   return record &amp;&amp; std::any_of(entryFiles.cbegin(), entryFiles.cend(),</span></span>
-<span id="L173"><span class="lineNum">     173</span>                 :<span class="tlaGNC">          30 :                                [&amp;record](const QString &amp;entryFile) {</span></span>
-<span id="L174"><span class="lineNum">     174</span>                 :<span class="tlaGNC">          30 :                                  return record-&gt;entries.contains(</span></span>
-<span id="L175"><span class="lineNum">     175</span>                 :<span class="tlaGNC">          60 :                                      GpgIdGeneration::key(entryFile));</span></span>
-<span id="L176"><span class="lineNum">     176</span>                 :             :                                });</span>
-<span id="L177"><span class="lineNum">     177</span>                 :<span class="tlaGNC">          28 : }</span></span>
-<span id="L178"><span class="lineNum">     178</span>                 :             : </span>
-<span id="L179"><span class="lineNum">     179</span>                 :<span class="tlaGNC">         402 : void EntryRecord::remember(const QStringList &amp;paths) {</span></span>
-<span id="L180"><span class="lineNum">     180</span>                 :<span class="tlaGNC">         402 :   QStringList entries;</span></span>
-<span id="L181"><span class="lineNum">     181</span>         [<span class="tlaGBC" title="Branch 0 was taken 316 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 402 times"> + </span>]:<span class="tlaGNC">         718 :   for (const QString &amp;path : paths) {</span></span>
-<span id="L182"><span class="lineNum">     182</span>                 :<span class="tlaGNC">         632 :     entries &lt;&lt; entriesOf(path, kMaxSeeded);</span></span>
-<span id="L183"><span class="lineNum">     183</span>                 :             :   }</span>
-<span id="L184"><span class="lineNum">     184</span>         [<span class="tlaGBC" title="Branch 0 was taken 110 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 292 times"> + </span>]:<span class="tlaGNC">         402 :   if (entries.isEmpty()) {</span></span>
-<span id="L185"><span class="lineNum">     185</span>                 :             :     return;</span>
-<span id="L186"><span class="lineNum">     186</span>                 :             :   }</span>
-<span id="L187"><span class="lineNum">     187</span>                 :<span class="tlaGNC">         292 :   update([&amp;entries](Record &amp;record) {</span></span>
-<span id="L188"><span class="lineNum">     188</span>         [<span class="tlaGBC" title="Branch 0 was taken 314 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 292 times"> + </span>]:<span class="tlaGNC">         606 :     for (const QString &amp;entry : std::as_const(entries)) {</span></span>
-<span id="L189"><span class="lineNum">     189</span>                 :<span class="tlaGNC">         628 :       record.entries.insert(GpgIdGeneration::key(entry), 1);</span></span>
-<span id="L190"><span class="lineNum">     190</span>                 :             :     }</span>
-<span id="L191"><span class="lineNum">     191</span>                 :<span class="tlaGNC">         292 :     return true;</span></span>
-<span id="L192"><span class="lineNum">     192</span>                 :             :   });</span>
-<span id="L193"><span class="lineNum">     193</span>                 :             : }</span>
+<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">           1 :     return std::nullopt;</span></span>
+<span id="L66"><span class="lineNum">      66</span>                 :             :   }</span>
+<span id="L67"><span class="lineNum">      67</span>                 :<span class="tlaGNC">        1176 :   return Record{doc.object().value(QLatin1String(&quot;entries&quot;)).toObject(),</span></span>
+<span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">         784 :                 doc.object().value(QLatin1String(&quot;stores&quot;)).toObject()};</span></span>
+<span id="L69"><span class="lineNum">      69</span>                 :<span class="tlaGNC">         393 : }</span></span>
+<span id="L70"><span class="lineNum">      70</span>                 :             : </span>
+<span id="L71"><span class="lineNum">      71</span>                 :             : /**</span>
+<span id="L72"><span class="lineNum">      72</span>                 :             :  * @brief Write the record, owner-only, replacing it whole.</span>
+<span id="L73"><span class="lineNum">      73</span>                 :             :  * @param record What to write.</span>
+<span id="L74"><span class="lineNum">      74</span>                 :             :  * @return Whether it was written.</span>
+<span id="L75"><span class="lineNum">      75</span>                 :             :  */</span>
+<span id="L76"><span class="lineNum">      76</span>                 :<span class="tlaGNC">         353 : auto save(const Record &amp;record) -&gt; bool {</span></span>
+<span id="L77"><span class="lineNum">      77</span>                 :<span class="tlaGNC">         353 :   QJsonObject root;</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaGNC">         353 :   root.insert(QLatin1String(&quot;format&quot;), kRecordFormat);</span></span>
+<span id="L79"><span class="lineNum">      79</span>                 :<span class="tlaGNC">         353 :   root.insert(QLatin1String(&quot;entries&quot;), record.entries);</span></span>
+<span id="L80"><span class="lineNum">      80</span>                 :<span class="tlaGNC">         353 :   root.insert(QLatin1String(&quot;stores&quot;), record.stores);</span></span>
+<span id="L81"><span class="lineNum">      81</span>                 :<span class="tlaGNC">         353 :   QSaveFile file(EntryRecord::recordFile());</span></span>
+<span id="L82"><span class="lineNum">      82</span>      [<span class="tlaGBC" title="Branch 0 was taken 353 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 353 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">         353 :   if (!file.open(QIODevice::WriteOnly)) {</span></span>
+<span id="L83"><span class="lineNum">      83</span>                 :             :     return false;</span>
+<span id="L84"><span class="lineNum">      84</span>                 :             :   }</span>
+<span id="L85"><span class="lineNum">      85</span>                 :<span class="tlaGNC">         353 :   file.setPermissions(QFile::ReadOwner | QFile::WriteOwner);</span></span>
+<span id="L86"><span class="lineNum">      86</span>                 :<span class="tlaGNC">         353 :   const QByteArray bytes = QJsonDocument(root).toJson(QJsonDocument::Compact);</span></span>
+<span id="L87"><span class="lineNum">      87</span>   [<span class="tlaGBC" title="Branch 0 was taken 353 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 353 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 353 times"> + </span> :<span class="tlaGNC">         353 :   return file.write(bytes) == bytes.size() &amp;&amp; file.commit();</span></span>
+<span class="lineNum">        </span>          <span class="tlaUNC" title="Branch &quot;6&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 353 times"> + </span>]
+<span id="L88"><span class="lineNum">      88</span>                 :<span class="tlaGNC">         353 : }</span></span>
+<span id="L89"><span class="lineNum">      89</span>                 :             : </span>
+<span id="L90"><span class="lineNum">      90</span>                 :             : /**</span>
+<span id="L91"><span class="lineNum">      91</span>                 :             :  * @brief Add the `*.gpg` entries in @p dir and its folders to @p found, up</span>
+<span id="L92"><span class="lineNum">      92</span>                 :             :  *        to @p limit. A name starting with &quot;.&quot; is left out before the walk</span>
+<span id="L93"><span class="lineNum">      93</span>                 :             :  *        goes into it (.git, say, which QDir does not count as hidden on</span>
+<span id="L94"><span class="lineNum">      94</span>                 :             :  *        Windows), and so are links and junctions, as the tree shows them.</span>
+<span id="L95"><span class="lineNum">      95</span>                 :             :  * @param dir A folder.</span>
+<span id="L96"><span class="lineNum">      96</span>                 :             :  * @param limit At most this many entries in all.</span>
+<span id="L97"><span class="lineNum">      97</span>                 :             :  * @param found Receives the entries' absolute paths.</span>
+<span id="L98"><span class="lineNum">      98</span>                 :             :  * @param lists Receives the `.gpg-id` of each folder below @p dir that has</span>
+<span id="L99"><span class="lineNum">      99</span>                 :             :  *        one of its own (a regular file, no link), if not null. Not that</span>
+<span id="L100"><span class="lineNum">     100</span>                 :             :  *        of @p dir itself: a store root's list has no parent to fall back</span>
+<span id="L101"><span class="lineNum">     101</span>                 :             :  *        to, so nothing asks whether it was seen. Stops growing at one</span>
+<span id="L102"><span class="lineNum">     102</span>                 :             :  *        more than kMaxLists, which tells the caller there are too many.</span>
+<span id="L103"><span class="lineNum">     103</span>                 :             :  */</span>
+<span id="L104"><span class="lineNum">     104</span>                 :<span class="tlaGNC">       30114 : void collectEntries(const QString &amp;dir, int limit, QStringList &amp;found,</span></span>
+<span id="L105"><span class="lineNum">     105</span>                 :             :                     QStringList *lists = nullptr) {</span>
+<span id="L106"><span class="lineNum">     106</span>                 :<span class="tlaGNC">       60228 :   const QFileInfoList children = QDir(dir).entryInfoList(</span></span>
+<span id="L107"><span class="lineNum">     107</span>                 :<span class="tlaGNC">       30114 :       QDir::Dirs | QDir::Files | QDir::Hidden | QDir::NoDotAndDotDot);</span></span>
+<span id="L108"><span class="lineNum">     108</span>         [<span class="tlaGBC" title="Branch 0 was taken 60264 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 30114 times"> + </span>]:<span class="tlaGNC">       90378 :   for (const QFileInfo &amp;child : children) {</span></span>
+<span id="L109"><span class="lineNum">     109</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 60264 times"> + </span>]:<span class="tlaGNC">       60264 :     if (found.size() &gt;= limit) {</span></span>
+<span id="L110"><span class="lineNum">     110</span>                 :             :       return;</span>
+<span id="L111"><span class="lineNum">     111</span>                 :             :     }</span>
+<span id="L112"><span class="lineNum">     112</span>                 :             :     // A junction is no link to Qt on Windows, so it is named here too.</span>
+<span id="L113"><span class="lineNum">     113</span>   [<span class="tlaGBC" title="Branch 0 was taken 60264 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 60264 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 30168 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 30096 times"> + </span> :<span class="tlaGNC">      120528 :     if (child.fileName().startsWith(QLatin1Char('.')) || child.isSymLink() ||</span></span>
+<span class="lineNum">        </span> <span class="tlaGBC" title="Branch &quot;6&quot; was taken 30168 times"> + </span><span class="tlaUNC" title="Branch &quot;8&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;9&quot; was taken 30168 times"> + </span><span class="tlaUNC" title="Branch &quot;10&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;11&quot; was taken 30168 times"> + </span> 
+<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch &quot;12&quot; was taken 30096 times"> + </span><span class="tlaGBC" title="Branch &quot;13&quot; was taken 30168 times"> + </span><span class="tlaUNC" title="Branch &quot;14&quot; was not taken"> - </span><span class="tlaUNC" title="Branch &quot;15&quot; was not taken"> - </span>]
+<span id="L114"><span class="lineNum">     114</span>                 :<span class="tlaGNC">       30168 :         child.isJunction()) {</span></span>
+<span id="L115"><span class="lineNum">     115</span>                 :<span class="tlaGNC">       30096 :       continue;</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 :             :     }</span>
+<span id="L117"><span class="lineNum">     117</span>      [<span class="tlaGBC" title="Branch 0 was taken 30168 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 30038 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 130 times"> + </span>]:<span class="tlaGNC">       30168 :     if (child.isDir()) {</span></span>
+<span id="L118"><span class="lineNum">     118</span>                 :<span class="tlaGNC">       60076 :       const QFileInfo list(child.absoluteFilePath() +</span></span>
+<span id="L119"><span class="lineNum">     119</span>         [<span class="tlaGBC" title="Branch 0 was taken 30038 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 30038 times"> + </span>]:<span class="tlaGNC">       60076 :                            QStringLiteral(&quot;/.gpg-id&quot;));</span></span>
+<span id="L120"><span class="lineNum">     120</span>   [<span class="tlaGBC" title="Branch 0 was taken 30037 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 30037 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 30014 times"> + </span> :<span class="tlaGNC">       60051 :       if (lists != nullptr &amp;&amp; lists-&gt;size() &lt;= kMaxLists &amp;&amp; list.isFile() &amp;&amp;</span></span>
+<span class="lineNum">        </span>       <span class="tlaGBC" title="Branch &quot;5&quot; was taken 23 times"> + </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 30012 times"> + </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 2 times"> + </span>]
+<span id="L121"><span class="lineNum">     121</span>   [<span class="tlaGBC" title="Branch 0 was taken 30037 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 30014 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 30012 times"> + </span> :<span class="tlaGNC">       90064 :           !list.isSymLink() &amp;&amp; !list.isJunction()) {</span></span>
+<span class="lineNum">        </span>          <span class="tlaGBC" title="Branch &quot;6&quot; was taken 30012 times"> + </span><span class="tlaUNC" title="Branch &quot;7&quot; was not taken"> - </span>]
+<span id="L122"><span class="lineNum">     122</span>                 :<span class="tlaGNC">       60024 :         *lists &lt;&lt; list.absoluteFilePath();</span></span>
+<span id="L123"><span class="lineNum">     123</span>                 :             :       }</span>
+<span id="L124"><span class="lineNum">     124</span>                 :<span class="tlaGNC">       30038 :       collectEntries(child.absoluteFilePath(), limit, found, lists);</span></span>
+<span id="L125"><span class="lineNum">     125</span>   [<span class="tlaGBC" title="Branch 0 was taken 130 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 130 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 108 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 22 times"> + </span>]:<span class="tlaGNC">       30168 :     } else if (child.fileName().endsWith(QLatin1String(&quot;.gpg&quot;),</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 :             :                                          Qt::CaseInsensitive)) {</span>
+<span id="L127"><span class="lineNum">     127</span>                 :<span class="tlaGNC">         216 :       found &lt;&lt; child.absoluteFilePath();</span></span>
+<span id="L128"><span class="lineNum">     128</span>                 :             :     }</span>
+<span id="L129"><span class="lineNum">     129</span>                 :             :   }</span>
+<span id="L130"><span class="lineNum">     130</span>                 :             : }</span>
+<span id="L131"><span class="lineNum">     131</span>                 :             : </span>
+<span id="L132"><span class="lineNum">     132</span>                 :             : /**</span>
+<span id="L133"><span class="lineNum">     133</span>                 :             :  * @brief The entries @p path stands for: itself, or every `*.gpg` below it</span>
+<span id="L134"><span class="lineNum">     134</span>                 :             :  *        when it is a folder (collectEntries()).</span>
+<span id="L135"><span class="lineNum">     135</span>                 :             :  * @param path An entry or a folder.</span>
+<span id="L136"><span class="lineNum">     136</span>                 :             :  * @param limit At most this many.</span>
+<span id="L137"><span class="lineNum">     137</span>                 :             :  * @return Their absolute paths.</span>
+<span id="L138"><span class="lineNum">     138</span>                 :             :  */</span>
+<span id="L139"><span class="lineNum">     139</span>                 :<span class="tlaGNC">         328 : auto entriesOf(const QString &amp;path, int limit) -&gt; QStringList {</span></span>
+<span id="L140"><span class="lineNum">     140</span>                 :<span class="tlaGNC">         328 :   const QFileInfo info(path);</span></span>
+<span id="L141"><span class="lineNum">     141</span>      [<span class="tlaGBC" title="Branch 0 was taken 328 times"> + </span><span class="tlaUNC" title="Branch &quot;2&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 328 times"> + </span>]:<span class="tlaGNC">         328 :   if (info.isSymLink()) {</span></span>
+<span id="L142"><span class="lineNum">     142</span>                 :<span class="tlaUNC">           0 :     return {};</span></span>
+<span id="L143"><span class="lineNum">     143</span>                 :             :   }</span>
+<span id="L144"><span class="lineNum">     144</span>      [<span class="tlaGBC" title="Branch 0 was taken 328 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 310 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 18 times"> + </span>]:<span class="tlaGNC">         328 :   if (!info.isDir()) {</span></span>
+<span id="L145"><span class="lineNum">     145</span>                 :<span class="tlaGNC">         620 :     return {info.absoluteFilePath()};</span></span>
+<span id="L146"><span class="lineNum">     146</span>                 :             :   }</span>
+<span id="L147"><span class="lineNum">     147</span>                 :<span class="tlaGNC">          18 :   QStringList found;</span></span>
+<span id="L148"><span class="lineNum">     148</span>                 :<span class="tlaGNC">          18 :   collectEntries(path, limit, found);</span></span>
+<span id="L149"><span class="lineNum">     149</span>                 :             :   return found;</span>
+<span id="L150"><span class="lineNum">     150</span>                 :<span class="tlaGNC">         638 : }</span></span>
+<span id="L151"><span class="lineNum">     151</span>                 :             : </span>
+<span id="L152"><span class="lineNum">     152</span>                 :             : /**</span>
+<span id="L153"><span class="lineNum">     153</span>                 :             :  * @brief Why a walk of collectEntries() may have left lists out: it stops</span>
+<span id="L154"><span class="lineNum">     154</span>                 :             :  *        at kMaxSeeded entries, and keeps no more than kMaxLists lists.</span>
+<span id="L155"><span class="lineNum">     155</span>                 :             :  * @param folder The folder walked.</span>
+<span id="L156"><span class="lineNum">     156</span>                 :             :  * @param entries What it found.</span>
+<span id="L157"><span class="lineNum">     157</span>                 :             :  * @param lists The lists it found.</span>
+<span id="L158"><span class="lineNum">     158</span>                 :             :  * @return The reason, for the log; empty when the walk was complete.</span>
+<span id="L159"><span class="lineNum">     159</span>                 :             :  */</span>
+<span id="L160"><span class="lineNum">     160</span>                 :<span class="tlaGNC">          58 : auto cutShort(const QString &amp;folder, const QStringList &amp;entries,</span></span>
+<span id="L161"><span class="lineNum">     161</span>                 :             :               const QStringList &amp;lists) -&gt; QString {</span>
+<span id="L162"><span class="lineNum">     162</span>   [<span class="tlaGBC" title="Branch 0 was taken 58 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 56 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 2 times"> + </span>]:<span class="tlaGNC">          58 :   if (entries.size() &lt; kMaxSeeded &amp;&amp; lists.size() &lt;= kMaxLists) {</span></span>
+<span id="L163"><span class="lineNum">     163</span>                 :<span class="tlaGNC">          56 :     return {};</span></span>
+<span id="L164"><span class="lineNum">     164</span>                 :             :   }</span>
+<span id="L165"><span class="lineNum">     165</span>                 :<span class="tlaGNC">           2 :   return QStringLiteral(&quot;more than %1 entries or %2 recipient lists below %3&quot;)</span></span>
+<span id="L166"><span class="lineNum">     166</span>                 :<span class="tlaGNC">           2 :       .arg(kMaxSeeded)</span></span>
+<span id="L167"><span class="lineNum">     167</span>                 :<span class="tlaGNC">           2 :       .arg(kMaxLists)</span></span>
+<span id="L168"><span class="lineNum">     168</span>                 :<span class="tlaGNC">           2 :       .arg(folder);</span></span>
+<span id="L169"><span class="lineNum">     169</span>                 :             : }</span>
+<span id="L170"><span class="lineNum">     170</span>                 :             : </span>
+<span id="L171"><span class="lineNum">     171</span>                 :             : /**</span>
+<span id="L172"><span class="lineNum">     172</span>                 :             :  * @brief Run @p change on the record under its lock and save it.</span>
+<span id="L173"><span class="lineNum">     173</span>                 :             :  * @param change Edits the record; returns whether anything changed.</span>
+<span id="L174"><span class="lineNum">     174</span>                 :             :  */</span>
+<span id="L175"><span class="lineNum">     175</span>                 :<span class="tlaGNC">         357 : template &lt;typename Change&gt; void update(Change change) {</span></span>
+<span id="L176"><span class="lineNum">     176</span>                 :<span class="tlaGNC">         357 :   const QString path = EntryRecord::recordFile();</span></span>
+<span id="L177"><span class="lineNum">     177</span>                 :<span class="tlaGNC">        1071 :   QDir().mkpath(QFileInfo(path).absolutePath());</span></span>
+<span id="L178"><span class="lineNum">     178</span>                 :<span class="tlaGNC">         714 :   QLockFile lock(path + QStringLiteral(&quot;.lock&quot;));</span></span>
+<span id="L179"><span class="lineNum">     179</span>      [<span class="tlaGBC" title="Branch 0 was taken 357 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 355 times"> + </span>]:<span class="tlaGNC">         357 :   if (!lock.tryLock(kLockTimeoutMs)) {</span></span>
+<span id="L180"><span class="lineNum">     180</span>                 :<span class="tlaGNC">           4 :     qCWarning(lcQtPass) &lt;&lt; &quot;Entry record busy, not updated:&quot; &lt;&lt; path;</span></span>
+<span id="L181"><span class="lineNum">     181</span>                 :<span class="tlaGNC">           2 :     return;</span></span>
+<span id="L182"><span class="lineNum">     182</span>                 :             :   }</span>
+<span id="L183"><span class="lineNum">     183</span>                 :<span class="tlaGNC">         355 :   std::optional&lt;Record&gt; record = load();</span></span>
+<span id="L184"><span class="lineNum">     184</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 355 times"> + </span>]:<span class="tlaGNC">         355 :   if (!record) {</span></span>
+<span id="L185"><span class="lineNum">     185</span>                 :<span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;Entry record unreadable, not updated:&quot; &lt;&lt; path;</span></span>
+<span id="L186"><span class="lineNum">     186</span>                 :             :     return;</span>
+<span id="L187"><span class="lineNum">     187</span>                 :             :   }</span>
+<span id="L188"><span class="lineNum">     188</span>   [<span class="tlaGBC" title="Branch 0 was taken 355 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 353 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 2 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 49 times"> + </span> :<span class="tlaGNC">         355 :   if (change(*record) &amp;&amp; !save(*record)) {</span></span>
+<span class="lineNum">        </span>       <span class="tlaGBC" title="Branch &quot;5&quot; was taken 304 times"> + </span><span class="tlaUNC" title="Branch &quot;6&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;7&quot; was taken 49 times"> + </span>]
+<span id="L189"><span class="lineNum">     189</span>                 :<span class="tlaUNC">           0 :     qCWarning(lcQtPass) &lt;&lt; &quot;Entry record not written:&quot; &lt;&lt; path;</span></span>
+<span id="L190"><span class="lineNum">     190</span>                 :             :   }</span>
+<span id="L191"><span class="lineNum">     191</span>                 :<span class="tlaGNC">         357 : }</span></span>
+<span id="L192"><span class="lineNum">     192</span>                 :             : </span>
+<span id="L193"><span class="lineNum">     193</span>                 :             : } // namespace</span>
 <span id="L194"><span class="lineNum">     194</span>                 :             : </span>
-<span id="L195"><span class="lineNum">     195</span>                 :<span class="tlaGNC">          58 : void EntryRecord::seedStore(const QString &amp;storeRoot) {</span></span>
-<span id="L196"><span class="lineNum">     196</span>   [<span class="tlaGBC" title="Branch 0 was taken 58 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 58 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 58 times"> + </span> :<span class="tlaGNC">         116 :   if (storeRoot.isEmpty() || !QFileInfo(storeRoot).isDir()) {</span></span>
-<span class="lineNum">        </span>       <span class="tlaUNC" title="Branch &quot;5&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 58 times"> + </span><span class="tlaUNC" title="Branch &quot;7&quot; was not taken"> - </span>]
-<span id="L197"><span class="lineNum">     197</span>                 :<span class="tlaGNC">          13 :     return;</span></span>
-<span id="L198"><span class="lineNum">     198</span>                 :             :   }</span>
-<span id="L199"><span class="lineNum">     199</span>                 :<span class="tlaGNC">          58 :   const QString store = GpgIdGeneration::key(QDir::cleanPath(storeRoot));</span></span>
-<span id="L200"><span class="lineNum">     200</span>                 :             :   // One try per store and run, the first open: a seed that could not be</span>
-<span id="L201"><span class="lineNum">     201</span>                 :             :   // written (the record busy or unreadable) is not retried at a later</span>
-<span id="L202"><span class="lineNum">     202</span>                 :             :   // init(), which may come after a pull and would take what the pull</span>
-<span id="L203"><span class="lineNum">     203</span>                 :             :   // brought as saved. The store then stays unseeded, and an edit asks.</span>
-<span id="L204"><span class="lineNum">     204</span>                 :             :   {</span>
-<span id="L205"><span class="lineNum">     205</span>                 :<span class="tlaGNC">          65 :     static QMutex mutex;</span></span>
-<span id="L206"><span class="lineNum">     206</span>                 :<span class="tlaGNC">          65 :     static QSet&lt;QString&gt; tried;</span></span>
-<span id="L207"><span class="lineNum">     207</span>                 :             :     const QMutexLocker locker(&amp;mutex);</span>
-<span id="L208"><span class="lineNum">     208</span>         [<span class="tlaGBC" title="Branch 0 was taken 13 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 45 times"> + </span>]:<span class="tlaGNC">          58 :     if (tried.contains(store)) {</span></span>
-<span id="L209"><span class="lineNum">     209</span>                 :             :       return;</span>
-<span id="L210"><span class="lineNum">     210</span>                 :             :     }</span>
-<span id="L211"><span class="lineNum">     211</span>                 :<span class="tlaGNC">          45 :     tried.insert(store);</span></span>
-<span id="L212"><span class="lineNum">     212</span>                 :<span class="tlaGNC">          58 :   }</span></span>
-<span id="L213"><span class="lineNum">     213</span>                 :<span class="tlaGNC">          45 :   update([&amp;storeRoot, &amp;store](Record &amp;record) {</span></span>
-<span id="L214"><span class="lineNum">     214</span>         [<span class="tlaGBC" title="Branch 0 was taken 43 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          43 :     if (record.stores.contains(store)) {</span></span>
-<span id="L215"><span class="lineNum">     215</span>                 :             :       return false;</span>
-<span id="L216"><span class="lineNum">     216</span>                 :             :     }</span>
-<span id="L217"><span class="lineNum">     217</span>                 :             :     // A store root may itself be a link (a synced folder): walked where it</span>
-<span id="L218"><span class="lineNum">     218</span>                 :             :     // points; links below it are still left out.</span>
-<span id="L219"><span class="lineNum">     219</span>                 :<span class="tlaGNC">          43 :     const QString root = QFileInfo(storeRoot).canonicalFilePath();</span></span>
-<span id="L220"><span class="lineNum">     220</span>   [<span class="tlaGBC" title="Branch 0 was taken 43 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 43 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 74 times"> + </span><span class="tlaGBC" title="Branch &quot;5&quot; was taken 43 times"> + </span>]:<span class="tlaGNC">         160 :     for (const QString &amp;entry : entriesOf(root, kMaxSeeded)) {</span></span>
-<span id="L221"><span class="lineNum">     221</span>                 :<span class="tlaGNC">         148 :       record.entries.insert(GpgIdGeneration::key(entry), 1);</span></span>
-<span id="L222"><span class="lineNum">     222</span>                 :             :     }</span>
-<span id="L223"><span class="lineNum">     223</span>                 :<span class="tlaGNC">          43 :     record.stores.insert(store, 1);</span></span>
-<span id="L224"><span class="lineNum">     224</span>                 :             :     return true;</span>
-<span id="L225"><span class="lineNum">     225</span>                 :             :   });</span>
-<span id="L226"><span class="lineNum">     226</span>                 :             : }</span>
+<span id="L195"><span class="lineNum">     195</span>                 :<span class="tlaGNC">        1166 : auto EntryRecord::recordFile() -&gt; QString {</span></span>
+<span id="L196"><span class="lineNum">     196</span>                 :<span class="tlaGNC">        3498 :   return QFileInfo(GpgIdGeneration::recordFile()).absolutePath() +</span></span>
+<span id="L197"><span class="lineNum">     197</span>                 :<span class="tlaGNC">        2332 :          QStringLiteral(&quot;/QtPass-entries.json&quot;);</span></span>
+<span id="L198"><span class="lineNum">     198</span>                 :             : }</span>
+<span id="L199"><span class="lineNum">     199</span>                 :             : </span>
+<span id="L200"><span class="lineNum">     200</span>                 :<span class="tlaGNC">          37 : auto EntryRecord::known(const QString &amp;entryFile) -&gt; bool {</span></span>
+<span id="L201"><span class="lineNum">     201</span>                 :<span class="tlaGNC">         111 :   return anyKnown({entryFile});</span></span>
+<span id="L202"><span class="lineNum">     202</span>                 :             : }</span>
+<span id="L203"><span class="lineNum">     203</span>                 :             : </span>
+<span id="L204"><span class="lineNum">     204</span>                 :<span class="tlaGNC">          46 : auto EntryRecord::anyKnown(const QStringList &amp;entryFiles) -&gt; bool {</span></span>
+<span id="L205"><span class="lineNum">     205</span>                 :<span class="tlaGNC">          46 :   const QString path = recordFile();</span></span>
+<span id="L206"><span class="lineNum">     206</span>                 :<span class="tlaGNC">          92 :   QLockFile lock(path + QStringLiteral(&quot;.lock&quot;));</span></span>
+<span id="L207"><span class="lineNum">     207</span>      [<span class="tlaGBC" title="Branch 0 was taken 46 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 46 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">          46 :   if (!lock.tryLock(kLockTimeoutMs)) {</span></span>
+<span id="L208"><span class="lineNum">     208</span>                 :             :     return false;</span>
+<span id="L209"><span class="lineNum">     209</span>                 :             :   }</span>
+<span id="L210"><span class="lineNum">     210</span>                 :             :   // Read once, however many entries are asked about.</span>
+<span id="L211"><span class="lineNum">     211</span>                 :<span class="tlaGNC">          46 :   const std::optional&lt;Record&gt; record = load();</span></span>
+<span id="L212"><span class="lineNum">     212</span>   [<span class="tlaGBC" title="Branch 0 was taken 45 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 21 times"> + </span><span class="tlaGBC" title="Branch 3 was taken 24 times"> + </span>]:<span class="tlaGNC">          91 :   return record &amp;&amp; std::any_of(entryFiles.cbegin(), entryFiles.cend(),</span></span>
+<span id="L213"><span class="lineNum">     213</span>                 :<span class="tlaGNC">          48 :                                [&amp;record](const QString &amp;entryFile) {</span></span>
+<span id="L214"><span class="lineNum">     214</span>                 :<span class="tlaGNC">          48 :                                  return record-&gt;entries.contains(</span></span>
+<span id="L215"><span class="lineNum">     215</span>                 :<span class="tlaGNC">          96 :                                      GpgIdGeneration::key(entryFile));</span></span>
+<span id="L216"><span class="lineNum">     216</span>                 :             :                                });</span>
+<span id="L217"><span class="lineNum">     217</span>                 :<span class="tlaGNC">          46 : }</span></span>
+<span id="L218"><span class="lineNum">     218</span>                 :             : </span>
+<span id="L219"><span class="lineNum">     219</span>                 :<span class="tlaGNC">         416 : void EntryRecord::remember(const QStringList &amp;paths) {</span></span>
+<span id="L220"><span class="lineNum">     220</span>                 :<span class="tlaGNC">         416 :   QStringList entries;</span></span>
+<span id="L221"><span class="lineNum">     221</span>         [<span class="tlaGBC" title="Branch 0 was taken 328 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 416 times"> + </span>]:<span class="tlaGNC">         744 :   for (const QString &amp;path : paths) {</span></span>
+<span id="L222"><span class="lineNum">     222</span>                 :<span class="tlaGNC">         656 :     entries &lt;&lt; entriesOf(path, kMaxSeeded);</span></span>
+<span id="L223"><span class="lineNum">     223</span>                 :             :   }</span>
+<span id="L224"><span class="lineNum">     224</span>         [<span class="tlaGBC" title="Branch 0 was taken 112 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 304 times"> + </span>]:<span class="tlaGNC">         416 :   if (entries.isEmpty()) {</span></span>
+<span id="L225"><span class="lineNum">     225</span>                 :             :     return;</span>
+<span id="L226"><span class="lineNum">     226</span>                 :             :   }</span>
+<span id="L227"><span class="lineNum">     227</span>                 :<span class="tlaGNC">         304 :   update([&amp;entries](Record &amp;record) {</span></span>
+<span id="L228"><span class="lineNum">     228</span>         [<span class="tlaGBC" title="Branch 0 was taken 327 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 304 times"> + </span>]:<span class="tlaGNC">         631 :     for (const QString &amp;entry : std::as_const(entries)) {</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 :<span class="tlaGNC">         654 :       record.entries.insert(GpgIdGeneration::key(entry), 1);</span></span>
+<span id="L230"><span class="lineNum">     230</span>                 :             :     }</span>
+<span id="L231"><span class="lineNum">     231</span>                 :<span class="tlaGNC">         304 :     return true;</span></span>
+<span id="L232"><span class="lineNum">     232</span>                 :             :   });</span>
+<span id="L233"><span class="lineNum">     233</span>                 :             : }</span>
+<span id="L234"><span class="lineNum">     234</span>                 :             : </span>
+<span id="L235"><span class="lineNum">     235</span>                 :<span class="tlaGNC">          52 : auto EntryRecord::listsBelow(const QString &amp;folder, QString *error)</span></span>
+<span id="L236"><span class="lineNum">     236</span>                 :             :     -&gt; std::optional&lt;QStringList&gt; {</span>
+<span id="L237"><span class="lineNum">     237</span>                 :<span class="tlaGNC">          52 :   const QFileInfo info(folder);</span></span>
+<span id="L238"><span class="lineNum">     238</span>                 :<span class="tlaGNC">          52 :   QStringList lists;</span></span>
+<span id="L239"><span class="lineNum">     239</span>   [<span class="tlaGBC" title="Branch 0 was taken 52 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 7 times"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 45 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 7 times"> + </span> :<span class="tlaGNC">          52 :   if (!info.isDir() || info.isSymLink() || info.isJunction()) {</span></span>
+<span class="lineNum">        </span>    <span class="tlaGBC" title="Branch &quot;6&quot; was taken 7 times"> + </span><span class="tlaUNC" title="Branch &quot;7&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;8&quot; was taken 7 times"> + </span><span class="tlaUNC" title="Branch &quot;10&quot; was not taken"> - </span> 
+<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;11&quot; was taken 7 times"> + </span>]
+<span id="L240"><span class="lineNum">     240</span>                 :             :     return lists;</span>
+<span id="L241"><span class="lineNum">     241</span>                 :             :   }</span>
+<span id="L242"><span class="lineNum">     242</span>                 :<span class="tlaGNC">           7 :   QStringList entries;</span></span>
+<span id="L243"><span class="lineNum">     243</span>                 :<span class="tlaGNC">           7 :   collectEntries(folder, kMaxSeeded, entries, &amp;lists);</span></span>
+<span id="L244"><span class="lineNum">     244</span>      [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 1 time"> + </span><span class="tlaGBC" title="Branch &quot;3&quot; was taken 6 times"> + </span>]:<span class="tlaGNC">           7 :   if (const QString why = cutShort(folder, entries, lists); !why.isEmpty()) {</span></span>
+<span id="L245"><span class="lineNum">     245</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :     if (error != nullptr) {</span></span>
+<span id="L246"><span class="lineNum">     246</span>                 :<span class="tlaGNC">           1 :       *error = why;</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :             :     }</span>
+<span id="L248"><span class="lineNum">     248</span>                 :<span class="tlaGNC">           1 :     return std::nullopt;</span></span>
+<span id="L249"><span class="lineNum">     249</span>                 :             :   }</span>
+<span id="L250"><span class="lineNum">     250</span>                 :             :   return lists;</span>
+<span id="L251"><span class="lineNum">     251</span>                 :<span class="tlaGNC">          52 : }</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :             : </span>
+<span id="L253"><span class="lineNum">     253</span>                 :<span class="tlaGNC">          67 : void EntryRecord::seedStore(const QString &amp;storeRoot) {</span></span>
+<span id="L254"><span class="lineNum">     254</span>   [<span class="tlaGBC" title="Branch 0 was taken 67 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span><span class="tlaGBC" title="Branch 2 was taken 67 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 67 times"> + </span> :<span class="tlaGNC">         134 :   if (storeRoot.isEmpty() || !QFileInfo(storeRoot).isDir()) {</span></span>
+<span class="lineNum">        </span>       <span class="tlaUNC" title="Branch &quot;5&quot; was not taken"> - </span><span class="tlaGBC" title="Branch &quot;6&quot; was taken 67 times"> + </span><span class="tlaUNC" title="Branch &quot;7&quot; was not taken"> - </span>]
+<span id="L255"><span class="lineNum">     255</span>                 :<span class="tlaGNC">          14 :     return;</span></span>
+<span id="L256"><span class="lineNum">     256</span>                 :             :   }</span>
+<span id="L257"><span class="lineNum">     257</span>                 :<span class="tlaGNC">          67 :   const QString store = GpgIdGeneration::key(QDir::cleanPath(storeRoot));</span></span>
+<span id="L258"><span class="lineNum">     258</span>                 :             :   // One try per store and run, the first open: a seed that could not be</span>
+<span id="L259"><span class="lineNum">     259</span>                 :             :   // written (the record busy or unreadable) is not retried at a later</span>
+<span id="L260"><span class="lineNum">     260</span>                 :             :   // init(), which may come after a pull and would take what the pull</span>
+<span id="L261"><span class="lineNum">     261</span>                 :             :   // brought as saved. The store then stays unseeded, and an edit asks.</span>
+<span id="L262"><span class="lineNum">     262</span>                 :             :   {</span>
+<span id="L263"><span class="lineNum">     263</span>                 :<span class="tlaGNC">          74 :     static QMutex mutex;</span></span>
+<span id="L264"><span class="lineNum">     264</span>                 :<span class="tlaGNC">          74 :     static QSet&lt;QString&gt; tried;</span></span>
+<span id="L265"><span class="lineNum">     265</span>                 :             :     const QMutexLocker locker(&amp;mutex);</span>
+<span id="L266"><span class="lineNum">     266</span>         [<span class="tlaGBC" title="Branch 0 was taken 14 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 53 times"> + </span>]:<span class="tlaGNC">          67 :     if (tried.contains(store)) {</span></span>
+<span id="L267"><span class="lineNum">     267</span>                 :             :       return;</span>
+<span id="L268"><span class="lineNum">     268</span>                 :             :     }</span>
+<span id="L269"><span class="lineNum">     269</span>                 :<span class="tlaGNC">          53 :     tried.insert(store);</span></span>
+<span id="L270"><span class="lineNum">     270</span>                 :<span class="tlaGNC">          67 :   }</span></span>
+<span id="L271"><span class="lineNum">     271</span>                 :<span class="tlaGNC">          53 :   update([&amp;storeRoot, &amp;store](Record &amp;record) {</span></span>
+<span id="L272"><span class="lineNum">     272</span>                 :<span class="tlaGNC">          51 :     const int mark = record.stores.value(store).toInt();</span></span>
+<span id="L273"><span class="lineNum">     273</span>         [<span class="tlaGBC" title="Branch 0 was taken 51 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          51 :     if (mark &gt;= kSeededLists) {</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 :             :       return false;</span>
+<span id="L275"><span class="lineNum">     275</span>                 :             :     }</span>
+<span id="L276"><span class="lineNum">     276</span>                 :             :     // A store root may itself be a link (a synced folder): walked where it</span>
+<span id="L277"><span class="lineNum">     277</span>                 :             :     // points; links below it are still left out.</span>
+<span id="L278"><span class="lineNum">     278</span>                 :<span class="tlaGNC">          51 :     const QString root = QFileInfo(storeRoot).canonicalFilePath();</span></span>
+<span id="L279"><span class="lineNum">     279</span>                 :<span class="tlaGNC">          51 :     QStringList entries;</span></span>
+<span id="L280"><span class="lineNum">     280</span>                 :<span class="tlaGNC">          51 :     QStringList lists;</span></span>
+<span id="L281"><span class="lineNum">     281</span>                 :<span class="tlaGNC">          51 :     collectEntries(root, kMaxSeeded, entries, &amp;lists);</span></span>
+<span id="L282"><span class="lineNum">     282</span>                 :             :     // The lists first: an entry counts as saved here only together with</span>
+<span id="L283"><span class="lineNum">     283</span>                 :             :     // the lists above it, or one of those could be removed unmissed and</span>
+<span id="L284"><span class="lineNum">     284</span>                 :             :     // the entry, still known, saved for a parent's readers. Not noted is</span>
+<span id="L285"><span class="lineNum">     285</span>                 :             :     // not seeded: the store stays unmarked and none of its entries is</span>
+<span id="L286"><span class="lineNum">     286</span>                 :             :     // known.</span>
+<span id="L287"><span class="lineNum">     287</span>                 :<span class="tlaGNC">          51 :     QString why = cutShort(root, entries, lists);</span></span>
+<span id="L288"><span class="lineNum">     288</span>   [<span class="tlaGBC" title="Branch 0 was taken 50 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 2 was taken 50 times"> + </span><span class="tlaGBC" title="Branch &quot;4&quot; was taken 1 time"> + </span> :<span class="tlaGNC">          51 :     if (!why.isEmpty() || !GpgIdGeneration::noteSeen(lists, &amp;why)) {</span></span>
+<span class="lineNum">        </span>             <span class="tlaGBC" title="Branch &quot;5&quot; was taken 49 times"> + </span>]
+<span id="L289"><span class="lineNum">     289</span>                 :<span class="tlaGNC">           4 :       qCWarning(lcQtPass) &lt;&lt; &quot;Recipient lists not noted, store not seeded:&quot;</span></span>
+<span id="L290"><span class="lineNum">     290</span>                 :<span class="tlaGNC">           2 :                           &lt;&lt; why;</span></span>
+<span id="L291"><span class="lineNum">     291</span>                 :<span class="tlaGNC">           2 :       return false;</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 :             :     }</span>
+<span id="L293"><span class="lineNum">     293</span>                 :             :     // A store a release candidate seeded keeps the entries it took then:</span>
+<span id="L294"><span class="lineNum">     294</span>                 :             :     // what came in since is not known, as before.</span>
+<span id="L295"><span class="lineNum">     295</span>         [<span class="tlaGBC" title="Branch 0 was taken 48 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">          49 :     if (mark &lt; kSeededEntries) {</span></span>
+<span id="L296"><span class="lineNum">     296</span>         [<span class="tlaGBC" title="Branch 0 was taken 81 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 48 times"> + </span>]:<span class="tlaGNC">         129 :       for (const QString &amp;entry : std::as_const(entries)) {</span></span>
+<span id="L297"><span class="lineNum">     297</span>                 :<span class="tlaGNC">         162 :         record.entries.insert(GpgIdGeneration::key(entry), 1);</span></span>
+<span id="L298"><span class="lineNum">     298</span>                 :             :       }</span>
+<span id="L299"><span class="lineNum">     299</span>                 :             :     }</span>
+<span id="L300"><span class="lineNum">     300</span>                 :<span class="tlaGNC">          49 :     record.stores.insert(store, kSeededLists);</span></span>
+<span id="L301"><span class="lineNum">     301</span>                 :<span class="tlaGNC">          49 :     return true;</span></span>
+<span id="L302"><span class="lineNum">     302</span>                 :             :   });</span>
+<span id="L303"><span class="lineNum">     303</span>                 :             : }</span>
         </pre>
               </td>
             </tr>

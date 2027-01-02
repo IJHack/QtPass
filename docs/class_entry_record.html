@@ -132,8 +132,10 @@ Static Public Member Functions</h2></td></tr>
 <tr class="memdesc:a16435b865da9fdc50c679487825f67db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <a class="el" href="#ad81b59a218ee4ebd34d5f75a0134642a" title="Whether this device saved entryFile, or found it there when the store was seeded.">known()</a> holds for at least one of <code class="param">entryFiles</code>, with the record read once.  <br /></td></tr>
 <tr class="memitem:ac88570e9d7fca25adb250ac0d897b8a0" id="r_ac88570e9d7fca25adb250ac0d897b8a0"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#ac88570e9d7fca25adb250ac0d897b8a0">remember</a> (const QStringList &amp;paths)</td></tr>
 <tr class="memdesc:ac88570e9d7fca25adb250ac0d897b8a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record entries this device has just written.  <br /></td></tr>
+<tr class="memitem:ae17708cfa7f29cbfe9582fa14412fabc" id="r_ae17708cfa7f29cbfe9582fa14412fabc"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#ae17708cfa7f29cbfe9582fa14412fabc">listsBelow</a> (const QString &amp;folder, QString *error=nullptr) -&gt; std::optional&lt; QStringList &gt;</td></tr>
+<tr class="memdesc:ae17708cfa7f29cbfe9582fa14412fabc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The own <span class="tt">.gpg-id</span> of every folder below <code class="param">folder</code>, walked as <a class="el" href="#ac88570e9d7fca25adb250ac0d897b8a0" title="Record entries this device has just written.">remember()</a> walks it: links and names that start with a dot left out.  <br /></td></tr>
 <tr class="memitem:a021e9ee77e5aaa8f3d9a70779aa70125" id="r_a021e9ee77e5aaa8f3d9a70779aa70125"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#a021e9ee77e5aaa8f3d9a70779aa70125">seedStore</a> (const QString &amp;storeRoot)</td></tr>
-<tr class="memdesc:a021e9ee77e5aaa8f3d9a70779aa70125"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record every entry of a store the first time it is seen; later calls for the same store do nothing. Tried once per store and run: a seed that could not be written is not retried later in the run, when a pull may have brought entries in.  <br /></td></tr>
+<tr class="memdesc:a021e9ee77e5aaa8f3d9a70779aa70125"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record every entry of a store the first time it is seen, and note the recipient list of every folder below its root (<a class="el" href="class_gpg_id_generation.html#a08dcabfc8009390bbf521749875972d1" title="Note that a list is there at each of gpgIdFiles, without accepting any: a list not yet on the record ...">GpgIdGeneration::noteSeen()</a>), so one removed later is missed. Later calls for the same store do nothing. Tried once per store and run: a seed that could not be written is not retried later in the run, when a pull may have brought entries in. A store seeded by a release candidate, which took no lists, gets them noted once; its entries are not taken again.  <br /></td></tr>
 <tr class="memitem:a120e527a022ca97cf0a6ebf5809d38c2" id="r_a120e527a022ca97cf0a6ebf5809d38c2"><td class="memItemLeft">static auto&#160;</td><td class="memItemRight"><a class="el" href="#a120e527a022ca97cf0a6ebf5809d38c2">recordFile</a> () -&gt; QString</td></tr>
 <tr class="memdesc:a120e527a022ca97cf0a6ebf5809d38c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the record is kept.  <br /></td></tr>
 </table>
@@ -142,7 +144,7 @@ Static Public Member Functions</h2></td></tr>
 <p>Someone who can push to a shared store can rename a folder past its own signed recipient list: its entries then fall back to a parent's list, and the recipient IDs inside them, which the same person can write, say nothing to trust. What they cannot write is this device's own record. A rename moves every entry to a path this device never saved, and the edit dialog asks before saving over such an entry.</p>
 <p>Paths are kept as SHA-256 of their canonical form (as <a class="el" href="class_gpg_id_generation.html#aa2821ad93c4d61aa1152beba50b29d6e" title="The settings key for a .gpg-id: a hash of its canonical path, so path spelling (case,...">GpgIdGeneration::key()</a> does), in a JSON file beside the generation record. A store is seeded once with the entries it holds when first seen (trust on first use). </p>
 
-<p class="definition">Definition at line <a class="el" href="entryrecord_8h_source.html#l00032">32</a> of file <a class="el" href="entryrecord_8h_source.html">entryrecord.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="entryrecord_8h_source.html#l00033">33</a> of file <a class="el" href="entryrecord_8h_source.html">entryrecord.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a16435b865da9fdc50c679487825f67db" name="a16435b865da9fdc50c679487825f67db"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a16435b865da9fdc50c679487825f67db">&#9670;&#160;</a></span>anyKnown()</h2>
@@ -176,7 +178,7 @@ Static Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>false also for no entries, and when the record cannot be read. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00164">164</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00204">204</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
 <div id="dynsection-0" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-0-summary" class="dynsummary">
 </div>
@@ -224,7 +226,7 @@ Static Public Member Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>false also when the record cannot be read: unknown is asked about. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00160">160</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00200">200</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
 <div id="dynsection-2" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary">
 </div>
@@ -236,6 +238,53 @@ Static Public Member Functions</h2></td></tr>
 </div>
 <div id="dynsection-3-content" class="dyncontent hidden">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_ad81b59a218ee4ebd34d5f75a0134642a_icgraph.svg" width="407" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ae17708cfa7f29cbfe9582fa14412fabc" name="ae17708cfa7f29cbfe9582fa14412fabc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae17708cfa7f29cbfe9582fa14412fabc">&#9670;&#160;</a></span>listsBelow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto EntryRecord::listsBelow </td>
+          <td>(</td>
+          <td class="paramtype">const QString &amp;</td>          <td class="paramname"><span class="paramname"><em>folder</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">QString *</td>          <td class="paramname"><span class="paramname"><em>error</em></span><span class="paramdefsep"> = </span><span class="paramdefval">nullptr</span>&#160;) -&gt; std::optional&lt; QStringList &gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The own <span class="tt">.gpg-id</span> of every folder below <code class="param">folder</code>, walked as <a class="el" href="#ac88570e9d7fca25adb250ac0d897b8a0" title="Record entries this device has just written.">remember()</a> walks it: links and names that start with a dot left out. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">folder</td><td>A folder; anything else has none. </td></tr>
+    <tr><td class="paramname">error</td><td>Receives why there is no answer. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Their paths, or nothing when the folder holds more lists or entries than any store does, so that some may be left out. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00235">235</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
+<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-4-summary" class="dynsummary">
+</div>
+<div id="dynsection-4-content" class="dyncontent hidden">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_ae17708cfa7f29cbfe9582fa14412fabc_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -266,17 +315,17 @@ Static Public Member Functions</h2></td></tr>
 <p>Where the record is kept. </p>
 <dl class="section return"><dt>Returns</dt><dd>Its absolute path. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00155">155</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
-<div id="dynsection-4" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-4-summary" class="dynsummary">
-</div>
-<div id="dynsection-4-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a120e527a022ca97cf0a6ebf5809d38c2_cgraph.svg" width="435" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00195">195</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
+<div id="dynsection-5" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary">
 </div>
 <div id="dynsection-5-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a120e527a022ca97cf0a6ebf5809d38c2_cgraph.svg" width="435" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary">
+</div>
+<div id="dynsection-6-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a120e527a022ca97cf0a6ebf5809d38c2_icgraph.svg" width="100%" height="387"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -313,17 +362,17 @@ Static Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00179">179</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
-<div id="dynsection-6" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-6-summary" class="dynsummary">
-</div>
-<div id="dynsection-6-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_ac88570e9d7fca25adb250ac0d897b8a0_cgraph.svg" width="398" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00219">219</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
+<div id="dynsection-7" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-7-summary" class="dynsummary">
 </div>
 <div id="dynsection-7-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_ac88570e9d7fca25adb250ac0d897b8a0_cgraph.svg" width="398" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary">
+</div>
+<div id="dynsection-8-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_ac88570e9d7fca25adb250ac0d897b8a0_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -352,7 +401,7 @@ Static Public Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Record every entry of a store the first time it is seen; later calls for the same store do nothing. Tried once per store and run: a seed that could not be written is not retried later in the run, when a pull may have brought entries in. </p>
+<p>Record every entry of a store the first time it is seen, and note the recipient list of every folder below its root (<a class="el" href="class_gpg_id_generation.html#a08dcabfc8009390bbf521749875972d1" title="Note that a list is there at each of gpgIdFiles, without accepting any: a list not yet on the record ...">GpgIdGeneration::noteSeen()</a>), so one removed later is missed. Later calls for the same store do nothing. Tried once per store and run: a seed that could not be written is not retried later in the run, when a pull may have brought entries in. A store seeded by a release candidate, which took no lists, gets them noted once; its entries are not taken again. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">storeRoot</td><td>The store's root folder. </td></tr>
@@ -360,17 +409,17 @@ Static Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00195">195</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
-<div id="dynsection-8" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-8-summary" class="dynsummary">
-</div>
-<div id="dynsection-8-content" class="dyncontent hidden">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a021e9ee77e5aaa8f3d9a70779aa70125_cgraph.svg" width="395" height="39"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<p class="definition">Definition at line <a class="el" href="entryrecord_8cpp_source.html#l00253">253</a> of file <a class="el" href="entryrecord_8cpp_source.html">entryrecord.cpp</a>.</p>
+<div id="dynsection-9" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-9-summary" class="dynsummary">
 </div>
 <div id="dynsection-9-content" class="dyncontent hidden">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a021e9ee77e5aaa8f3d9a70779aa70125_cgraph.svg" width="643" height="64"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div id="dynsection-10" class="dynheader closed"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the caller graph for this function:</div>
+<div id="dynsection-10-summary" class="dynsummary">
+</div>
+<div id="dynsection-10-content" class="dyncontent hidden">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_entry_record_a021e9ee77e5aaa8f3d9a70779aa70125_icgraph.svg" width="100%" height="374"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 

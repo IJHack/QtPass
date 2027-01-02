@@ -1,5 +1,10 @@
 var NAVTREEINDEX8 =
 {
+"qtpasssettings_8h.html":[4,0,1,76],
+"qtpasssettings_8h_source.html":[4,0,1,76],
+"realpass_8cpp.html":[4,0,1,77],
+"realpass_8cpp_source.html":[4,0,1,77],
+"realpass_8h.html":[4,0,1,78],
 "realpass_8h_source.html":[4,0,1,78],
 "rnpcrypto_8cpp.html":[4,0,1,79],
 "rnpcrypto_8cpp_source.html":[4,0,1,79],
@@ -244,10 +249,5 @@ var NAVTREEINDEX8 =
 "struct_pass_1_1_recipients_for_editing.html#a80d11111de869cd66ce9ccce4c8d7acc":[1,0,3,2,3],
 "struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073":[1,0,3,2,0],
 "struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073a3f68e67dc6c397aaa9d1c24c356f754f":[1,0,3,2,0,1],
-"struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073a8a0f9d1cb7131a1031d38f0a7d9635bf":[1,0,3,2,0,2],
-"struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073aa1a914735b205424ba6c40b85528d78a":[1,0,3,2,0,0],
-"struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073ad37b1f6c0512e2118cee17fea015b699":[1,0,3,2,0,3],
-"struct_pass_1_1_skipped_walk.html":[1,0,3,0],
-"struct_pass_1_1_skipped_walk.html#a00b5c0c7d471035bded05e3eb3d4e679":[1,0,3,0,1],
-"struct_pass_1_1_skipped_walk.html#aca19a6cf99efa09ed47299a049a76eda":[1,0,3,0,0]
+"struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073a8a0f9d1cb7131a1031d38f0a7d9635bf":[1,0,3,2,0,2]
 };

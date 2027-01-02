@@ -66,15 +66,15 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "annotated.html",
-"class_file_content.html#a91dfee0a7472e06dad305a66d8025460",
-"class_import_key_dialog.html#acdccd08b8f1f2198f8a8a8ba10304830",
-"class_pass.html#a0c29f7bd4ca235d00d9dac6a37e14f4f",
-"class_process_output_panel.html#ac65762c3217a8a20d3edc5affe300fcf",
-"class_secret_line_edit.html#af663c468b888e7e1c81f116cba75fab5",
-"class_totp.html#a84866e76305152267035b917e7d84bdb",
-"functions_m.html",
-"realpass_8h_source.html",
-"struct_password_configuration.html"
+"class_file_content.html#a91861b1faa5ba9da9f27202262bfd94e",
+"class_import_key_dialog.html#aa4ecc33611d9fe18a2c743986217da7f",
+"class_pass.html#a0345d3ffdb213234031e9c84fe8ca7c6",
+"class_process_output_panel.html#a9c06c08371ba5d86e0c6b4b2459165fa",
+"class_secret_line_edit.html#aaffec2fbdc78aea02c002f3dee79736a",
+"class_totp.html#a48931c8c589844c1b5c6334287931594",
+"functions_h.html",
+"qtpasssettings_8h.html",
+"struct_pass_1_1_recipients_for_editing.html#ac3f77e5cad4c86e3e931a84edf949073aa1a914735b205424ba6c40b85528d78a"
 ];
 
 const SYNCONMSG = 'click to disable panel synchronization';
