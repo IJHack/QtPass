@@ -10,6 +10,7 @@
 
 #include "appsettings.h"
 #include "userinfo.h"
+#include <QHash>
 #include <QList>
 #include <QString>
 #include <QWizard>
@@ -186,7 +187,8 @@ public:
    */
   explicit KeyWizardPage(FirstRunWizard *wizard);
   /**
-   * @brief List the secret keys for the gpg chosen on the previous page.
+   * @brief List the secret keys for the gpg chosen on the previous page. A
+   * key listed on this page before keeps the tick the user left it with.
    */
   void initializePage() override;
   /**
@@ -207,6 +209,9 @@ private:
   QListWidget *m_list;      ///< One checkable row per secret key.
   QPushButton *m_generate;  ///< Opens KeygenDialog.
   QLabel *m_status;         ///< Says so when gpg has no secret key yet.
+  /// The tick the user left each key with, by key ID. Kept over every
+  /// listing, also one that fails or leaves the key out.
+  QHash<QString, bool> m_chosen;
 
   /**
    * @brief List the secret keys of the chosen gpg into the wizard and the
