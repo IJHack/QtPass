@@ -1413,6 +1413,17 @@ void tst_util::imitatePassResolveMoveDestinationOwnName() {
            0);
   QVERIFY(pass.resolveMoveDestination(entry, linked, false, &why).isEmpty());
   QVERIFY2(why.contains(QStringLiteral("already exists")), qPrintable(why));
+
+  // A link that points nowhere is something at that name too, and no
+  // entry: a Yes to replacing an entry does not cover it.
+  const QString dangling = tmpDir.path() + "/dangling.gpg";
+  QVERIFY(QFile::link(QStringLiteral("nowhere"), dangling));
+  for (const bool force : {false, true}) {
+    why.clear();
+    QVERIFY(
+        pass.resolveMoveDestination(entry, dangling, force, &why).isEmpty());
+    QVERIFY2(why.contains(QStringLiteral("already exists")), qPrintable(why));
+  }
 #endif
 }
 
