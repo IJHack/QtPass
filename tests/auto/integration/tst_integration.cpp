@@ -931,10 +931,9 @@ void tst_integration::imitatePass_insertCopyAndShow() {
 }
 
 void tst_integration::imitatePass_copyOntoFolderAndShow() {
-  // Regression for #1682: a drag-and-drop copy hands the *folder* to the
-  // backend (the pass CLI needs it that way). ImitatePass::Copy used to pass
-  // that folder straight to QFile::copy, which cannot write a directory, so
-  // every copy onto a folder failed. It must land as <folder>/<entry>.gpg.
+  // Regression for #1682: a copy dropped on a folder failed every time. The
+  // backend is handed the path the copy is to have, <folder>/<entry>.gpg,
+  // never the folder alone, and the copy must land there.
   QTemporaryDir storeDir;
   ImitatePass pass;
   INIT_IMITATE_STORE_OR_FAIL(storeDir, pass);
@@ -953,7 +952,7 @@ void tst_integration::imitatePass_copyOntoFolderAndShow() {
   QSignalSpy criticalSpy(&pass, &Pass::critical);
   QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
   // Without git, Copy is synchronous — no finishedCopy signal emitted.
-  pass.Copy(src, folder, false);
+  pass.Copy(src, dst, false);
   QVERIFY2(criticalSpy.isEmpty(), "copy onto a folder must not fail");
   QVERIFY2(QFile::exists(src), "source should still exist after copy");
   QVERIFY2(QFile::exists(dst),
@@ -966,16 +965,17 @@ void tst_integration::imitatePass_copyOntoFolderAndShow() {
   QVERIFY2(showSpy[0][0].toString().contains("copyme"),
            "decrypted copy should contain original content");
 
-  // Copying onto the folder again without force must refuse: the folder
-  // itself is a valid destination, so only the resolved file reveals the
-  // clash, and the existing entry must stay byte-for-byte as it was. The
+  // Copying onto the folder again without force must refuse: an entry of
+  // that name is there now, and it must stay byte-for-byte as it was. The
   // first copy re-encrypts the folder on a worker thread; let that land
   // before taking the reference bytes.
   QVERIFY2(waitForSignal(endSpy, 60000), "endReencryptPath not emitted");
   const QByteArray before = readFileBytes(dst);
-  pass.Copy(src, folder, false);
+  pass.Copy(src, dst, false);
   QCOMPARE(criticalSpy.count(), 1);
   QCOMPARE(criticalSpy[0][0].toString(), QStringLiteral("Copy failed"));
+  QVERIFY2(criticalSpy[0][1].toString().contains("already exists"),
+           qPrintable(criticalSpy[0][1].toString()));
   QCOMPARE(readFileBytes(dst), before);
 }
 
@@ -1021,8 +1021,8 @@ void tst_integration::imitatePass_copyOntoExistingEntryClash() {
   QVERIFY2(showSpy[0][0].toString().contains("copyme"),
            "overwritten entry should now hold the copied content");
 
-  // Copying an entry onto its own folder resolves to the entry itself; with
-  // force that must not delete the only copy.
+  // A forced copy onto a folder is refused: force is a yes to replacing an
+  // entry, and the folder is not entered either.
   const QByteArray copied = readFileBytes(dst);
   pass.Copy(dst, storeDir.path(), true);
   QCOMPARE(criticalSpy.count(), 2);
@@ -1030,6 +1030,20 @@ void tst_integration::imitatePass_copyOntoExistingEntryClash() {
   QVERIFY2(QFile::exists(dst),
            "source must survive a copy onto its own folder");
   QCOMPARE(readFileBytes(dst), copied);
+
+  // An entry dropped on its own folder is handed over as its own path. With
+  // force that must not replace the only copy with itself, and without it
+  // the refusal is the same.
+  for (const bool force : {true, false}) {
+    criticalSpy.clear();
+    pass.Copy(dst, dst, force);
+    QCOMPARE(criticalSpy.count(), 1);
+    QCOMPARE(criticalSpy[0][0].toString(), QStringLiteral("Copy failed"));
+    QVERIFY2(criticalSpy[0][1].toString().contains("Could not copy"),
+             qPrintable(criticalSpy[0][1].toString()));
+    QVERIFY2(QFile::exists(dst), "source must survive a copy onto itself");
+    QCOMPARE(readFileBytes(dst), copied);
+  }
 }
 
 void tst_integration::imitatePass_copyIntoFolderReencryptsToFolderKey() {
@@ -1073,7 +1087,7 @@ void tst_integration::imitatePass_copyIntoFolderReencryptsToFolderKey() {
   QSignalSpy criticalSpy(&pass, &Pass::critical);
   {
     QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
-    pass.Copy(src, subDir, false);
+    pass.Copy(src, dst, false);
     QVERIFY2(criticalSpy.isEmpty(), "copy into a folder must not fail");
     QVERIFY2(QFile::exists(dst), "copy must land as <folder>/<entry>.gpg");
     QVERIFY2(waitForSignal(endSpy, 60000),
@@ -1314,7 +1328,7 @@ void tst_integration::imitatePass_moveIntoFolderReencryptsToFolderKey() {
   const QString moved = QDir::cleanPath(team + "/rootentry.gpg");
   {
     QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
-    pass.Move(store.filePath("rootentry.gpg"), team, false);
+    pass.Move(store.filePath("rootentry.gpg"), moved, false);
     QVERIFY2(criticalSpy.isEmpty(), "the move must not fail");
     QVERIFY(QFile::exists(moved));
     QVERIFY2(waitForSignal(endSpy, 60000),
@@ -1331,7 +1345,7 @@ void tst_integration::imitatePass_moveIntoFolderReencryptsToFolderKey() {
   QCOMPARE(startSpy.size(), 0);
 
   // A folder with its own list takes it along.
-  pass.Move(store.filePath("own"), team, false);
+  pass.Move(store.filePath("own"), team + "/own", false);
   QVERIFY(QFile::exists(team + "/own/kept.gpg"));
   QCOMPARE(startSpy.size(), 0);
   QVERIFY(targetsOnly(team + "/own/kept.gpg", sub1, sub2));
@@ -1339,7 +1353,7 @@ void tst_integration::imitatePass_moveIntoFolderReencryptsToFolderKey() {
   // A folder without one does not.
   {
     QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
-    pass.Move(store.filePath("plain"), team, false);
+    pass.Move(store.filePath("plain"), team + "/plain", false);
     QVERIFY(QFile::exists(team + "/plain/carried.gpg"));
     QVERIFY2(waitForSignal(endSpy, 60000),
              "a folder moved under another list must be re-encrypted");
@@ -1645,7 +1659,7 @@ void tst_integration::imitatePass_movedFolderHoldsAPlantedEntry() {
 
   QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
   QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
-  pass.Move(store.filePath("team_a/sub"), store.filePath("team_b"), false);
+  pass.Move(store.filePath("team_a/sub"), store.filePath("team_b/sub"), false);
   QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
   const QString planted = QStringLiteral("team_b/sub/.hidden/secret.gpg");
   QVERIFY(QFile::exists(store.filePath(planted)));
@@ -1792,7 +1806,7 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
   QSignalSpy critical(&pass, &Pass::critical);
   QSignalSpy started(&pass, &ImitatePass::startReencryptPath);
   QSignalSpy movedSpy(&pass, &Pass::finishedMove);
-  pass.Move(store.filePath("wifi.gpg"), store.filePath("team"), false);
+  pass.Move(store.filePath("wifi.gpg"), store.filePath("team/wifi.gpg"), false);
   QCOMPARE(critical.size(), 1);
   QCOMPARE(critical.first().at(0).toString(), QStringLiteral("Move failed"));
   QVERIFY2(critical.first().at(1).toString().contains("already exists"),
@@ -1817,7 +1831,7 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
     QVERIFY(f.open(QIODevice::WriteOnly));
     f.write(store.filePath("secret.gpg").toUtf8());
   }
-  pass.Move(store.filePath("vpn.gpg"), store.filePath("team"), false);
+  pass.Move(store.filePath("vpn.gpg"), store.filePath("team/vpn.gpg"), false);
   QVERIFY2(critical.isEmpty(), "the name was free when Move() looked");
   QVERIFY(waitForSignal(movedSpy, 30000));
   QTRY_COMPARE_WITH_TIMEOUT(critical.size(), 1, 10000);
@@ -1855,7 +1869,7 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
   critical.clear();
   started.clear();
   movedSpy.clear();
-  pass.Move(store.filePath("mine"), store.filePath("team"), false);
+  pass.Move(store.filePath("mine"), store.filePath("team/mine"), false);
   QVERIFY2(critical.isEmpty(), "the name was free when Move() looked");
   QVERIFY(waitForSignal(movedSpy, 30000));
   QTRY_COMPARE_WITH_TIMEOUT(critical.size(), 1, 10000);
@@ -1890,7 +1904,7 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
   started.clear();
   movedSpy.clear();
   QSignalSpy finished(&pass, &ImitatePass::endReencryptPath);
-  pass.Move(store.filePath("ours"), store.filePath("team"), false);
+  pass.Move(store.filePath("ours"), store.filePath("team/ours"), false);
   QVERIFY(waitForSignal(movedSpy, 30000));
   QVERIFY2(finished.count() == 1 || finished.wait(60000),
            "what is left of the folder must be re-encrypted");
@@ -1935,7 +1949,7 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
   critical.clear();
   started.clear();
   movedSpy.clear();
-  pass.Move(store.filePath("twice"), store.filePath("team"), false);
+  pass.Move(store.filePath("twice"), store.filePath("team/twice"), false);
   QVERIFY2(critical.isEmpty(), "the name was free when Move() looked");
   QVERIFY(waitForSignal(movedSpy, 30000));
   QTRY_COMPARE_WITH_TIMEOUT(critical.size(), 1, 10000);
@@ -2015,7 +2029,7 @@ void tst_integration::imitatePass_entryPulledIntoAMovedFolderIsHeld() {
   const QByteArray secret = readFileBytes(store.filePath("secret.gpg"));
   QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
   QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
-  pass.Move(store.filePath("mine"), store.filePath("team"), false);
+  pass.Move(store.filePath("mine"), store.filePath("team/mine"), false);
   QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
   const QString swapped = store.filePath("team/mine/b.gpg");
   QVERIFY2(readFileBytes(swapped) == secret,
@@ -2089,13 +2103,13 @@ void tst_integration::pulledSubstitution(bool move) {
   QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
   QSignalSpy critical(&pass, &Pass::critical);
   QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
+  const QString landed = store.filePath("team_b/x.gpg");
   if (move) {
-    pass.Move(store.filePath("team_a/x.gpg"), store.filePath("team_b"), false);
+    pass.Move(store.filePath("team_a/x.gpg"), landed, false);
   } else {
-    pass.Copy(store.filePath("team_a/x.gpg"), store.filePath("team_b"), false);
+    pass.Copy(store.filePath("team_a/x.gpg"), landed, false);
   }
   QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
-  const QString landed = store.filePath("team_b/x.gpg");
   if (move) {
     QVERIFY2(critical.isEmpty(),
              qPrintable(critical.isEmpty()
@@ -2160,9 +2174,12 @@ void tst_integration::imitatePass_gitMoveReencryptsOnceItRan() {
   QSignalSpy started(&pass, &ImitatePass::startReencryptPath);
   QSignalSpy ended(&pass, &ImitatePass::endReencryptPath);
   QSignalSpy movedSpy(&pass, &Pass::finishedMove);
-  // A move into what a queued move is still to create: refused, as
-  // which list applies there is not known yet. Once that has run it goes.
+  // A move into what a queued move creates: refused while that move has
+  // not settled, as which list applies there is not known yet. Once that
+  // has run it goes. The refusal is the same whether git mv has made the
+  // folder by now or not: what is on its way is busy, not missing.
   pass.Move(store.filePath("own"), store.filePath("team"), false);
+  QCOMPARE(movedSpy.size(), 0);
   pass.Move(store.filePath("a.gpg"), store.filePath("team/a.gpg"), false);
   QCOMPARE(critical.size(), 1);
   QVERIFY2(critical.first().at(1).toString().contains("still being moved"),
@@ -2194,7 +2211,7 @@ void tst_integration::imitatePass_gitMoveReencryptsOnceItRan() {
   };
   started.clear();
   ended.clear();
-  pass.Move(store.filePath("f.gpg"), store.filePath("team"), false);
+  pass.Move(store.filePath("f.gpg"), store.filePath("team/f.gpg"), false);
   moveTeamAway();
   QCOMPARE(critical.size(), 1);
   QVERIFY2(waitForSignal(ended, 60000), "the entry was re-encrypted");
@@ -2206,7 +2223,7 @@ void tst_integration::imitatePass_gitMoveReencryptsOnceItRan() {
     }
   });
   ended.clear();
-  pass.Move(store.filePath("h.gpg"), store.filePath("team"), false);
+  pass.Move(store.filePath("h.gpg"), store.filePath("team/h.gpg"), false);
   QVERIFY2(waitForSignal(ended, 60000), "the entry was re-encrypted");
   disconnect(hook);
   QCOMPARE(critical.size(), 2);
@@ -2218,8 +2235,8 @@ void tst_integration::imitatePass_gitMoveReencryptsOnceItRan() {
     }
   });
   ended.clear();
-  pass.Move(store.filePath("i.gpg"), store.filePath("team"), false);
-  pass.Move(store.filePath("j.gpg"), store.filePath("team"), false);
+  pass.Move(store.filePath("i.gpg"), store.filePath("team/i.gpg"), false);
+  pass.Move(store.filePath("j.gpg"), store.filePath("team/j.gpg"), false);
   QTRY_COMPARE_WITH_TIMEOUT(ended.size(), 2, 60000);
   disconnect(hook);
   QCOMPARE(critical.size(), 3);
@@ -2271,7 +2288,7 @@ void tst_integration::imitatePass_gitMoveReencryptsOnceItRan() {
   // move settles (its commit is held back), does not stop the run.
   started.clear();
   ended.clear();
-  pass.Move(store.filePath("k.gpg"), store.filePath("team"), false);
+  pass.Move(store.filePath("k.gpg"), store.filePath("team/k.gpg"), false);
   QTRY_VERIFY_WITH_TIMEOUT(QFile::exists(store.filePath("team/k.gpg")), 10000);
   QFile again(store.filePath("k.gpg"));
   QVERIFY(again.open(QIODevice::WriteOnly));
@@ -2318,8 +2335,8 @@ void tst_integration::imitatePass_gitMoveReencryptsOnceItRan() {
   // waits for both runs.
   started.clear();
   ended.clear();
-  pass.Move(store.filePath("b.gpg"), store.filePath("team"), false);
-  pass.Move(store.filePath("c.gpg"), store.filePath("team"), false);
+  pass.Move(store.filePath("b.gpg"), store.filePath("team/b.gpg"), false);
+  pass.Move(store.filePath("c.gpg"), store.filePath("team/c.gpg"), false);
   pass.GitPushAutomatic();
   QVERIFY(waitForSignal(ended, 60000));
   QTRY_COMPARE_WITH_TIMEOUT(ended.size(), 2, 60000);
@@ -2354,7 +2371,7 @@ void tst_integration::imitatePass_gitMoveReencryptsOnceItRan() {
 
   // One entry, and the push asked for while its move is still queued.
   pushed.clear();
-  pass.Move(store.filePath("d.gpg"), store.filePath("team"), false);
+  pass.Move(store.filePath("d.gpg"), store.filePath("team/d.gpg"), false);
   pass.GitPushAutomatic();
   QVERIFY2(waitForSignal(pushed, 60000), "the push was made");
   const QStringList remoteIds = remoteIdsOf("team/d.gpg");
@@ -2378,7 +2395,7 @@ void tst_integration::imitatePass_gitMoveReencryptsOnceItRan() {
   started.clear();
   critical.clear();
   QVERIFY(!pass.autoPushHeld());
-  pass.Move(store.filePath("l.gpg"), store.filePath("team"), false);
+  pass.Move(store.filePath("l.gpg"), store.filePath("team/l.gpg"), false);
   QVERIFY(store.mkpath(".git/rebase-merge"));
   pass.GitPushAutomatic();
   QTRY_VERIFY_WITH_TIMEOUT(!critical.isEmpty(), 30000);
@@ -4368,7 +4385,11 @@ void tst_integration::realPass_fileManagerFilesGetAHint() {
                ":\n\nother/.gitignore:\n.DS_Store"),
            qPrintable(critical.first().at(1).toString()));
 
-  // Names from both repositories: each .gitignore gets its own alone.
+  // A folder moved into one of another repository. The destination is the
+  // path it is to have: the folder alone is refused, as pass would enter
+  // it. With its own name added, pass stages that path alone, so the hint
+  // is for what the moved folder holds, not for the file manager's file
+  // beside where it lands.
   QVERIFY(store.mkpath("other/in"));
   QFile dolphin(store.filePath("other/in/.directory"));
   QVERIFY(dolphin.open(QIODevice::WriteOnly));
@@ -4382,10 +4403,23 @@ void tst_integration::realPass_fileManagerFilesGetAHint() {
   critical.clear();
   pass.Move(store.filePath("fresh"), store.filePath("other/in"), false);
   QCOMPARE(critical.size(), 1);
-  QVERIFY2(
-      critical.first().at(1).toString().endsWith(
-          ":\n\n.gitignore:\ndesktop.ini\n\nother/.gitignore:\n.directory"),
-      qPrintable(critical.first().at(1).toString()));
+  QCOMPARE(critical.first().at(0).toString(), QStringLiteral("Not moved"));
+  QVERIFY2(critical.first().at(1).toString().contains(
+               QDir::toNativeSeparators(store.filePath("other/in")) +
+               " already exists, and pass would put this inside it"),
+           qPrintable(critical.first().at(1).toString()));
+  QVERIFY2(store.exists("fresh/desktop.ini") && !store.exists("other/in/fresh"),
+           "nothing was moved");
+  critical.clear();
+  pass.Move(store.filePath("fresh"), store.filePath("other/in/fresh"), false);
+  QCOMPARE(critical.size(), 1);
+  QVERIFY2(critical.first().at(1).toString().endsWith(
+               ":\n\n.gitignore:\ndesktop.ini"),
+           qPrintable(critical.first().at(1).toString()));
+  QVERIFY2(!critical.first().at(1).toString().contains(".directory"),
+           qPrintable(critical.first().at(1).toString()));
+  QVERIFY2(store.exists("fresh/desktop.ini") && !store.exists("other/in/fresh"),
+           "nothing was moved");
   QtPassSettings::setUsePass(false);
 }
 
@@ -4497,7 +4531,9 @@ void tst_integration::realPass_refusesStagedAndUnignoredFiles() {
   QVERIFY2(!tracked.contains("export.csv"), qPrintable(tracked));
   // Into a folder that already holds one of its name: cp -r would merge
   // the two, and a rule waiting deeper in it could undo the one that comes
-  // along. Refused before that, as anything already where pass writes is.
+  // along. Refused before that, as anything already where pass writes is:
+  // the folder alone as the destination, which pass would enter, and the
+  // path the copy is to have in it.
   QVERIFY(store.mkpath("into/carry"));
   QFile readme(store.filePath("into/carry/readme"));
   QVERIFY(readme.open(QIODevice::WriteOnly));
@@ -4507,6 +4543,16 @@ void tst_integration::realPass_refusesStagedAndUnignoredFiles() {
   QVERIFY(runGit(storeDir.path(), gitExe, {"commit", "-q", "-m", "into"}));
   pass.Copy(store.filePath("carry"), store.filePath("into"), false);
   QCOMPARE(critical.size(), 1);
+  QCOMPARE(critical.first().at(0).toString(), QStringLiteral("Not copied"));
+  QVERIFY2(critical.first().at(1).toString().contains(
+               QDir::toNativeSeparators(store.filePath("into")) +
+               " already exists, and pass would put this inside it"),
+           qPrintable(critical.first().at(1).toString()));
+  QVERIFY2(!store.exists("into/carry/export.csv"), "nothing was copied");
+  critical.clear();
+  pass.Copy(store.filePath("carry"), store.filePath("into/carry"), false);
+  QCOMPARE(critical.size(), 1);
+  QCOMPARE(critical.first().at(0).toString(), QStringLiteral("Not copied"));
   QVERIFY2(critical.first().at(1).toString().contains(
                QDir::toNativeSeparators(store.filePath("into/carry")) +
                " already exists"),
@@ -4516,7 +4562,7 @@ void tst_integration::realPass_refusesStagedAndUnignoredFiles() {
   // rule ignores (other/export.csv would be).
   QVERIFY(store.mkpath("other"));
   critical.clear();
-  pass.Move(store.filePath("team"), store.filePath("other"), false);
+  pass.Move(store.filePath("team"), store.filePath("other/team"), false);
   QCOMPARE(critical.size(), 1);
   QVERIFY2(critical.first().at(1).toString().contains("other/team/export.csv"),
            qPrintable(critical.first().at(1).toString()));
@@ -6101,9 +6147,9 @@ void tst_integration::imitatePass_heldMovedEntryKeepsThePushWaiting() {
   };
   QSignalSpy unexpected(&pass, &ImitatePass::unexpectedRecipients);
   QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
-  pass.Move(store.filePath("theirs/x.gpg"), store.filePath("mine"), false);
-  QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
   const QString landed = store.filePath("mine/x.gpg");
+  pass.Move(store.filePath("theirs/x.gpg"), landed, false);
+  QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
   QCOMPARE(unexpected.count(), 1);
   QCOMPARE(unexpected.first().at(1).toStringList(), QStringList{landed});
   QVERIFY2(pass.autoPushHeld(), "key2, not on this list, still reads it");
@@ -6230,19 +6276,24 @@ void tst_integration::imitatePass_savingAfterACancelledRunAsksOnlyWhatIsNew() {
 }
 
 /**
- * @brief What the user moves or copies: an entry, or a folder.
+ * @brief What the user moves or copies: an entry, or a folder, with the path
+ *        it is to have and the entry to look at afterwards.
  */
 void tst_integration::
     imitatePass_readerThePullAddsWhereItLandsIsAskedAbout_data() {
   QTest::addColumn<bool>("move");
   QTest::addColumn<QString>("source");
+  QTest::addColumn<QString>("dest");
   QTest::addColumn<QString>("landed");
   QTest::newRow("entry moved")
-      << true << QStringLiteral("mine/x.gpg") << QStringLiteral("team/x.gpg");
+      << true << QStringLiteral("mine/x.gpg") << QStringLiteral("team/x.gpg")
+      << QStringLiteral("team/x.gpg");
   QTest::newRow("folder moved")
-      << true << QStringLiteral("mine") << QStringLiteral("team/mine/x.gpg");
+      << true << QStringLiteral("mine") << QStringLiteral("team/mine")
+      << QStringLiteral("team/mine/x.gpg");
   QTest::newRow("entry copied")
-      << false << QStringLiteral("mine/x.gpg") << QStringLiteral("team/x.gpg");
+      << false << QStringLiteral("mine/x.gpg") << QStringLiteral("team/x.gpg")
+      << QStringLiteral("team/x.gpg");
 }
 
 /**
@@ -6253,6 +6304,7 @@ void tst_integration::
 void tst_integration::imitatePass_readerThePullAddsWhereItLandsIsAskedAbout() {
   QFETCH(bool, move);
   QFETCH(QString, source);
+  QFETCH(QString, dest);
   QFETCH(QString, landed);
   const QString gitExe = QStandardPaths::findExecutable("git");
   if (gitExe.isEmpty())
@@ -6307,9 +6359,9 @@ void tst_integration::imitatePass_readerThePullAddsWhereItLandsIsAskedAbout() {
   QSignalSpy critical(&pass, &Pass::critical);
   QSignalSpy endSpy(&pass, &ImitatePass::endReencryptPath);
   if (move) {
-    pass.Move(store.filePath(source), store.filePath("team"), false);
+    pass.Move(store.filePath(source), store.filePath(dest), false);
   } else {
-    pass.Copy(store.filePath(source), store.filePath("team"), false);
+    pass.Copy(store.filePath(source), store.filePath(dest), false);
   }
   QVERIFY2(waitForSignal(endSpy, 60000), "the run did not end");
   QVERIFY2(critical.isEmpty(),

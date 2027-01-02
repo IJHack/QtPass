@@ -880,7 +880,8 @@ void tst_realpass::folderWithAnUnreadableNameIsRefusedBeforePassRuns() {
   QVERIFY(QDir(store).mkpath(QStringLiteral("team")));
   QVERIFY(QDir(store).mkpath(QStringLiteral("dest")));
   const QString team = QDir(store).filePath(QStringLiteral("team"));
-  const QString dest = QDir(store).filePath(QStringLiteral("dest"));
+  // The path the folder is to have: inside dest, under its own name.
+  const QString dest = QDir(store).filePath(QStringLiteral("dest/team"));
   {
     QFile e(QDir(team).filePath(QStringLiteral("a.gpg")));
     QVERIFY(e.open(QIODevice::WriteOnly));
@@ -916,6 +917,8 @@ void tst_realpass::folderWithAnUnreadableNameIsRefusedBeforePassRuns() {
   pass.Move(team, dest, false);
   QVERIFY2(!passRan(), "pass never runs over what QtPass could not check");
   QCOMPARE(critical.count(), 1);
+  QCOMPARE(critical.first().value(0).toString(),
+           QStringLiteral("Cannot check the recipient lists"));
   QVERIFY2(critical.first().value(1).toString().contains(
                QDir::toNativeSeparators(team)),
            qPrintable(critical.first().value(1).toString()));
@@ -928,7 +931,10 @@ void tst_realpass::folderWithAnUnreadableNameIsRefusedBeforePassRuns() {
  *        checks the signature but not the generation or folder lines, so an
  *        older authentic list put back, one signed for another folder, or a
  *        folder whose own list was replaced by a link is refused before pass
- *        runs. A current list goes through.
+ *        runs. A current list goes through. A move or copy is checked at the
+ *        path the item is to have: pass re-encrypts what lands there and
+ *        nothing beside it, and a folder named as the destination is
+ *        refused, not entered or merged into.
  */
 void tst_realpass::signedListIsCheckedAsTheNativeBackendDoes() {
   const QString signer =
@@ -1017,9 +1023,11 @@ void tst_realpass::signedListIsCheckedAsTheNativeBackendDoes() {
   }
   QFile::remove(m_log);
   pass.Move(QDir(store).filePath(QStringLiteral("entry.gpg")),
-            QDir(store).filePath(QStringLiteral("shared")), false);
+            QDir(store).filePath(QStringLiteral("shared/entry.gpg")), false);
   QVERIFY2(!passRan(), "no move under a list QtPass cannot vouch for");
   QCOMPARE(critical.count(), 3);
+  QCOMPARE(critical.last().at(0).toString(),
+           QStringLiteral("Recipient list is a link"));
   QFile::remove(QDir(store).filePath(QStringLiteral("shared/.gpg-id")));
 #endif
 
@@ -1047,15 +1055,18 @@ void tst_realpass::signedListIsCheckedAsTheNativeBackendDoes() {
   };
   QVERIFY(writeList(5, QStringLiteral("."), "ALICE\n"));
   QVERIFY(writeTeamList(2, "ALICE\n"));
+  const QString signatureTitle =
+      QStringLiteral("Check .gpg-id file signature!");
   QFile::remove(m_log);
-  pass.Copy(team, QDir(store).filePath(QStringLiteral("dest")), false);
+  pass.Copy(team, QDir(store).filePath(QStringLiteral("dest/team")), false);
   QVERIFY2(passRan(), "a folder whose own list is current goes through");
   const int before = static_cast<int>(critical.count());
   QVERIFY(writeTeamList(1, "ALICE\nMALLORY\n"));
   QFile::remove(m_log);
-  pass.Move(team, QDir(store).filePath(QStringLiteral("dest")), false);
+  pass.Move(team, QDir(store).filePath(QStringLiteral("dest/team")), false);
   QVERIFY2(!passRan(), "a rolled-back list inside the folder is refused");
   QCOMPARE(critical.count(), before + 1);
+  QCOMPARE(critical.last().at(0).toString(), signatureTitle);
 
   // A list this device accepted at generation 2, then put back at 1.
   const auto rolledBack = [&store](const QString &folder) {
@@ -1093,12 +1104,14 @@ void tst_realpass::signedListIsCheckedAsTheNativeBackendDoes() {
   }
   QFile::remove(m_log);
   pass.Move(QDir(store).filePath(QStringLiteral("hidden")),
-            QDir(store).filePath(QStringLiteral("dest")), false);
+            QDir(store).filePath(QStringLiteral("dest/hidden")), false);
   QVERIFY2(!passRan(), "a hidden entry's rolled-back list is refused");
   QCOMPARE(critical.count(), before + 2);
+  QCOMPARE(critical.last().at(0).toString(), signatureTitle);
 
-  // Writing into an existing folder re-encrypts all of it: an entry already
-  // there, under a rolled-back list, makes the move refused.
+  // pass writing into an existing folder re-encrypts all of it, an entry
+  // already there under a rolled-back list included. So a folder named as
+  // the destination is refused as such, never entered: pass does not run.
   QVERIFY(rolledBack(QStringLiteral("dest/private")));
   {
     QFile e(QDir(store).filePath(QStringLiteral("dest/private/s.gpg")));
@@ -1108,11 +1121,26 @@ void tst_realpass::signedListIsCheckedAsTheNativeBackendDoes() {
   QFile::remove(m_log);
   pass.Move(QDir(store).filePath(QStringLiteral("entry.gpg")),
             QDir(store).filePath(QStringLiteral("dest")), false);
-  QVERIFY2(!passRan(), "the destination's own entries count too");
+  QVERIFY2(!passRan(), "pass is not let into the folder and its entries");
+  QCOMPARE(critical.count(), before + 3);
+  QCOMPARE(critical.last().at(0).toString(), QStringLiteral("Not moved"));
+  QVERIFY2(critical.last().at(1).toString().contains(
+               QStringLiteral("A folder named %1 already exists")
+                   .arg(QDir::toNativeSeparators(
+                       QDir(store).filePath(QStringLiteral("dest"))))),
+           qPrintable(critical.last().at(1).toString()));
+  // Given its own path in that folder, the entry alone is re-encrypted, to
+  // the list it lands under (the root's, which is current): the rolled-back
+  // list beside it is not in play, and pass runs.
+  QFile::remove(m_log);
+  pass.Move(QDir(store).filePath(QStringLiteral("entry.gpg")),
+            QDir(store).filePath(QStringLiteral("dest/entry.gpg")), false);
+  QVERIFY2(passRan(), "an entry moved to its own path goes through");
   QCOMPARE(critical.count(), before + 3);
 
-  // A copy merges into a folder of the same name: an incoming entry gets a
-  // list already there that no entry uses yet. Rolled back: refused.
+  // A copy never merges into a folder of the same name, where an incoming
+  // entry would get a list already there that no entry uses yet, rolled
+  // back here: the folder at the copy's path is refused as such.
   // The rolled-back dest/private from above is gone again first.
   QVERIFY(QDir(QDir(store).filePath(QStringLiteral("dest/private")))
               .removeRecursively());
@@ -1125,13 +1153,19 @@ void tst_realpass::signedListIsCheckedAsTheNativeBackendDoes() {
   QVERIFY(rolledBack(QStringLiteral("dest/src/sub")));
   QFile::remove(m_log);
   pass.Copy(QDir(store).filePath(QStringLiteral("src")),
-            QDir(store).filePath(QStringLiteral("dest")), false);
-  QVERIFY2(!passRan(), "a list waiting in the destination counts");
+            QDir(store).filePath(QStringLiteral("dest/src")), false);
+  QVERIFY2(!passRan(), "a list waiting in the destination is not reached");
   QCOMPARE(critical.count(), before + 4);
+  QCOMPARE(critical.last().at(0).toString(), QStringLiteral("Not copied"));
+  QVERIFY2(critical.last().at(1).toString().contains(
+               QStringLiteral("A folder named %1 already exists")
+                   .arg(QDir::toNativeSeparators(
+                       QDir(store).filePath(QStringLiteral("dest/src"))))),
+           qPrintable(critical.last().at(1).toString()));
 
   // The other way round: a source folder that holds only a rolled-back
-  // list replaces the current one in the folder it merges into, whose entry
-  // pass then re-encrypts to it. Refused.
+  // list would replace the current one in a folder it merged into, whose
+  // entry pass would then re-encrypt to it. Refused, as the folder it is.
   QVERIFY(QDir(QDir(store).filePath(QStringLiteral("dest/src")))
               .removeRecursively());
   QVERIFY(rolledBack(QStringLiteral("lists")));
@@ -1150,9 +1184,23 @@ void tst_realpass::signedListIsCheckedAsTheNativeBackendDoes() {
   }
   QFile::remove(m_log);
   pass.Copy(QDir(store).filePath(QStringLiteral("lists")),
-            QDir(store).filePath(QStringLiteral("dest")), false);
-  QVERIFY2(!passRan(), "a list the source brings counts, entries or not");
+            QDir(store).filePath(QStringLiteral("dest/lists")), false);
+  QVERIFY2(!passRan(), "nothing is merged into a folder of the name");
   QCOMPARE(critical.count(), before + 5);
+  QCOMPARE(critical.last().at(0).toString(), QStringLiteral("Not copied"));
+  QVERIFY2(critical.last().at(1).toString().contains(
+               QStringLiteral("A folder named %1 already exists")
+                   .arg(QDir::toNativeSeparators(
+                       QDir(store).filePath(QStringLiteral("dest/lists"))))),
+           qPrintable(critical.last().at(1).toString()));
+  // Under a name nothing has yet, the list that folder brings is checked,
+  // though no entry in it uses that list.
+  QFile::remove(m_log);
+  pass.Copy(QDir(store).filePath(QStringLiteral("lists")),
+            QDir(store).filePath(QStringLiteral("dest/fresh")), false);
+  QVERIFY2(!passRan(), "a list the source brings counts, entries or not");
+  QCOMPARE(critical.count(), before + 6);
+  QCOMPARE(critical.last().at(0).toString(), signatureTitle);
 
   // Users (pass init) re-encrypts everything under its folder to each
   // entry's nearest list: a deeper rolled-back list is refused.
@@ -1168,13 +1216,13 @@ void tst_realpass::signedListIsCheckedAsTheNativeBackendDoes() {
   QFile::remove(m_log);
   pass.Init(QDir(store).filePath(QStringLiteral("outer")), {alice});
   QVERIFY2(!passRan(), "init does not re-encrypt under a rolled-back list");
-  QCOMPARE(critical.count(), before + 6);
+  QCOMPARE(critical.count(), before + 7);
   // The same folder named relative to the store, as --path names it: the
   // walk looks in the store, not in the working directory.
   QFile::remove(m_log);
   pass.Init(QStringLiteral("outer"), {alice});
   QVERIFY2(!passRan(), "a relative folder is checked in the store");
-  QCOMPARE(critical.count(), before + 7);
+  QCOMPARE(critical.count(), before + 8);
   // And spelled through the target of a store root reached by a link: the
   // walk is in the store's spelling, so the deeper list is still found.
   {
@@ -1209,17 +1257,16 @@ void tst_realpass::signedListIsCheckedAsTheNativeBackendDoes() {
   QFile::remove(m_log);
   pass.Init(QDir(store).filePath(QStringLiteral("gone")), {alice});
   QVERIFY2(passRan(), "re-initialising a folder whose list was removed");
-  QCOMPARE(critical.count(), before + 7);
+  QCOMPARE(critical.count(), before + 8);
 
-  // A target in a folder that does not exist yet gets the list above it,
-  // as pass looks it up: a rolled-back one there is refused.
+  // A target in a folder that does not exist is refused whatever the list
+  // above it says: pass would make the folder.
   QVERIFY(rolledBack(QStringLiteral("a")));
   QFile::remove(m_log);
   pass.Move(QDir(store).filePath(QStringLiteral("entry.gpg")),
             QDir(store).filePath(QStringLiteral("a/new/renamed.gpg")), false);
-  QVERIFY2(!passRan(), "a target under a missing folder is checked against "
-                       "the list above it");
-  QCOMPARE(critical.count(), before + 8);
+  QVERIFY2(!passRan(), "no folder is made on the way");
+  QCOMPARE(critical.count(), before + 9);
 }
 
 void tst_realpass::removeFileAndFolder() {
@@ -1771,7 +1818,7 @@ void tst_realpass::failedReencryptionHoldsAutomaticPushes() {
   // Fails to re-encrypt in any folder named in FAIL (a file next to the
   // script, read at each run), exits 1 for one named with a "!" before it
   // (after re-encrypting) or a "?" (before), and reports a clean run
-  // elsewhere.
+  // elsewhere. A copy is looked up by its destination, the last argument.
   const QString failList = dir.filePath(QStringLiteral("FAIL"));
   const QString script = dir.filePath(QStringLiteral("pass"));
   {
@@ -1840,10 +1887,11 @@ void tst_realpass::failedReencryptionHoldsAutomaticPushes() {
   QVERIFY2(pass.autoPushHeld(), "a clean init elsewhere releases nothing");
   QVERIFY(init(QStringLiteral("ab")));
   QVERIFY2(pass.autoPushHeld(), "folder a's failure is still outstanding");
-  // Into folder a, the one still held: a copy is not taken as covering it.
+  // Into folder a, the one still held, as a/c: a copy is not taken as
+  // covering it.
   const qsizetype copies = copied.count();
   pass.Copy(QDir(store).filePath(QStringLiteral("c")),
-            QDir(store).filePath(QStringLiteral("a")), false);
+            QDir(store).filePath(QStringLiteral("a/c")), false);
   QVERIFY(QTest::qWaitFor([&] { return copied.count() > copies; }, 10000));
   QVERIFY2(pass.autoPushHeld(), "a copy re-encrypts only its own entries");
   // Shared with the other backend: switching keeps the hold.
@@ -1874,23 +1922,28 @@ void tst_realpass::failedReencryptionHoldsAutomaticPushes() {
   const auto copy = [&]() {
     const qsizetype ends = copied.count() + errorExit.count();
     pass.Copy(QDir(store).filePath(QStringLiteral("c")),
-              QDir(store).filePath(QStringLiteral("a")), false);
+              QDir(store).filePath(QStringLiteral("a/c")), false);
     return QTest::qWaitFor(
         [&] { return copied.count() + errorExit.count() > ends; }, 10000);
   };
-  QVERIFY(failFolders({QStringLiteral("?a")}));
+  QVERIFY(failFolders({QStringLiteral("?a/c")}));
   QVERIFY(copy());
   QVERIFY2(!pass.autoPushHeld(), "nothing was re-encrypted");
-  QVERIFY(failFolders({QStringLiteral("!a")}));
+  QVERIFY(failFolders({QStringLiteral("!a/c")}));
   QVERIFY(copy());
   QVERIFY2(pass.autoPushHeld(), "it stopped while re-encrypting");
   QVERIFY(failFolders({QStringLiteral("none")}));
+  // The same copy again, clean this time: the very path that is held, and
+  // still no release.
+  QVERIFY(copy());
+  QVERIFY2(pass.autoPushHeld(), "a clean copy to the held path releases "
+                                "nothing");
   QVERIFY(init(QStringLiteral("a")));
   QVERIFY(!pass.autoPushHeld());
   // A copy that printed more than the Executor takes in is stopped and its
   // output dropped, "reencrypting to" lines and all: what it re-encrypted
   // is not known, so it is held (scan ANT-2026-VQGRD45V).
-  QVERIFY(failFolders({QStringLiteral("=a")}));
+  QVERIFY(failFolders({QStringLiteral("=a/c")}));
   {
     // A running event loop: qWaitFor's pauses would let QProcess read the
     // 70 MiB one pipe buffer at a time.
@@ -1900,7 +1953,7 @@ void tst_realpass::failedReencryptionHoldsAutomaticPushes() {
     connect(&pass, &Pass::processErrorExit, &loop, &QEventLoop::quit);
     QTimer::singleShot(30000, &loop, &QEventLoop::quit);
     pass.Copy(QDir(store).filePath(QStringLiteral("c")),
-              QDir(store).filePath(QStringLiteral("a")), false);
+              QDir(store).filePath(QStringLiteral("a/c")), false);
     loop.exec();
     QCOMPARE(copied.count() + errorExit.count(), ends + 1);
   }
@@ -2177,11 +2230,19 @@ void tst_realpass::moveBetweenExistingFilesNeedsForce() {
     QVERIFY(f.open(QIODevice::WriteOnly));
     f.close();
   }
+  QSignalSpy criticalSpy(pass.data(), &Pass::critical);
   pass->Move(m_store + QStringLiteral("folder/x.gpg"),
              m_store + QStringLiteral("folder/y.gpg"), false);
   QTest::qWait(300);
   QVERIFY2(!QFile::exists(m_log),
            "moving onto an existing file without force must not call pass");
+  // And it says so: a rename to a name an entry has used to do nothing,
+  // without a word.
+  QCOMPARE(criticalSpy.count(), 1);
+  QCOMPARE(criticalSpy.first().at(0).toString(), QStringLiteral("Not moved"));
+  QVERIFY2(criticalSpy.first().at(1).toString().contains(
+               QStringLiteral("already exists, and pass would replace it")),
+           qPrintable(criticalSpy.first().at(1).toString()));
   pass->Move(m_store + QStringLiteral("folder/x.gpg"),
              m_store + QStringLiteral("folder/y.gpg"), true);
   QCOMPARE(waitForCall().args,
@@ -2192,12 +2253,12 @@ void tst_realpass::moveBetweenExistingFilesNeedsForce() {
 
 /**
  * @brief Move and copy are judged where pass 1.7.4 puts the source, not at
- *        the destination as QtPass spells it (scan finding
- *        ANT-2026-3KTRAFFH): pass moves an entry or folder into a folder
- *        (or a link to one) of the destination's name, appends .gpg to a new
- *        name, and takes an entry beside a folder of the same name unless
- *        that name ends in a slash. QtPass hands a folder renamed to
- *        `name.gpg` over as `name`.
+ *        the destination as QtPass spells it: pass would move an entry or
+ *        folder into a folder (or a link to one) of the destination's name,
+ *        so such a name is refused, not entered. pass appends .gpg to an
+ *        entry's new name, and takes an entry beside a folder of the same
+ *        name unless that name ends in a slash. A folder keeps the name it
+ *        is given: one renamed to `name.gpg` is handed over as `name.gpg`.
  */
 void tst_realpass::moveAndCopyJudgeWherePassWrites() {
 #ifdef Q_OS_WIN
@@ -2217,6 +2278,7 @@ void tst_realpass::moveAndCopyJudgeWherePassWrites() {
   });
   QVERIFY(QDir(base).mkpath(QStringLiteral("team/sub")));
   QVERIFY(QDir(base).mkpath(QStringLiteral("drop/sub/sub")));
+  QVERIFY(QDir(base).mkpath(QStringLiteral("named.gpg")));
   for (const char *name : {"team/sub/e.gpg", "team.gpg", "x.gpg", "y.gpg",
                            "keep.gpg", "drop/x.gpg"}) {
     QFile f(base + QString::fromLatin1(name));
@@ -2236,32 +2298,88 @@ void tst_realpass::moveAndCopyJudgeWherePassWrites() {
 
   QScopedPointer<RealPass> pass(makePass());
   QSignalSpy criticalSpy(pass.data(), &Pass::critical);
-  // Rename folder to "out.gpg": pass moves it into the linked folder "out".
+  const auto shown = [](const QString &path) {
+    return QDir::toNativeSeparators(QDir::cleanPath(path));
+  };
+  const QString linked = QStringLiteral("symbolic link");
+  const QString folderThere =
+      QStringLiteral("A folder named %1 already exists");
+  const QString entryThere =
+      QStringLiteral("%1 already exists, and pass would replace it");
+  const QString missing = QStringLiteral("The folder %1 does not exist");
+  QStringList expected;
+  // Rename folder to "out.gpg": a folder keeps the name it is given, and
+  // pass takes a folder of such a name for an entry from then on. Not
+  // "out" either, the linked folder it would move the folder into.
   pass->Move(base + QStringLiteral("team"), base + QStringLiteral("out.gpg"),
              false);
+  expected << QStringLiteral("whose name ends in .gpg");
+  pass->Copy(base + QStringLiteral("team/sub"),
+             base + QStringLiteral("drop/new.GPG"), false);
+  expected << QStringLiteral("whose name ends in .gpg");
+  // A folder that is not there: pass would make it (mkdir -p), without
+  // the recipients list the folder dropped on had.
+  pass->Move(base + QStringLiteral("x.gpg"),
+             base + QStringLiteral("gone/x.gpg"), false);
+  expected << missing.arg(shown(base + QStringLiteral("gone")));
+  pass->Copy(base + QStringLiteral("team/sub"),
+             base + QStringLiteral("gone/deeper/sub"), false);
+  expected << missing.arg(shown(base + QStringLiteral("gone/deeper")));
+  // An entry dropped on a folder that holds a folder of the entry's name:
+  // pass would put it inside that one.
+  pass->Move(base + QStringLiteral("x.gpg"),
+             base + QStringLiteral("drop/sub.gpg"), false);
+  expected << folderThere.arg(shown(base + QStringLiteral("drop/sub")));
+  // Rename folder to "out": pass moves it into the linked folder "out".
+  pass->Move(base + QStringLiteral("team"), base + QStringLiteral("out"),
+             false);
+  expected << linked;
   // A confirmed drop onto y.gpg: pass moves the entry into the folder link y.
   pass->Move(base + QStringLiteral("x.gpg"), base + QStringLiteral("y.gpg"),
              true);
-  // A drop onto a folder that holds an entry of that name: pass replaces it.
+  expected << linked;
+  // A drop onto a folder that holds an entry of that name, handed over as
+  // the path in that folder: pass would replace the entry there.
+  pass->Move(base + QStringLiteral("x.gpg"),
+             base + QStringLiteral("drop/x.gpg"), false);
+  expected << entryThere.arg(shown(base + QStringLiteral("drop/x.gpg")));
+  // The folder itself as the name: pass would move the entry into it.
   pass->Move(base + QStringLiteral("x.gpg"), base + QStringLiteral("drop"),
              false);
-  // A folder dropped on one that holds a folder of its name, as the drop
-  // spells it (drop/sub) and as Copy() also takes it (drop): cp -r merges
-  // into drop/sub, or into drop/sub/sub that pass nests it at, and writes
-  // through the link inside.
+  expected << folderThere.arg(shown(base + QStringLiteral("drop")));
+  // A Yes to replacing an entry, and a folder has that very name by now:
+  // the Yes was about an entry.
+  pass->Move(base + QStringLiteral("x.gpg"), base + QStringLiteral("named.gpg"),
+             true);
+  expected << folderThere.arg(shown(base + QStringLiteral("named.gpg")));
+  // A folder dropped on one that holds a folder of its name, handed over as
+  // the path in that folder (drop/sub): pass would nest it at drop/sub/sub,
+  // and cp -r would merge into what is there and write through the link
+  // inside. Named by the folder it was dropped on (drop), pass would merge
+  // it into drop/sub. Neither folder is entered.
   pass->Copy(base + QStringLiteral("team/sub"),
              base + QStringLiteral("drop/sub"), false);
+  expected << folderThere.arg(shown(base + QStringLiteral("drop/sub")));
   pass->Copy(base + QStringLiteral("team/sub"), base + QStringLiteral("drop"),
              false);
+  expected << folderThere.arg(shown(base + QStringLiteral("drop")));
   // Rename to "keep": pass writes keep.gpg, which exists.
   pass->Move(base + QStringLiteral("x.gpg"), base + QStringLiteral("keep"),
              false);
+  expected << entryThere.arg(shown(base + QStringLiteral("keep.gpg")));
   // The source itself: renamed to its own name, or dropped on its own
-  // folder. Nothing to do, and nothing to report.
+  // folder, which hands over its own path. Nothing to do, and nothing to
+  // report.
   pass->Move(base + QStringLiteral("x.gpg"), base + QStringLiteral("x"), false);
-  pass->Copy(base + QStringLiteral("x.gpg"), base, false);
+  pass->Copy(base + QStringLiteral("x.gpg"), base + QStringLiteral("x.gpg"),
+             false);
   QTest::qWait(300);
-  QCOMPARE(criticalSpy.count(), 6);
+  QCOMPARE(criticalSpy.count(), expected.size());
+  for (qsizetype i = 0; i < expected.size(); ++i) {
+    const QString text = criticalSpy.at(i).at(1).toString();
+    QVERIFY2(text.contains(expected.at(i)),
+             qPrintable(QStringLiteral("refusal %1: %2").arg(i).arg(text)));
+  }
   QVERIFY2(!QFile::exists(m_log), "the stand-in pass must not have run");
 
   // The source respelled, as a case-only rename on a case-insensitive file
@@ -2286,7 +2404,7 @@ void tst_realpass::moveAndCopyJudgeWherePassWrites() {
            (QStringList{QStringLiteral("cp"), QStringLiteral("--"),
                         QStringLiteral("resolve/team/"),
                         QStringLiteral("resolve/copy")}));
-  QCOMPARE(criticalSpy.count(), 6);
+  QCOMPARE(criticalSpy.count(), expected.size());
 #endif
 }
 
@@ -2477,13 +2595,16 @@ void tst_realpass::aListPassReadsDifferentlyIsRefused() {
 }
 
 /**
- * @brief Scan ANT-2026-CVBBG0AR: pass re-encrypts every "*.gpg" its find
- *        lists, and gpg waits forever to open a FIFO nobody writes to, with
- *        every later command queued behind it. Users (pass init), a move or
- *        copy into the folder, a move of the folder and a copy of the FIFO
- *        itself are refused before pass runs, with or without a signing
- *        key; hidden names and any case count, as for find -iname. The
- *        folder once the FIFO is gone is not refused.
+ * @brief pass re-encrypts every "*.gpg" its find lists, and gpg waits
+ *        forever to open a FIFO nobody writes to, with every later command
+ *        queued behind it. Users (pass init), a move of the folder and a
+ *        copy of the FIFO itself are refused before pass runs, with or
+ *        without a signing key; hidden names and any case count, as for
+ *        find -iname. An entry moved onto the folder's name, where pass
+ *        would enter the folder and re-encrypt all of it, is refused as
+ *        every move onto a folder is. Moved to a path of its own in the
+ *        folder, pass re-encrypts that entry alone and is run. The folder
+ *        once the FIFO is gone is not refused.
  */
 void tst_realpass::entryThatIsNoRegularFileIsRefusedBeforePassRuns() {
 #ifdef Q_OS_WIN
@@ -2513,18 +2634,40 @@ void tst_realpass::entryThatIsNoRegularFileIsRefusedBeforePassRuns() {
   alice.enabled = true;
 
   pass->Init(m_store + QStringLiteral("team"), {alice});
-  pass->Move(entry, m_store + QStringLiteral("team"), false);
   pass->Move(m_store + QStringLiteral("team"),
              m_store + QStringLiteral("moved"), false);
-  pass->Copy(fifo, m_store + QStringLiteral("folder"), false);
+  pass->Copy(fifo, m_store + QStringLiteral("folder/.Stale.GPG"), false);
   QTest::qWait(300);
   QVERIFY2(!QFile::exists(m_log), "pass must not be handed a FIFO");
-  QCOMPARE(criticalSpy.count(), 4);
+  QCOMPARE(criticalSpy.count(), 3);
   for (const QList<QVariant> &args : std::as_const(criticalSpy)) {
     QCOMPARE(args.at(0).toString(), QStringLiteral("Not a password file"));
     QVERIFY2(args.at(1).toString().contains(QDir::toNativeSeparators(fifo)),
              qPrintable(args.at(1).toString()));
   }
+
+  // An entry moved onto the folder's name: pass would put it inside and
+  // re-encrypt the whole folder, the FIFO with it. Refused as a move onto
+  // a folder, whatever the folder holds.
+  pass->Move(entry, m_store + QStringLiteral("team"), false);
+  QTest::qWait(300);
+  QVERIFY2(!QFile::exists(m_log), "pass must not be let into the folder");
+  QCOMPARE(criticalSpy.count(), 4);
+  QCOMPARE(criticalSpy.last().at(0).toString(), QStringLiteral("Not moved"));
+  QVERIFY2(criticalSpy.last().at(1).toString().contains(
+               QStringLiteral("A folder named %1 already exists")
+                   .arg(QDir::toNativeSeparators(
+                       QDir::cleanPath(m_store + QStringLiteral("team"))))),
+           qPrintable(criticalSpy.last().at(1).toString()));
+  // Moved to a path of its own in that folder, pass re-encrypts the entry
+  // alone: the FIFO beside it is not in its way.
+  pass->Move(entry, m_store + QStringLiteral("team/entry.gpg"), false);
+  QCOMPARE(waitForCall().args,
+           (QStringList{QStringLiteral("mv"), QStringLiteral("--"),
+                        QStringLiteral("folder/entry"),
+                        QStringLiteral("team/entry")}));
+  QCOMPARE(criticalSpy.count(), 4);
+  QFile::remove(m_log);
 
   // The FIFO gone, the same folder goes to pass.
   QVERIFY(QFile::remove(fifo));
@@ -2538,9 +2681,9 @@ void tst_realpass::entryThatIsNoRegularFileIsRefusedBeforePassRuns() {
  * @brief Without a signing key too, pass is not run where the walk to a
  *        folder's list meets a `.gpg-id` that is a link: pass would follow
  *        it and encrypt to the recipients it points to, while QtPass shows
- *        the parent's list. An insert, a move or copy into the folder and a
- *        move of the folder itself are refused; a folder below it with its
- *        own list, and the folder once the link is gone, are not.
+ *        the parent's list. An insert, a move or copy to a path in the
+ *        folder and a move of the folder itself are refused; a folder below
+ *        it with its own list, and the folder once the link is gone, are not.
  */
 void tst_realpass::aLinkedListIsRefusedWithoutASigningKey() {
   QTemporaryDir outsideDir;
@@ -2581,7 +2724,7 @@ void tst_realpass::aLinkedListIsRefusedWithoutASigningKey() {
 
   pass->Insert(QStringLiteral("team/fresh"), QStringLiteral("v"), false);
   pass->Move(entry, m_store + QStringLiteral("team/moved.gpg"), false);
-  pass->Copy(entry, m_store + QStringLiteral("team"), false);
+  pass->Copy(entry, m_store + QStringLiteral("team/entry.gpg"), false);
   pass->Move(m_store + QStringLiteral("team"),
              m_store + QStringLiteral("moved"), false);
   QTest::qWait(300);
@@ -2684,7 +2827,8 @@ void tst_realpass::linkedEntriesAndFoldersAreRefusedBeforePassRuns() {
   pass->Insert(QStringLiteral("Bank"), QStringLiteral("v"), true);
   pass->Insert(QStringLiteral("shared/fresh"), QStringLiteral("v"), false);
   pass->Move(bank, m_store + QStringLiteral("Moved.gpg"), false);
-  pass->Move(m_store + QStringLiteral("folder/entry.gpg"), shared, false);
+  pass->Move(m_store + QStringLiteral("folder/entry.gpg"),
+             shared + QStringLiteral("/entry.gpg"), false);
   pass->Copy(bank, m_store + QStringLiteral("Copied.gpg"), false);
   pass->Remove(QStringLiteral("shared/sub/deep"), false);
   UserInfo alice;
@@ -2699,14 +2843,13 @@ void tst_realpass::linkedEntriesAndFoldersAreRefusedBeforePassRuns() {
       QDir(outsideDir.path()).filePath(QStringLiteral("secret.gpg")),
       plantedId));
   pass->Init(m_store + QStringLiteral("team/"), {alice});
-  // A drop copies onto the folder; pass cp writes <folder>/<name>, and a
-  // link planted there is what cp would write through.
+  // A drop on the folder hands over <folder>/<name>; a link planted there
+  // is what pass cp would write through.
   const QString plantedEntry = m_store + QStringLiteral("team/entry.gpg");
   QVERIFY(QFile::link(
       QDir(outsideDir.path()).filePath(QStringLiteral("secret.gpg")),
       plantedEntry));
-  pass->Copy(m_store + QStringLiteral("folder/entry.gpg"),
-             m_store + QStringLiteral("team"), false);
+  pass->Copy(m_store + QStringLiteral("folder/entry.gpg"), plantedEntry, false);
   QTest::qWait(300);
   QCOMPARE(criticalSpy.count(), 11);
   QVERIFY2(!QFile::exists(m_log), "the stand-in pass must not have run");
@@ -3336,10 +3479,11 @@ void tst_realpass::initRefusesAChildListHeldByTwoKeys() {
 
 /**
  * @brief pass re-encrypts every entry itself, so the pass backend names, before
- *        it runs, the entries a `pass init` or a move into a folder would hand
+ *        it runs, the entries a `pass init` or a move of a folder would hand
  *        to someone who cannot read them now: a copy planted from elsewhere,
- *        not an entry the change merely adds someone to (scan finding
- *        ANT-2026-SEN4VBBB).
+ *        not an entry the change merely adds someone to. A move onto the
+ *        name of an existing folder is refused, so it names nothing; an
+ *        entry moved to a path in a folder re-encrypts no other entry.
  */
 void tst_realpass::passRunsAreCheckedForEntriesThatWouldGainReaders() {
 #ifdef Q_OS_WIN
@@ -3405,29 +3549,43 @@ void tst_realpass::passRunsAreCheckedForEntriesThatWouldGainReaders() {
   QCOMPARE(
       pass.entriesInitWouldWiden(QString(), {ua, ub}),
       QStringList{QDir(store).filePath(QStringLiteral("team/planted.gpg"))});
-  // Moving an entry into team/: pass re-encrypts the folder, the planted
-  // copy with it.
-  QCOMPARE(
-      pass.entriesMoveWouldWiden(QDir(store).filePath("own.gpg"),
-                                 QDir(store).filePath("team")),
-      QStringList{QDir(store).filePath(QStringLiteral("team/planted.gpg"))});
+  // Moving an entry onto the name team/ has: pass would enter the folder
+  // and re-encrypt it, the planted copy with it. That move is refused, so
+  // there is nothing to ask about.
+  QVERIFY(pass.entriesMoveWouldWiden(QDir(store).filePath("own.gpg"),
+                                     QDir(store).filePath("team"))
+              .isEmpty());
+  // Moved to a path of its own in team/, pass re-encrypts that entry alone:
+  // the planted copy beside it gains nobody.
+  QVERIFY(pass.entriesMoveWouldWiden(QDir(store).filePath("own.gpg"),
+                                     QDir(store).filePath("team/own.gpg"))
+              .isEmpty());
   // Renaming team/ re-encrypts the folder itself: the planted copy in it
   // would gain B under team/'s own list, which moves along.
   QCOMPARE(
       pass.entriesMoveWouldWiden(QDir(store).filePath("team"),
                                  QDir(store).filePath("team2")),
       QStringList{QDir(store).filePath(QStringLiteral("team/planted.gpg"))});
-  // Where a folder of that name exists, its own list counts, not that of a
-  // sub-folder named like an entry.
+  // Where a folder of that name exists, pass would merge the moved folder
+  // into it. That move is refused, named by the folder it goes into or by
+  // the path in it, so there is nothing to ask about.
   QVERIFY(QDir().mkpath(store + QStringLiteral("/from/f")));
   QVERIFY(QDir().mkpath(store + QStringLiteral("/to/f/x.gpg")));
   QVERIFY(write(QStringLiteral("from/.gpg-id"), a + QLatin1Char('\n') + b));
   QVERIFY(write(QStringLiteral("from/f/planted.gpg"), a));
   QVERIFY(write(QStringLiteral("to/.gpg-id"), a + QLatin1Char('\n') + b));
   QVERIFY(write(QStringLiteral("to/f/x.gpg/.gpg-id"), a));
+  QVERIFY(pass.entriesMoveWouldWiden(QDir(store).filePath("from/f"),
+                                     QDir(store).filePath("to"))
+              .isEmpty());
+  QVERIFY(pass.entriesMoveWouldWiden(QDir(store).filePath("from/f"),
+                                     QDir(store).filePath("to/f"))
+              .isEmpty());
+  // Under a name nothing has there, the folder's entries get the list they
+  // land under, to/'s: the planted copy would gain B.
   QCOMPARE(
       pass.entriesMoveWouldWiden(QDir(store).filePath("from/f"),
-                                 QDir(store).filePath("to")),
+                                 QDir(store).filePath("to/g")),
       QStringList{QDir(store).filePath(QStringLiteral("from/f/planted.gpg"))});
   // An entry whose recipients gpg cannot list is asked about.
   QVERIFY(QDir().mkpath(store + QStringLiteral("/odd")));

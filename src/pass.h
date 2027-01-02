@@ -321,12 +321,13 @@ public:
     return {};
   }
   /**
-   * @brief Entries already in the place a `pass mv` or `pass cp` of @p src
-   *        to @p dest re-encrypts (the whole destination folder) that would
-   *        gain a reader they do not have. What is moved or copied itself is
-   *        the user's own and not counted. None by default.
+   * @brief Entries already at the path a `pass mv` or `pass cp` of @p src
+   *        to @p dest re-encrypts that would gain a reader they do not
+   *        have. What is moved or copied itself is the user's own and not
+   *        counted. None by default, and none for a folder of that name:
+   *        that move or copy is refused.
    * @param src The entry or folder moved or copied.
-   * @param dest Where it goes.
+   * @param dest The path it is to have, as for Move().
    * @return The entries' absolute paths.
    */
   virtual auto entriesMoveWouldWiden(const QString &src, const QString &dest)
@@ -364,17 +365,24 @@ public:
   virtual void Remove(QString file, bool isDir) = 0;
   /**
    * @brief Move password file or directory.
+   *
+   * @p dest is the path the item has afterwards, never a folder to put it
+   * in: an entry dropped on a folder is handed over as that folder plus the
+   * entry's file name. An existing folder at that path is refused, not
+   * entered, and the folder it goes into must exist: none is made on the
+   * way.
    * @param srcDir Source path.
-   * @param dest Destination path.
-   * @param force Overwrite existing.
+   * @param dest The path it is to have; `.gpg` is added to an entry's.
+   * @param force The user's yes to replacing the one entry at that path
+   *        with this entry. Nothing else is ever replaced.
    */
   virtual void Move(const QString srcDir, const QString dest,
                     const bool force) = 0;
   /**
    * @brief Copy password file or directory.
    * @param srcDir Source path.
-   * @param dest Destination path.
-   * @param force Overwrite existing.
+   * @param dest The path the copy is to have, as for Move().
+   * @param force As for Move().
    */
   virtual void Copy(const QString srcDir, const QString dest,
                     const bool force) = 0;

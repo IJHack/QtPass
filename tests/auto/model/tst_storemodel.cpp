@@ -49,6 +49,7 @@ private Q_SLOTS:
   void dropFileOntoFolderWithCopyActionCopies();
   void dropAsksBeforeAPassRunGivesEntriesNewReaders();
   void dropFolderOntoFolderNestsIt();
+  void dropOfWhatChangedKindCallsNoBackend();
   void lessThan();
   void lessThanDirsFirst();
   void supportedDropActions();
@@ -582,7 +583,9 @@ void tst_storemodel::dropIgnoreActionAcceptsWithoutCallingTheBackend() {
 
 /**
  * @brief The accept path: a file dropped on a folder is moved into it, no
- *        force, with the store-side absolute paths.
+ *        force, with the store-side absolute paths. The backend is handed
+ *        the path the entry is to have, the folder plus the entry's file
+ *        name with its .gpg, never the folder alone.
  */
 void tst_storemodel::dropFileOntoFolderMovesItIntoTheFolder() {
   DropFixture fx;
@@ -594,7 +597,8 @@ void tst_storemodel::dropFileOntoFolderMovesItIntoTheFolder() {
   QCOMPARE(pass.ops.size(), 1);
   QCOMPARE(pass.ops.first().what, QStringLiteral("move"));
   QCOMPARE(pass.ops.first().src, QDir::cleanPath(fx.filePath));
-  QCOMPARE(pass.ops.first().dest, QDir::cleanPath(fx.folderPath));
+  QCOMPARE(pass.ops.first().dest,
+           QDir::cleanPath(fx.folderPath + QStringLiteral("/file.gpg")));
   QVERIFY2(!pass.ops.first().force, "dropping into a folder never forces");
 }
 
@@ -689,6 +693,10 @@ void tst_storemodel::noToForceOverwriteCallsNoBackend() {
   QVERIFY2(pass.ops.first().force, "Yes is a forced move");
 }
 
+/**
+ * @brief A copy of a file dropped on a folder is handed over as a move is:
+ *        with the path the copy is to have, inside the folder.
+ */
 void tst_storemodel::dropFileOntoFolderWithCopyActionCopies() {
   DropFixture fx;
   RecordingPass pass;
@@ -698,7 +706,9 @@ void tst_storemodel::dropFileOntoFolderWithCopyActionCopies() {
       fx.sm.dropMimeData(mime.get(), Qt::CopyAction, 0, 0, fx.folderProxy()));
   QCOMPARE(pass.ops.size(), 1);
   QCOMPARE(pass.ops.first().what, QStringLiteral("copy"));
-  QCOMPARE(pass.ops.first().dest, QDir::cleanPath(fx.folderPath));
+  QCOMPARE(pass.ops.first().src, QDir::cleanPath(fx.filePath));
+  QCOMPARE(pass.ops.first().dest,
+           QDir::cleanPath(fx.folderPath + QStringLiteral("/file.gpg")));
   QVERIFY(!pass.ops.first().force);
 }
 
@@ -721,6 +731,100 @@ void tst_storemodel::dropFolderOntoFolderNestsIt() {
   QCOMPARE(pass.ops.first().dest,
            QDir::cleanPath(fx.folderPath + QStringLiteral("/other")));
   QVERIFY(!pass.ops.first().force);
+
+  // A payload that ends in "/." (another program can offer one) has no
+  // file name of its own. The name comes from the source as the backend
+  // gets it, so the folder dropped on is still not handed over as a name.
+  pass.ops.clear();
+  auto dotted = makeMimeData(StoreDragItem::ItemKind::Directory,
+                             other + QStringLiteral("/."));
+  QVERIFY(
+      fx.sm.dropMimeData(dotted.get(), Qt::CopyAction, 0, 0, fx.folderProxy()));
+  QCOMPARE(pass.ops.size(), 1);
+  QCOMPARE(pass.ops.first().src, QDir::cleanPath(other));
+  QCOMPARE(pass.ops.first().dest,
+           QDir::cleanPath(fx.folderPath + QStringLiteral("/other")));
+}
+
+/**
+ * @brief The destination is named for what was dragged, an entry or a
+ *        folder. When the questions are answered and something of the other
+ *        kind lies at the source, the user is told and no backend is
+ *        called: the name would be read for the wrong kind.
+ */
+void tst_storemodel::dropOfWhatChangedKindCallsNoBackend() {
+  DropFixture fx;
+  const QString other = fx.tempDir.path() + QStringLiteral("/other.gpg");
+  {
+    QFile f(other);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+  }
+  RecordingPass pass;
+  fx.sm.setPass(&pass);
+  QStringList titles;
+  QStringList texts;
+  QTimer poker;
+  poker.setInterval(20);
+  QObject::connect(&poker, &QTimer::timeout, [&titles, &texts, &other]() {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box == nullptr || box->property("tst_driven").toBool()) {
+      return;
+    }
+    box->setProperty("tst_driven", true);
+    titles << box->windowTitle();
+    texts << box->text();
+    if (QAbstractButton *yes = box->button(QMessageBox::Yes)) {
+      // While "Force overwrite?" is open, a folder takes the entry's place.
+      QFile::remove(other);
+      QDir().mkdir(other);
+      yes->click();
+      return;
+    }
+    box->accept();
+  });
+  poker.start();
+
+  // Dragged as an entry, a folder by the time of the Yes.
+  auto entry = makeMimeData(StoreDragItem::ItemKind::File, other);
+  QVERIFY(
+      !fx.sm.dropMimeData(entry.get(), Qt::MoveAction, -1, 0, fx.fileProxy()));
+  // A message box on macOS has no title: the count holds there.
+  const auto sameTitles = [&titles](const QStringList &expected) {
+#ifdef Q_OS_MACOS
+    return titles.size() == expected.size();
+#else
+    return titles == expected;
+#endif
+  };
+  QVERIFY2(sameTitles({QStringLiteral("Force overwrite?"),
+                       QStringLiteral("Not moved")}),
+           qPrintable(titles.join(QLatin1Char('|'))));
+  QVERIFY2(texts.last().contains(QStringLiteral("changed in the meantime")),
+           qPrintable(texts.last()));
+  QVERIFY(QFileInfo(other).isDir());
+
+  // Dragged as a folder, an entry now: a copy says "Not copied".
+  titles.clear();
+  auto folder = makeMimeData(StoreDragItem::ItemKind::Directory, fx.filePath);
+  QVERIFY(!fx.sm.dropMimeData(folder.get(), Qt::CopyAction, 0, 0,
+                              fx.folderProxy()));
+  QVERIFY2(sameTitles({QStringLiteral("Not copied")}),
+           qPrintable(titles.join(QLatin1Char('|'))));
+  QVERIFY2(texts.last().contains(QStringLiteral("changed in the meantime")),
+           qPrintable(texts.last()));
+
+  // Dragged as an entry, gone now.
+  titles.clear();
+  auto gone = makeMimeData(StoreDragItem::ItemKind::File,
+                           fx.tempDir.path() + QStringLiteral("/gone.gpg"));
+  QVERIFY(
+      !fx.sm.dropMimeData(gone.get(), Qt::MoveAction, 0, 0, fx.folderProxy()));
+  QVERIFY2(sameTitles({QStringLiteral("Not moved")}),
+           qPrintable(titles.join(QLatin1Char('|'))));
+  QVERIFY2(texts.last().contains(QStringLiteral("changed in the meantime")),
+           qPrintable(texts.last()));
+
+  QVERIFY2(pass.ops.isEmpty(), "no backend call");
 }
 
 void tst_storemodel::mimeDataRoundTripFile() {

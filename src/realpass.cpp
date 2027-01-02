@@ -28,10 +28,6 @@
 #include <algorithm>
 #include <utility>
 
-#ifndef Q_OS_WIN
-#include <sys/stat.h>
-#endif
-
 using Enums::GIT_COMMIT;
 using Enums::GIT_INIT;
 using Enums::GIT_PULL;
@@ -517,7 +513,13 @@ auto RealPass::entriesMoveWouldWiden(const QString &src, const QString &dest)
   QHash<QString, std::optional<QSet<QString>>> probes;
   QStringList widened;
   QStringList unreadable;
-  if (QFileInfo(target.newPath).isDir()) {
+  const bool intoFolder = QFileInfo(target.newPath).isDir();
+  // A folder of that name that is not the source itself: Move() and Copy()
+  // refuse it, so nothing gains a reader and there is nothing to ask.
+  if (intoFolder && !Util::sameObject(target.newPath, src)) {
+    return {};
+  }
+  if (intoFolder) {
     for (const QString &sub : passFoldersUnder(target.newPath, unreadable)) {
       const QFileInfoList entries = QDir(sub).entryInfoList(
           {QStringLiteral("*.gpg")}, QDir::Files | QDir::Hidden);
@@ -1703,30 +1705,6 @@ auto RealPass::passName(const QString &path, bool stripGpg) const -> QString {
   return name;
 }
 
-namespace {
-/**
- * @brief Whether @p a and @p b name the same file or folder, as a respelling
- * in case only does on a case-insensitive file system.
- * @param a One path.
- * @param b The other.
- * @return true when both exist and are one object.
- */
-auto sameObject(const QString &a, const QString &b) -> bool {
-#ifdef Q_OS_WIN
-  const QString canonical = QFileInfo(a).canonicalFilePath();
-  return !canonical.isEmpty() &&
-         canonical.compare(QFileInfo(b).canonicalFilePath(),
-                           Qt::CaseInsensitive) == 0;
-#else
-  struct stat first{};
-  struct stat second{};
-  return ::stat(QFile::encodeName(a).constData(), &first) == 0 &&
-         ::stat(QFile::encodeName(b).constData(), &second) == 0 &&
-         first.st_dev == second.st_dev && first.st_ino == second.st_ino;
-#endif
-}
-} // namespace
-
 auto RealPass::passMoveTarget(const QString &src, const QString &dest) const
     -> PassMoveTarget {
   const QFileInfo srcInfo(src);
@@ -1740,9 +1718,11 @@ auto RealPass::passMoveTarget(const QString &src, const QString &dest) const
           : passName(src, srcInfo.isFile() &&
                               srcInfo.suffix() == QLatin1String("gpg"));
   // An entry named with .gpg would come out as "name.gpg.gpg"; the
-  // destination usually does not exist yet.
-  target.passDest = passName(
-      dest, !destInfo.isDir() && destInfo.suffix() == QLatin1String("gpg"));
+  // destination usually does not exist yet. A folder keeps the name it is
+  // given: pass appends nothing to it.
+  target.passDest =
+      passName(dest, !srcInfo.isDir() && !destInfo.isDir() &&
+                         destInfo.suffix() == QLatin1String("gpg"));
   target.newPath = QDir::cleanPath(
       Util::joinPath(QDir::cleanPath(m_settings.passStore), target.passDest));
   // `[[ -d $old_path || -d $new_path ]] || new_path="${new_path}.gpg"`;
@@ -1781,7 +1761,31 @@ void RealPass::passMoveOrCopy(PROCESS id, const QString &subcommand,
     return;
   }
 
-  if (stopsAtOccupiedTarget(id, src, srcFileInfo, dest, target.written,
+  const auto refuse = [this, id](const QString &why) {
+    emit startingExecuteWrapper();
+    emit critical(id == PASS_MOVE ? tr("Not moved") : tr("Not copied"), why);
+    emit processErrorExit(1, why);
+  };
+  const QFileInfo newInfo(target.newPath);
+  if (!QFileInfo(newInfo.path()).isDir()) {
+    // pass makes the folders on the way (mkdir -p). One that was dropped
+    // on and removed since would come back without its recipients list,
+    // and what is moved would be encrypted for the list above it.
+    refuse(tr("The folder %1 does not exist. Nothing was changed.")
+               .arg(QDir::toNativeSeparators(newInfo.path())));
+    return;
+  }
+  if (srcFileInfo.isDir() &&
+      newInfo.fileName().endsWith(QLatin1String(".gpg"), Qt::CaseInsensitive)) {
+    // pass finds what to re-encrypt by name (find -iname '*.gpg'), files
+    // or not: it would take the folder for an entry, now and in every
+    // later run over it, and report it as not re-encrypted.
+    refuse(tr("pass takes a folder whose name ends in .gpg for an entry, "
+              "and would report it as not re-encrypted. Nothing was "
+              "changed; choose another name."));
+    return;
+  }
+  if (stopsAtOccupiedTarget(id, src, srcFileInfo, dest, target.newPath,
                             force) ||
       refuseMoveOrCopyRisks(id, src, srcFileInfo, target)) {
     return;
@@ -1805,32 +1809,33 @@ auto RealPass::stopsAtOccupiedTarget(PROCESS id, const QString &src,
                                      const QString &dest,
                                      const QString &occupied, bool force)
     -> bool {
-  // pass always forces when called from QtPass, so refuse file-onto-file:
-  // the user declined to overwrite it.
-  if (!force && srcFileInfo.isFile() && QFileInfo(dest).isFile()) {
-    return true;
-  }
-  // Nor anything else already where pass writes: the entry of that name in
-  // a folder an entry is dropped on or renamed into, or a folder of the
-  // moved folder's name inside the one it goes into, which cp -r merges
-  // into, writing through a link inside it. Force is consent for the entry
+  // dest is the path the item is to have, and pass always forces when
+  // called from QtPass: nothing that already lies at pass's destination is
+  // written over, merged into or entered. Force is consent for the entry
   // named as dest only.
   if (!QFileInfo::exists(occupied)) {
     return false;
   }
-  if (sameObject(occupied, src)) {
+  if (Util::sameObject(occupied, src)) {
     // The source itself. Renamed to its own name or dropped on its own
     // folder: nothing to do. Respelled in case only on a case-insensitive
     // file system: pass renames it.
     return occupied == QDir::cleanPath(QDir(src).absolutePath());
   }
-  if (force && srcFileInfo.isFile() &&
+  const bool folder = QFileInfo(occupied).isDir();
+  if (!folder && force && srcFileInfo.isFile() &&
       occupied == QDir::cleanPath(QDir(dest).absolutePath())) {
     return false;
   }
+  // A folder of that name, a link to one included: pass would put the
+  // source inside it, under its own name, and re-encrypt all the folder
+  // holds. It was asked for as a name, not as a place.
   const QString why =
-      tr("%1 already exists, and pass would replace it. Nothing was "
-         "changed; rename one of them first.")
+      (folder ? tr("A folder named %1 already exists, and pass would put "
+                   "this inside it. Nothing was changed; rename one of them "
+                   "first.")
+              : tr("%1 already exists, and pass would replace it. Nothing "
+                   "was changed; rename one of them first."))
           .arg(QDir::toNativeSeparators(occupied));
   emit startingExecuteWrapper();
   emit critical(id == PASS_MOVE ? tr("Not moved") : tr("Not copied"), why);

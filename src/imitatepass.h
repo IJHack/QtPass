@@ -110,11 +110,12 @@ protected:
    */
   auto recipientsForEntry(const QString &file, QStringList *recipients) -> bool;
   /**
-   * @brief The file a copy of @p src to @p dest writes: like `pass cp`, into
-   * an existing folder with `.gpg` appended. Refused (the user told) when it
-   * is a link, the source itself, or taken and @p force is off.
+   * @brief The file a copy of @p src to @p dest writes: what
+   * resolveMoveDestination() makes of @p dest. Refused (the user told why)
+   * when that refuses, when it is a link or the source itself, or when it is
+   * taken and @p force is off.
    * @param src The entry to copy.
-   * @param dest Where to, a file or a folder.
+   * @param dest The path the copy is to have.
    * @param force Whether an existing entry may be replaced.
    * @return The file, or an empty string when refused.
    */
@@ -360,14 +361,23 @@ protected:
                          const QHash<QString, QByteArray> &entries) const
       -> bool;
   /**
-   * @brief Resolve destination for move operation.
-   * @param src Source path.
-   * @param dest Destination path.
-   * @param force Overwrite existing.
-   * @return Resolved destination path.
+   * @brief Where a move or copy of @p src to @p dest puts it, or why not.
+   *
+   * @p dest is the path the item has afterwards, never a folder to put it
+   * in: an entry gets `.gpg` appended unless it has it, a folder keeps the
+   * name as given. Nothing that exists there is entered or replaced, except
+   * an entry by an entry with @p force, and the source itself under another
+   * spelling of its name (a rename in case only on a file system that
+   * ignores case). The folder it goes into must exist.
+   * @param src The entry file or folder, absolute and clean.
+   * @param dest The path it is to have, absolute and clean.
+   * @param force The user's yes to replacing the entry at that path.
+   * @param why Set to the reason when refused; left alone when @p dest is
+   *        the source's own path, where there is nothing to do.
+   * @return The path it gets; empty when refused or nothing is to do.
    */
   auto resolveMoveDestination(const QString &src, const QString &dest,
-                              bool force) -> QString;
+                              bool force, QString *why = nullptr) -> QString;
 
 public:
   /**
@@ -735,14 +745,14 @@ public:
    * With Git that happens once the queued git mv has run. No message box
    * opens while the move's Git commands are being queued.
    *
-   * A move whose resulting name is a folder already is refused, whatever
-   * is moved and forced or not: git mv would put the item inside that
-   * folder, and what the folder held would pass for what the user moved.
-   * The resulting name is what resolveMoveDestination() makes of @p dest:
-   * a folder handed an existing folder still goes into that folder. A
-   * forced move with a folder at either end is refused as well.
+   * @p dest is the path the item has afterwards, as
+   * resolveMoveDestination() reads it, never a folder to put it in. A move
+   * to a name that is a folder already is refused, whatever is moved and
+   * forced or not: git mv would put the item inside that folder, and what
+   * the folder held would pass for what the user moved. A forced move with
+   * a folder at either end is refused as well. Every refusal is shown.
    * @param src Source path.
-   * @param dest Destination path.
+   * @param dest The path it is to have.
    * @param force true to overwrite existing destination.
    */
   void Move(const QString src, const QString dest, const bool force) override;
@@ -839,7 +849,8 @@ private:
    * earlier move or a re-encryption still has to settle: moving it again
    * meanwhile would leave the run for the place it is no longer at.
    * @param src What is to be moved.
-   * @param destFile Where to, as resolveMoveDestination() gave it.
+   * @param destFile The path it is to have, `.gpg` included for an entry;
+   * nothing need be known about what is there.
    * @return true if refused (the user told).
    */
   auto refuseOverlappingMove(const QString &src, const QString &destFile)
