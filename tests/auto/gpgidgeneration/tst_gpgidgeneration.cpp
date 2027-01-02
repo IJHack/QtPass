@@ -215,17 +215,17 @@ void tst_gpgidgeneration::noteSeenMarksAListWithoutAcceptingIt() {
   QVERIFY(dir.isValid());
   const QString store = dir.path();
   const QDir root(store);
-  const auto listIn = [&root](const char *folder) {
+  const auto makeList = [&root](const char *folder) {
     return root.mkpath(QLatin1String(folder))
                ? root.filePath(QLatin1String(folder) +
                                QStringLiteral("/.gpg-id"))
                : QString();
   };
-  const QString a = listIn("a");
-  const QString b = listIn("b");
-  const QString c = listIn("c");
-  const QString d = listIn("d");
-  const QString e = listIn("e");
+  const QString a = makeList("a");
+  const QString b = makeList("b");
+  const QString c = makeList("c");
+  const QString d = makeList("d");
+  const QString e = makeList("e");
   QVERIFY(!e.isEmpty());
   using Verdict = GpgIdGeneration::Verdict;
   const QByteArray accepted =
