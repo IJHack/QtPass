@@ -2797,6 +2797,53 @@ void ImitatePass::reportUncommittedGpgId(const QString &dir,
           .arg(folder, gitError));
 }
 
+auto ImitatePass::refuseForcedOntoFolder(const QString &src,
+                                         const QString &dest, bool force,
+                                         const QString &title) -> bool {
+  // "Force" is the user's yes to replacing one entry with another. Asked
+  // about an entry, it is not a yes to what a folder now at that name
+  // holds: the entry would go into the folder, over one of the same name.
+  const bool onto = QFileInfo(dest).isDir();
+  if (!force || (!onto && !QFileInfo(src).isDir())) {
+    return false;
+  }
+  emit critical(title, tr("%1 is a folder. Only an entry can replace an "
+                          "entry; nothing was changed.")
+                           .arg(QDir::toNativeSeparators(onto ? dest : src)));
+  return true;
+}
+
+auto ImitatePass::holdsAnotherEntry(
+    const QString &folder, const QHash<QString, QByteArray> &entries) const
+    -> bool {
+  // By name and by bytes. By name alone a folder that landed inside another
+  // can pass: each of its entries is one level deeper than it was, and when
+  // the folder had a subfolder of its own name those deeper names were on
+  // the list too. An entry that cannot be read is not known again either.
+  const QHash<QString, QByteArray> now = entriesBelow(folder);
+  for (auto it = now.cbegin(); it != now.cend(); ++it) {
+    const auto was = entries.constFind(it.key());
+    if (was == entries.cend() || it.value().isEmpty() ||
+        was.value() != it.value()) {
+      return true;
+    }
+  }
+  return false;
+}
+
+auto ImitatePass::entriesBelow(const QString &folder) const
+    -> QHash<QString, QByteArray> {
+  const QDir base(folder);
+  QHash<QString, QByteArray> entries;
+  const QStringList files =
+      Util::regularFilesUnder(folder, {QStringLiteral("*.gpg")}, nullptr,
+                              Util::HiddenEntries::FilesAndFolders);
+  for (const QString &file : files) {
+    entries.insert(base.relativeFilePath(file), entryHash(file));
+  }
+  return entries;
+}
+
 auto ImitatePass::resolveMoveDestination(const QString &src,
                                          const QString &dest, bool force)
     -> QString {
@@ -2891,11 +2938,27 @@ void ImitatePass::Move(const QString src, const QString dest,
   // be booked as a step of the move, and its decrypted output reported as
   // the move's, which is not secret. So every check runs first, and the
   // transaction holds only the Git commands.
+  if (refuseForcedOntoFolder(from, to, force, tr("Move failed"))) {
+    return;
+  }
   const QString destFile = resolveMoveDestination(from, to, force);
   if (destFile.isEmpty()) {
     return;
   }
   if (refuseLinkedPath(destFile)) {
+    return;
+  }
+  // The name it would get is a folder already. git mv puts the item inside
+  // that folder and reports success, and everything the folder held then
+  // passed for what the user moved: entries someone else put there were
+  // re-encrypted for the recipients at the destination, unasked. Without
+  // Git the rename fails, with a message that did not say why. Whatever
+  // the source is, forced or not: nothing here replaces a folder.
+  if (QFileInfo(destFile).isDir()) {
+    emit critical(tr("Move failed"),
+                  tr("A folder named %1 already exists. Nothing was moved; "
+                     "rename one of them first.")
+                      .arg(QDir::toNativeSeparators(destFile)));
     return;
   }
 
@@ -2911,7 +2974,9 @@ void ImitatePass::Move(const QString src, const QString dest,
                    destFile,
                    QDir::cleanPath(getGpgIdPath(from, m_settings.passStore)),
                    {},
-                   std::nullopt};
+                   std::nullopt,
+                   folder,
+                   folder ? entriesBelow(from) : QHash<QString, QByteArray>()};
   // Read now: the list itself may be elsewhere once the move settles. One
   // that does not verify adds nobody, so more is asked, not less.
   if (!loadVerifiedRecipients(move.fromList, &move.fromRecipients, nullptr)) {
@@ -2988,9 +3053,30 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
   if (move.landed != true) {
     return;
   }
+  const QFileInfo landed(move.destFile);
+  // The name was taken while the move waited for its turn: a folder is
+  // where an entry was moved to, or a moved folder holds an entry it did
+  // not have. git mv puts what it moves inside a folder that has its name,
+  // and reports success. What is at the name is then not the user's to
+  // vouch for: not recorded as saved here, not re-encrypted. The automatic
+  // push waits, as after a run that did not finish. Fewer entries is the
+  // folder still: a delete queued before the move ran first. An entry
+  // with other bytes is not: a write queued before the move holds it too.
+  if (landed.exists() &&
+      (landed.isDir() != move.folder ||
+       (move.folder && holdsAnotherEntry(move.destFile, move.entries)))) {
+    holdAutoPush(move.destFile);
+    emit critical(
+        tr("Moved, but not where you meant"),
+        tr("Something else took the name %1 while the move ran, so what "
+           "you moved is inside it or beside other entries. Nothing was "
+           "re-encrypted, and nothing is pushed automatically for now. "
+           "Look at what is there before you move anything back.")
+            .arg(QDir::toNativeSeparators(move.destFile)));
+    return;
+  }
   // The user moved it here: a path saved from this device.
   EntryRecord::remember({move.destFile});
-  const QFileInfo landed(move.destFile);
   if (!landed.exists() || Util::isLinkedFolder(move.destFile)) {
     return;
   }
@@ -3000,18 +3086,15 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
   const QString toList =
       QDir::cleanPath(getGpgIdPath(move.destFile, m_settings.passStore));
   if (toList == move.fromList ||
-      (landed.isDir() &&
+      (move.folder &&
        toList == QDir::cleanPath(QDir(move.destFile).filePath(".gpg-id")))) {
     return;
   }
   // The entry alone, or the folder: not its neighbours, which this move
   // did not touch. One run at a time: behind the one in flight, if any.
-  MovedReencrypt moved{QDir::cleanPath(move.destFile),
-                       {},
-                       toList,
-                       move.fromRecipients,
-                       recipientsAt(move.destFile),
-                       landed.isDir()};
+  MovedReencrypt moved{
+      QDir::cleanPath(move.destFile), {},         toList, move.fromRecipients,
+      recipientsAt(move.destFile),    move.folder};
   if (std::any_of(m_movedToReencrypt.cbegin(), m_movedToReencrypt.cend(),
                   [&moved](const MovedReencrypt &queued) {
                     return queued.scope == moved.scope;
@@ -3067,6 +3150,9 @@ void ImitatePass::Copy(const QString src, const QString dest,
     return;
   }
   if (refuseUnfinishedGitOperation() || refusePendingPull()) {
+    return;
+  }
+  if (refuseForcedOntoFolder(from, to, force, tr("Copy failed"))) {
     return;
   }
   // As in Move(): no message box inside the transaction.

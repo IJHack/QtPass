@@ -39,6 +39,7 @@ private Q_SLOTS:
   void canDropFileOnFile();
   void canDropDirOnFile();
   void aDropAtTheEdgeOfAFolderRowIsRefused();
+  void noToForceOverwriteCallsNoBackend();
   void dropMimeDataRejectsSourceOutsideStore();
   void dropMimeDataRejectsAbsoluteOutsideSource();
   void dropMimeDataRejectsSymlinkEscape();
@@ -640,6 +641,52 @@ void tst_storemodel::dropAsksBeforeAPassRunGivesEntriesNewReaders() {
       fx.sm.dropMimeData(again.get(), Qt::MoveAction, 0, 0, fx.folderProxy()));
   QCOMPARE(asked, 2);
   QCOMPARE(pass.ops.size(), 1);
+}
+
+/**
+ * @brief An entry dropped on an entry asks "Force overwrite?". No is no:
+ *        the backend is not called. Passed on as "not forced", the backend
+ *        read the destination again, and a folder that had taken the
+ *        entry's place meanwhile got the entry. Yes is one forced move.
+ */
+void tst_storemodel::noToForceOverwriteCallsNoBackend() {
+  DropFixture fx;
+  const QString other = fx.tempDir.path() + QStringLiteral("/other.gpg");
+  {
+    QFile f(other);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+  }
+  RecordingPass pass;
+  fx.sm.setPass(&pass);
+  QMessageBox::StandardButton answer = QMessageBox::No;
+  int asked = 0;
+  QTimer poker;
+  poker.setInterval(20);
+  QObject::connect(&poker, &QTimer::timeout, [&asked, &answer]() {
+    auto *box = qobject_cast<QMessageBox *>(QApplication::activeModalWidget());
+    if (box == nullptr || box->property("tst_driven").toBool()) {
+      return;
+    }
+    box->setProperty("tst_driven", true);
+    ++asked;
+    box->button(answer)->click();
+  });
+  poker.start();
+  for (const Qt::DropAction action : {Qt::MoveAction, Qt::CopyAction}) {
+    auto mime = makeMimeData(StoreDragItem::ItemKind::File, other);
+    QVERIFY(!fx.sm.dropMimeData(mime.get(), action, -1, 0, fx.fileProxy()));
+  }
+  QCOMPARE(asked, 2);
+  QVERIFY2(pass.ops.isEmpty(), "No calls no backend");
+  answer = QMessageBox::Yes;
+  auto mime = makeMimeData(StoreDragItem::ItemKind::File, other);
+  QVERIFY(
+      fx.sm.dropMimeData(mime.get(), Qt::MoveAction, -1, 0, fx.fileProxy()));
+  QCOMPARE(asked, 3);
+  QCOMPARE(pass.ops.size(), 1);
+  QCOMPARE(pass.ops.first().what, QStringLiteral("move"));
+  QCOMPARE(pass.ops.first().dest, QDir::cleanPath(fx.filePath));
+  QVERIFY2(pass.ops.first().force, "Yes is a forced move");
 }
 
 void tst_storemodel::dropFileOntoFolderWithCopyActionCopies() {

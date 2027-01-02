@@ -466,6 +466,7 @@ private Q_SLOTS:
   void imitatePass_reencryptLeavesAForeignEntryForTheUser();
   void imitatePass_moveIntoFolderReencryptsToFolderKey();
   void imitatePass_gitMoveReencryptsOnceItRan();
+  void imitatePass_moveOntoANameAFolderHasHandsNothingOver();
   void imitatePass_movedFolderHoldsAPlantedEntry();
   void imitatePass_movedEntryChangedByThePullIsHeld();
   void imitatePass_copiedEntryChangedByThePullIsNotHandedOver();
@@ -1678,6 +1679,279 @@ void tst_integration::imitatePass_movedEntryChangedByThePullIsHeld() {
  */
 void tst_integration::imitatePass_copiedEntryChangedByThePullIsNotHandedOver() {
   pulledSubstitution(false);
+}
+
+/**
+ * @brief With Git, a move to a name a folder already has put the entry
+ *        inside that folder (git mv does, and reports success), and the
+ *        whole folder then passed for what the user moved: a byte copy of
+ *        an entry someone planted there was re-encrypted for the
+ *        destination's recipients, unasked. The move is refused. And when
+ *        the folder appears only after Move() looked, before its git mv
+ *        runs, what is at the name is not taken for what moved: no run,
+ *        nothing recorded as saved here, and the automatic push waits.
+ */
+void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
+  const QString gitExe = QStandardPaths::findExecutable("git");
+  if (gitExe.isEmpty())
+    QSKIP("git not installed");
+  // A git that, once told to, makes a folder at the name a `git mv` is
+  // about to give an entry, with a copy of another entry in it: what a
+  // process beside QtPass can do between Move()'s look and the git mv.
+  QTemporaryDir tools;
+  QVERIFY(tools.isValid());
+  // For a path between single quotes in the script below.
+  const auto quoted = [](const QString &path) {
+    return QString(path)
+        .replace(QLatin1Char('\''), QStringLiteral("'\\''"))
+        .toUtf8();
+  };
+  const QString plantNow = tools.filePath("plant-now");
+  // And one that, once told to, first deletes an entry: a delete the user
+  // asked for that was still waiting when the move was asked for.
+  const QString dropNow = tools.filePath("drop-now");
+  // The name the planted copy gets, when not copy.gpg.
+  const QString plantAs = tools.filePath("plant-as");
+  const QString wrapper = tools.filePath("git");
+  {
+    QFile f(wrapper);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write("#!/bin/sh\nfor a; do last=$a; done\n"
+            "if [ \"$1\" = mv ] && [ -f '" +
+            quoted(plantNow) +
+            "' ]; then\n"
+            "  as=copy.gpg\n"
+            "  [ -f '" +
+            quoted(plantAs) + "' ] && as=$(cat '" + quoted(plantAs) +
+            "')\n"
+            "  mkdir -p \"$last\" && cp \"$(cat '" +
+            quoted(plantNow) +
+            "')\" \"$last/$as\"\n"
+            "fi\n"
+            "if [ \"$1\" = mv ] && [ -f '" +
+            quoted(dropNow) +
+            "' ]; then\n"
+            "  while read -r gone; do\n"
+            "    '" +
+            quoted(gitExe) +
+            "' rm -qf -- \"$gone\" || exit 1\n"
+            "  done < '" +
+            quoted(dropNow) +
+            "'\n"
+            "fi\nexec '" +
+            quoted(gitExe) + "' \"$@\"\n");
+    f.close();
+    QVERIFY(f.setPermissions(QFile::ReadOwner | QFile::WriteOwner |
+                             QFile::ExeOwner));
+  }
+  RestoreUseGit restoreUseGit;
+  {
+    AppSettings s = QtPassSettings::load();
+    s.gitExecutable = wrapper;
+    s.useGit = true;
+    QtPassSettings::save(s);
+  }
+  QTemporaryDir storeDir;
+  ImitatePass pass;
+  INIT_IMITATE_STORE_OR_FAIL(storeDir, pass);
+  QVERIFY(initGitRepo(storeDir.path(), gitExe));
+  const QDir store(storeDir.path());
+  // team/ is for the second key only; the root for the first.
+  QVERIFY(store.mkpath("team"));
+  QFile list(store.filePath("team/.gpg-id"));
+  QVERIFY(list.open(QIODevice::WriteOnly));
+  list.write((m_keyFingerprint2 + "\n").toUtf8());
+  list.close();
+  QSignalSpy insertErrorSpy(&pass, &Pass::processErrorExit);
+  for (const QString &name : {QStringLiteral("wifi"), QStringLiteral("vpn"),
+                              QStringLiteral("secret")}) {
+    QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+    pass.Insert(name, QStringLiteral("r\n"), false);
+    QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(insertErrorSpy));
+  }
+  const QString sub1 = encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint);
+  const QString sub2 =
+      encryptionSubkeyId(m_gnupgHome.path(), m_keyFingerprint2);
+  QVERIFY(!sub1.isEmpty() && !sub2.isEmpty());
+  const auto keyOf = [&](const QString &name) {
+    return recipientKeyIds(m_gnupgHome.path(), store.filePath(name));
+  };
+  // What someone on team/ pushes: a folder named like the file the moved
+  // entry gets, holding a byte copy of an entry they cannot read.
+  const auto plant = [&](const QString &folder) {
+    return store.mkpath(folder) &&
+           QFile::copy(store.filePath("secret.gpg"),
+                       store.filePath(folder + "/copy.gpg"));
+  };
+  QVERIFY(plant("team/wifi.gpg"));
+  QVERIFY(runGit(storeDir.path(), gitExe, {"add", "-A"}));
+  QVERIFY(runGit(storeDir.path(), gitExe, {"commit", "-q", "-m", "planted"}));
+  QString before;
+  QVERIFY(runGit(storeDir.path(), gitExe, {"rev-parse", "HEAD"}, &before));
+
+  QSignalSpy critical(&pass, &Pass::critical);
+  QSignalSpy started(&pass, &ImitatePass::startReencryptPath);
+  QSignalSpy movedSpy(&pass, &Pass::finishedMove);
+  pass.Move(store.filePath("wifi.gpg"), store.filePath("team"), false);
+  QCOMPARE(critical.size(), 1);
+  QCOMPARE(critical.first().at(0).toString(), QStringLiteral("Move failed"));
+  QVERIFY2(critical.first().at(1).toString().contains("already exists"),
+           qPrintable(critical.first().at(1).toString()));
+  QTest::qWait(500);
+  QCOMPARE(started.size(), 0);
+  QVERIFY2(QFile::exists(store.filePath("wifi.gpg")), "nothing moved");
+  QStringList ids = keyOf("team/wifi.gpg/copy.gpg");
+  QVERIFY2(ids.contains(sub1) && !ids.contains(sub2),
+           qPrintable(ids.join(',')));
+  QVERIFY2(!EntryRecord::known(store.filePath("team/wifi.gpg/copy.gpg")),
+           "the planted copy is not an entry saved here");
+  QString after;
+  QVERIFY(runGit(storeDir.path(), gitExe, {"rev-parse", "HEAD"}, &after));
+  QCOMPARE(after, before);
+
+  // The folder appears after Move() looked, before its git mv runs.
+  critical.clear();
+  QVERIFY(!pass.autoPushHeld());
+  {
+    QFile f(plantNow);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write(store.filePath("secret.gpg").toUtf8());
+  }
+  pass.Move(store.filePath("vpn.gpg"), store.filePath("team"), false);
+  QVERIFY2(critical.isEmpty(), "the name was free when Move() looked");
+  QVERIFY(waitForSignal(movedSpy, 30000));
+  QTRY_COMPARE_WITH_TIMEOUT(critical.size(), 1, 10000);
+  QVERIFY2(critical.first().at(1).toString().contains("took the name"),
+           qPrintable(critical.first().at(1).toString()));
+  QTest::qWait(500);
+  QCOMPARE(started.size(), 0);
+  QVERIFY2(QFile::exists(store.filePath("team/vpn.gpg/vpn.gpg")),
+           "git mv put the entry inside the folder of its name");
+  ids = keyOf("team/vpn.gpg/copy.gpg");
+  QVERIFY2(ids.contains(sub1) && !ids.contains(sub2),
+           qPrintable(ids.join(',')));
+  ids = keyOf("team/vpn.gpg/vpn.gpg");
+  QVERIFY2(ids.contains(sub1) && !ids.contains(sub2),
+           qPrintable(ids.join(',')));
+  QVERIFY2(!EntryRecord::known(store.filePath("team/vpn.gpg/copy.gpg")),
+           "the planted copy is not an entry saved here");
+  QVERIFY2(pass.autoPushHeld(), "the automatic push waits");
+
+  // The same for a folder: git mv puts it inside the folder that took its
+  // name, and a folder is there as expected. It does not hold what the
+  // moved one held, so it is not taken for it either.
+  QVERIFY(QFile::remove(plantNow));
+  QVERIFY(store.mkpath("mine"));
+  {
+    QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+    pass.Insert(QStringLiteral("mine/own"), QStringLiteral("r\n"), false);
+    QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(insertErrorSpy));
+  }
+  {
+    QFile f(plantNow);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write(store.filePath("secret.gpg").toUtf8());
+  }
+  critical.clear();
+  started.clear();
+  movedSpy.clear();
+  pass.Move(store.filePath("mine"), store.filePath("team"), false);
+  QVERIFY2(critical.isEmpty(), "the name was free when Move() looked");
+  QVERIFY(waitForSignal(movedSpy, 30000));
+  QTRY_COMPARE_WITH_TIMEOUT(critical.size(), 1, 10000);
+  QVERIFY2(critical.first().at(1).toString().contains("took the name"),
+           qPrintable(critical.first().at(1).toString()));
+  QTest::qWait(500);
+  QCOMPARE(started.size(), 0);
+  QVERIFY(QFile::exists(store.filePath("team/mine/mine/own.gpg")));
+  ids = keyOf("team/mine/copy.gpg");
+  QVERIFY2(ids.contains(sub1) && !ids.contains(sub2),
+           qPrintable(ids.join(',')));
+  QVERIFY2(!EntryRecord::known(store.filePath("team/mine/copy.gpg")),
+           "the planted copy is not an entry saved here");
+
+  // A folder that lost an entry on the way is the folder still: a delete
+  // asked for before the move ran first. What is left is what moved, and
+  // is re-encrypted for where it went.
+  QVERIFY(QFile::remove(plantNow));
+  QVERIFY(store.mkpath("ours"));
+  for (const QString &name :
+       {QStringLiteral("ours/old"), QStringLiteral("ours/keep")}) {
+    QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+    pass.Insert(name, QStringLiteral("r\n"), false);
+    QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(insertErrorSpy));
+  }
+  {
+    QFile f(dropNow);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write(QByteArrayLiteral("ours/old.gpg\n"));
+  }
+  critical.clear();
+  started.clear();
+  movedSpy.clear();
+  QSignalSpy finished(&pass, &ImitatePass::endReencryptPath);
+  pass.Move(store.filePath("ours"), store.filePath("team"), false);
+  QVERIFY(waitForSignal(movedSpy, 30000));
+  QVERIFY2(finished.count() == 1 || finished.wait(60000),
+           "what is left of the folder must be re-encrypted");
+  QVERIFY2(critical.isEmpty(),
+           qPrintable(critical.value(0).value(1).toString()));
+  QCOMPARE(started.size(), 1);
+  QVERIFY(!QFile::exists(store.filePath("team/ours/old.gpg")));
+  ids = keyOf("team/ours/keep.gpg");
+  QVERIFY2(ids.contains(sub2) && !ids.contains(sub1),
+           qPrintable(ids.join(',')));
+  QVERIFY(EntryRecord::known(store.filePath("team/ours/keep.gpg")));
+
+  // Names alone do not tell the folder: one with a subfolder of its own
+  // name that lands inside a late folder has its entries one level deeper,
+  // under names that were in it before. With the deeper ones deleted on the
+  // way, every name at the destination is one the folder had, the planted
+  // entry's too. Its bytes are not.
+  QVERIFY(QFile::remove(dropNow));
+  QVERIFY(store.mkpath("twice/twice"));
+  for (const QString &name :
+       {QStringLiteral("twice/a"), QStringLiteral("twice/old"),
+        QStringLiteral("twice/twice/a")}) {
+    QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+    pass.Insert(name, QStringLiteral("r\n"), false);
+    QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(insertErrorSpy));
+  }
+  {
+    QFile f(dropNow);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write(QByteArrayLiteral("twice/twice/a.gpg\ntwice/old.gpg\n"));
+  }
+  {
+    QFile f(plantNow);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write(store.filePath("secret.gpg").toUtf8());
+  }
+  {
+    QFile f(plantAs);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write(QByteArrayLiteral("a.gpg"));
+  }
+  critical.clear();
+  started.clear();
+  movedSpy.clear();
+  pass.Move(store.filePath("twice"), store.filePath("team"), false);
+  QVERIFY2(critical.isEmpty(), "the name was free when Move() looked");
+  QVERIFY(waitForSignal(movedSpy, 30000));
+  QTRY_COMPARE_WITH_TIMEOUT(critical.size(), 1, 10000);
+  QVERIFY2(critical.first().at(1).toString().contains("took the name"),
+           qPrintable(critical.first().at(1).toString()));
+  QTest::qWait(500);
+  QCOMPARE(started.size(), 0);
+  // Where git put them: every name is one the folder had.
+  QVERIFY(QFile::exists(store.filePath("team/twice/twice/a.gpg")));
+  QVERIFY(!QFile::exists(store.filePath("team/twice/twice/twice/a.gpg")));
+  QVERIFY(!QFile::exists(store.filePath("team/twice/twice/old.gpg")));
+  ids = keyOf("team/twice/a.gpg");
+  QVERIFY2(ids.contains(sub1) && !ids.contains(sub2),
+           qPrintable(ids.join(',')));
+  QVERIFY2(!EntryRecord::known(store.filePath("team/twice/a.gpg")),
+           "the planted copy is not an entry saved here");
 }
 
 /**

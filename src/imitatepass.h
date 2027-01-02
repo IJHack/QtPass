@@ -329,6 +329,37 @@ protected:
    */
   auto commitReencrypted(const QString &fileName) -> bool;
   /**
+   * @brief Refuse a forced move or copy with a folder at either end, with
+   *        a message: the user's yes was to one entry replacing another.
+   * @param src Cleaned source path.
+   * @param dest Cleaned destination as the caller handed it over.
+   * @param force Whether the caller asks to replace what is there.
+   * @param title Title of the message: the move's or the copy's.
+   * @return true when refused.
+   */
+  auto refuseForcedOntoFolder(const QString &src, const QString &dest,
+                              bool force, const QString &title) -> bool;
+  /**
+   * @brief The entries in a folder, to know the folder again after a move.
+   * @param folder The folder, absolute.
+   * @return entryHash() of every regular `*.gpg` file below it, hidden
+   *         ones and those in hidden folders too, by its path relative to
+   *         the folder.
+   */
+  auto entriesBelow(const QString &folder) const -> QHash<QString, QByteArray>;
+  /**
+   * @brief Whether a folder holds an entry that it did not hold earlier:
+   *        what a moved folder must not, where it landed.
+   * @param folder The folder, as it is now.
+   * @param entries What entriesBelow() gave for it before the move.
+   * @return true when an entry is there under a name that was not, with
+   *         other bytes than it had, or that cannot be read. Entries that
+   *         are gone do not count: a delete may have run in between.
+   */
+  auto holdsAnotherEntry(const QString &folder,
+                         const QHash<QString, QByteArray> &entries) const
+      -> bool;
+  /**
    * @brief Resolve destination for move operation.
    * @param src Source path.
    * @param dest Destination path.
@@ -703,6 +734,13 @@ public:
    * (a folder with its own list takes that along): see reencryptMoved().
    * With Git that happens once the queued git mv has run. No message box
    * opens while the move's Git commands are being queued.
+   *
+   * A move whose resulting name is a folder already is refused, whatever
+   * is moved and forced or not: git mv would put the item inside that
+   * folder, and what the folder held would pass for what the user moved.
+   * The resulting name is what resolveMoveDestination() makes of @p dest:
+   * a folder handed an existing folder still goes into that folder. A
+   * forced move with a folder at either end is refused as well.
    * @param src Source path.
    * @param dest Destination path.
    * @param force true to overwrite existing destination.
@@ -745,6 +783,12 @@ private:
     QStringList fromRecipients;
     /// Whether its git mv succeeded, once that has run (finished()).
     std::optional<bool> landed;
+    /// Whether a folder was moved, not an entry: as it was when Move() was
+    /// called, not as the destination looks once the move has run.
+    bool folder = false;
+    /// For a folder: the entries in it when Move() was called
+    /// (entriesBelow()), to know it again where it landed.
+    QHash<QString, QByteArray> entries;
   };
   /// Moves through Git, in order, each settled when its PASS_MOVE ends.
   QQueue<PendingMove> m_pendingMoves;
