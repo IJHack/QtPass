@@ -89,6 +89,7 @@ private slots:
   void keyPageTicksOnlyUltimatelyTrustedKeys();
   void generateOpensTheKeygenDialogAndReloads();
   void backAndNextKeepTheKeyChoices();
+  void aFailedListingKeepsTheKeyChoices();
   void donePageAnnouncesGit();
   void finishReportsAFolderItCannotCreate();
   void finishTakesTheGpgIdBackWhenGitFails();
@@ -932,6 +933,85 @@ void tst_firstrunwizard::backAndNextKeepTheKeyChoices() {
   QCOMPARE(list->count(), 1);
   QVERIFY2(list->item(0)->checkState() == Qt::Unchecked,
            "Back and Next ticked a key the user had unticked");
+}
+
+/**
+ * @brief A listing that fails in between takes no choice with it: the key
+ *        the user unticked is unticked again when gpg lists it once more.
+ *        An expired key, which the user could not tick, gets the default
+ *        when it is usable again.
+ */
+void tst_firstrunwizard::aFailedListingKeepsTheKeyChoices() {
+  const QString broken = m_tmp.filePath(QStringLiteral("broken"));
+  const QString renewed = m_tmp.filePath(QStringLiteral("renewed"));
+  QFile::remove(broken);
+  QFile::remove(renewed);
+  // Own: ultimately trusted. Old: expired in 2001 until the marker is there.
+  const QString keys = script(
+      QStringLiteral("gpg-failing"),
+      "case \"$*\" in\n"
+      "*--list-secret-keys*)\n"
+      "if [ -f '" +
+          broken.toUtf8() +
+          "' ]; then echo 'gpg: keybox is locked' >&2; exit 1; fi\n"
+          "echo 'sec:u:4096:1:AAAAAAAAAAAAAAAA:1774947438:::u:::escaESCA:::+::"
+          ":23::0:'\n"
+          "echo 'fpr:::::::::AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA:'\n"
+          "echo 'uid:u::::1774947438::A::Own <own@example.org>::::::::::0:'\n"
+          "if [ -f '" +
+          renewed.toUtf8() +
+          "' ]; then\n"
+          "echo 'sec:u:4096:1:BBBBBBBBBBBBBBBB:978307200:::u:::escaESCA:::+:::"
+          "23::0:'\n"
+          "else\n"
+          "echo 'sec:e:4096:1:BBBBBBBBBBBBBBBB:978307200:1009843200::u:::esca"
+          "ESCA:::+:::23::0:'\n"
+          "fi\n"
+          "echo 'fpr:::::::::BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB:'\n"
+          "echo 'uid:u::::978307200::B::Old <old@example.org>::::::::::0:'\n"
+          ";;\n"
+          "esac\n"
+          "exit 0\n");
+  QVERIFY(!keys.isEmpty());
+  AppSettings s = QtPassSettings::load();
+  s.gpgExecutable = keys;
+  QtPassSettings::save(s);
+
+  FirstRunWizard w;
+  w.setStartId(FirstRunWizard::ProgramsPage);
+  w.restart();
+  QCOMPARE(w.currentId(), int(FirstRunWizard::ProgramsPage));
+  w.next();
+  QCOMPARE(w.currentId(), int(FirstRunWizard::KeyPage));
+  auto *list = w.currentPage()->findChild<QListWidget *>();
+  QVERIFY(list != nullptr);
+  QCOMPARE(list->count(), 2);
+  QCOMPARE(list->item(0)->checkState(), Qt::Checked);
+  QVERIFY2(!(list->item(1)->flags() & Qt::ItemIsEnabled),
+           "the expired key cannot be ticked");
+  QCOMPARE(list->item(1)->checkState(), Qt::Unchecked);
+  list->item(0)->setCheckState(Qt::Unchecked);
+
+  // gpg fails once: nothing is listed.
+  QVERIFY(QFile(broken).open(QIODevice::WriteOnly));
+  w.back();
+  w.next();
+  QCOMPARE(w.currentId(), int(FirstRunWizard::KeyPage));
+  QCOMPARE(list->count(), 0);
+
+  // It lists again, and the old key is usable now.
+  QVERIFY(QFile::remove(broken));
+  QVERIFY(QFile(renewed).open(QIODevice::WriteOnly));
+  w.back();
+  w.next();
+  QCOMPARE(w.currentId(), int(FirstRunWizard::KeyPage));
+  QCOMPARE(list->count(), 2);
+  QVERIFY2(list->item(0)->checkState() == Qt::Unchecked,
+           "a failed listing ticked a key the user had unticked");
+  QVERIFY2(list->item(1)->flags() & Qt::ItemIsEnabled,
+           "the renewed key can be ticked");
+  QVERIFY2(list->item(1)->checkState() == Qt::Checked,
+           "a key the user could not tick before gets the default");
 }
 
 /**

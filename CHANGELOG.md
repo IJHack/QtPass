@@ -183,7 +183,8 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   or the dialog cancelled) and after Back and Next, and Finish wrote it to
   the new store's recipients. That matters for a key others hold too, such
   as a shared team key. The page now keeps the user's choice for every key
-  it listed before; a key ticked by hand stays ticked as well.
+  it listed before, also over a listing in between that fails; a key ticked
+  by hand stays ticked as well.
 - **Re-encrypt keeps the profile's own Git settings.** With the native
   backend and a profile that has its own "Use Git" or "Automatically push",
   Share > Re-encrypt, or Yes to "Re-encrypt these too?", put QtPass on the

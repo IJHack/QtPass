@@ -24,7 +24,6 @@
 #include <QFileInfo>
 #include <QFormLayout>
 #include <QHBoxLayout>
-#include <QHash>
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
@@ -355,11 +354,14 @@ void KeyWizardPage::reload() {
   // What the user ticked and unticked so far, by key. The page lists again
   // after the key dialog and after Back and Next: giving every row its
   // default again ticked a key the user had unticked, and Finish then wrote
-  // it to the new store's recipients.
-  QHash<QString, bool> chosen;
+  // it to the new store's recipients. Kept for the life of the page: a
+  // listing that fails, or leaves a key out, takes no choice with it. A row
+  // the user could not tick (an expired key) is no choice of theirs.
   for (int i = 0; i < m_list->count() && i < m_wizard->m_keys.size(); ++i) {
-    chosen.insert(m_wizard->m_keys.at(i).key_id,
-                  m_list->item(i)->checkState() == Qt::Checked);
+    if ((m_list->item(i)->flags() & Qt::ItemIsEnabled) != 0) {
+      m_chosen.insert(m_wizard->m_keys.at(i).key_id,
+                      m_list->item(i)->checkState() == Qt::Checked);
+    }
   }
   QString problem;
   m_wizard->m_keys =
@@ -382,7 +384,7 @@ void KeyWizardPage::reload() {
     // user's own subkey (gpg lists it as sec#). Certified, it shows as fully
     // valid, and ticked by default every new entry would be encrypted to them.
     // A key listed before keeps the user's choice.
-    key.enabled = usable && chosen.value(key.key_id, key.validity == 'u');
+    key.enabled = usable && m_chosen.value(key.key_id, key.validity == 'u');
     QString label = QStringLiteral("%1\n%2").arg(key.name, key.key_id);
     if (!usable) {
       label += QStringLiteral(" (%1)").arg(why);
