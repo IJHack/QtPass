@@ -1729,17 +1729,22 @@ void tst_mainwindow::renameToTheNameOfAFolderIsRefused() {
   QVERIFY(tree != nullptr);
   const QDir store(m_storeDir.path());
   const auto cleanup = qScopeGuard([&store] {
-    for (const char *name :
-         {"rt-team", "rt-other", "rt-named.gpg", "rt-moved"}) {
+    for (const char *name : {"rt-team", "rt-other", "rt-named.gpg", "rt-named",
+                             "rt-twice.gpg.gpg"}) {
       QDir(store.filePath(QLatin1String(name))).removeRecursively();
     }
-    for (const char *name : {"rt-entry.gpg", "rt-free.gpg", "rt-team.gpg"}) {
+    for (const char *name :
+         {"rt-entry.gpg", "rt-free.gpg", "rt-team.gpg", "rt-second.gpg"}) {
       QFile::remove(store.filePath(QLatin1String(name)));
     }
   });
   QVERIFY(store.mkpath(QStringLiteral("rt-team")));
   QVERIFY(store.mkpath(QStringLiteral("rt-named.gpg")));
   QVERIFY(store.mkpath(QStringLiteral("rt-other")));
+  QVERIFY(store.mkpath(QStringLiteral("rt-twice.gpg.gpg")));
+  QVERIFY(
+      addEntry(m_window.data(), m_storeDir.path(), QStringLiteral("rt-second"))
+          .isValid());
 
   QStringList inputs;
   QStringList texts;
@@ -1795,9 +1800,21 @@ void tst_mainwindow::renameToTheNameOfAFolderIsRefused() {
              qPrintable(QString::fromLatin1(typed) + QLatin1String(": ") +
                         texts.join(QLatin1Char('|'))));
   }
+  // pass appends ".gpg" to a name that has it already.
+  run(QStringLiteral("rt-twice.gpg"), &MainWindow::renamePassword);
+  QVERIFY2(refusedFor(store.filePath(QStringLiteral("rt-twice.gpg.gpg"))),
+           qPrintable(texts.join(QLatin1Char('|'))));
+  // The name of another entry is not this refusal: the backend has it,
+  // and says that it could not move.
+  run(QStringLiteral("rt-second"), &MainWindow::renamePassword);
+  QVERIFY2(texts.size() == 1 &&
+               !texts.first().contains(QStringLiteral("A folder named")),
+           qPrintable(texts.join(QLatin1Char('|'))));
   QVERIFY(store.exists(QStringLiteral("rt-entry.gpg")));
+  QVERIFY(store.exists(QStringLiteral("rt-second.gpg")));
   QCOMPARE(listing("rt-team"), QStringList());
   QCOMPARE(listing("rt-named.gpg"), QStringList());
+  QCOMPARE(listing("rt-twice.gpg.gpg"), QStringList());
 
   // A folder, to the name of a folder and to its own.
   const QModelIndex inside =
@@ -1816,9 +1833,12 @@ void tst_mainwindow::renameToTheNameOfAFolderIsRefused() {
   QCOMPARE(listing("rt-team"), QStringList());
 
   // A name that is free is still a rename, for a folder and for an entry.
-  run(QStringLiteral("rt-moved"), &MainWindow::renameFolder);
+  // No backend appends ".gpg" to a folder's name, so the folder rt-named.gpg
+  // is not in a folder's way.
+  run(QStringLiteral("rt-named"), &MainWindow::renameFolder);
   QCOMPARE(texts, QStringList());
-  QTRY_VERIFY(store.exists(QStringLiteral("rt-moved/inside.gpg")));
+  QTRY_VERIFY(store.exists(QStringLiteral("rt-named/inside.gpg")));
+  QCOMPARE(listing("rt-named.gpg"), QStringList());
   QVERIFY(!store.exists(QStringLiteral("rt-other")));
   QVERIFY(selectEntry(m_window.data(), m_storeDir.path(),
                       QStringLiteral("rt-entry")));

@@ -2166,8 +2166,7 @@ void MainWindow::renamePassword() {
   // The name typed here is a name: a folder that already has it would get
   // the entry put inside it, with pass re-encrypted for that folder's
   // readers. To move it there, it is dragged.
-  if (const QString taken = folderOfThatName(newFile, true);
-      !taken.isEmpty()) {
+  if (const QString taken = folderOfThatName(newFile, true); !taken.isEmpty()) {
     warnPlain(this, tr("Rename file"), folderOfThatNameText(taken));
     return;
   }

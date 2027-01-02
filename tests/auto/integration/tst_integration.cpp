@@ -3080,6 +3080,16 @@ void tst_integration::realPass_moveJudgedWherePassWrites() {
                           30000));
   QCOMPARE(criticalSpy.count(), 8);
 
+  // An entry dropped on a folder that has nothing of its name: pass gets
+  // it, and puts it in there.
+  moveSpy.clear();
+  exitSpy.clear();
+  pass.Move(store.filePath("keep.gpg"), store.filePath("z"), false);
+  QVERIFY(QTest::qWaitFor([&] { return moveSpy.count() + exitSpy.count() > 0; },
+                          30000));
+  QCOMPARE(criticalSpy.count(), 8);
+  QVERIFY(QFile::exists(store.filePath("z/keep.gpg")));
+
   QtPassSettings::setUsePass(false);
 #endif
 }

@@ -1161,6 +1161,20 @@ void tst_storemodel::folderDroppedWhereOneOfItsNameIsCallsNoBackend() {
   QCOMPARE(texts.size(), 2);
   QVERIFY2(pass.calls.isEmpty(), qPrintable(pass.calls.join(QLatin1Char('|'))));
 
+  // An entry dropped on a folder that holds an entry of its name is the
+  // backend's to judge, as before.
+  {
+    QFile taken(root.filePath(QStringLiteral("folder/file.gpg")));
+    QVERIFY(taken.open(QIODevice::WriteOnly));
+  }
+  auto onEntry =
+      makeMimeData(dragAndDropInfoPasswordStore::ItemKind::File, fx.filePath);
+  fx.sm.dropMimeData(onEntry.get(), Qt::MoveAction, -1, 0, fx.folderProxy());
+  QCOMPARE(texts.size(), 2);
+  QCOMPARE(pass.calls.size(), 1);
+  pass.calls.clear();
+  QVERIFY(QFile::remove(root.filePath(QStringLiteral("folder/file.gpg"))));
+
   // An entry dropped on a folder that holds a folder with the entry's file
   // name: Git would put the entry inside that one.
   QVERIFY(root.mkpath(QStringLiteral("folder/file.gpg")));
