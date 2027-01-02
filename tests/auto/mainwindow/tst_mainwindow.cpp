@@ -529,6 +529,7 @@ private Q_SLOTS:
   void addFolderCreatesItWithoutAGpgId();
   void addFolderRefusesEscapesAndDuplicates();
   void addFolderRefusesHiddenAndLinkedPlaces();
+  void addFolderShowsAMarkedUpPlaceAsText();
   void renameFolderMovesIt();
   void renamePasswordMovesIt();
   void deleteNeedsASelection();
@@ -6695,6 +6696,53 @@ void tst_mainwindow::addFolderCreatesItWithoutAGpgId() {
   }
   QCOMPARE(store.entryList(QStringList{QStringLiteral("brand-*")}, QDir::Dirs),
            QStringList{QStringLiteral("brand-new")});
+}
+
+/**
+ * @brief "New folder" names the folder the new one goes into, whatever a
+ *        co-writer called it. The label is plain text: a tag in that name
+ *        shows as written, where as rich text it hid the rest of the label
+ *        or had Qt read a file the name pointed at.
+ */
+void tst_mainwindow::addFolderShowsAMarkedUpPlaceAsText() {
+  const QDir store(m_storeDir.path());
+  const QString name = QStringLiteral("team<title>");
+  if (!store.mkdir(name)) {
+    QSKIP("this file system takes no < or > in a name");
+  }
+  const auto cleanup = qScopeGuard(
+      [&store, &name] { QDir(store.filePath(name)).removeRecursively(); });
+  QVERIFY(waitForQuietTree());
+  QModelIndex folder;
+  QTRY_VERIFY2(
+      (folder = shownIndexFor(treeView(), store.filePath(name))).isValid(),
+      "the folder must be in the tree");
+  treeView()->setCurrentIndex(folder);
+
+  bool plain = false;
+  QString shown;
+  {
+    ModalDriver driver([&plain, &shown](QWidget *widget) {
+      if (auto *input = qobject_cast<QInputDialog *>(widget)) {
+        if (const auto *label = input->findChild<QLabel *>()) {
+          plain = label->textFormat() == Qt::PlainText;
+          shown = label->text();
+        }
+        input->reject();
+        return;
+      }
+      widget->close();
+    });
+    QVERIFY(QMetaObject::invokeMethod(m_window.data(), "addFolder",
+                                      Qt::DirectConnection));
+    QCOMPARE(driver.seen, 1);
+  }
+  QVERIFY2(plain, "the label must be plain text");
+  QVERIFY2(shown.contains(name), qPrintable(shown));
+  QVERIFY2(shown.startsWith(QStringLiteral("New folder")), qPrintable(shown));
+  QCOMPARE(QDir(store.filePath(name))
+               .entryList(QDir::AllEntries | QDir::NoDotAndDotDot),
+           QStringList());
 }
 
 /**

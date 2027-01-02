@@ -10,6 +10,8 @@
 #include <QApplication>
 #include <QCoreApplication>
 #include <QDir>
+#include <QInputDialog>
+#include <QLabel>
 
 namespace {
 /// Lines and characters of a message a box shows whole.
@@ -98,7 +100,8 @@ auto PlainMessageBox::abridged(const QString &text, qsizetype lines,
 
 auto PlainMessageBox::show(QWidget *parent, QMessageBox::Icon icon,
                            const QString &title, const QString &text,
-                           QMessageBox::StandardButtons buttons)
+                           QMessageBox::StandardButtons buttons,
+                           QMessageBox::StandardButton defaultButton)
     -> QMessageBox::StandardButton {
   QMessageBox box(parent);
   box.setIcon(icon);
@@ -124,7 +127,31 @@ auto PlainMessageBox::show(QWidget *parent, QMessageBox::Icon icon,
                                   slice(shown, kMaxDetailChars / 2, true));
   }
   box.setStandardButtons(buttons);
+  if (defaultButton != QMessageBox::NoButton) {
+    box.setDefaultButton(defaultButton);
+  }
   return static_cast<QMessageBox::StandardButton>(box.exec());
+}
+
+auto PlainMessageBox::getText(QWidget *parent, const QString &title,
+                              const QString &label, const QString &text,
+                              bool *ok) -> QString {
+  QInputDialog dialog(parent);
+  dialog.setWindowTitle(Util::displayable(title, false));
+  dialog.setInputMode(QInputDialog::TextInput);
+  // The dialog makes its label with the first label text. Plain before the
+  // real one: set afterwards, it would have been laid out as rich text once.
+  dialog.setLabelText(QString());
+  if (auto *shown = dialog.findChild<QLabel *>()) {
+    shown->setTextFormat(Qt::PlainText);
+  }
+  dialog.setLabelText(Util::displayable(label));
+  dialog.setTextValue(text);
+  const bool accepted = dialog.exec() == QDialog::Accepted;
+  if (ok != nullptr) {
+    *ok = accepted;
+  }
+  return accepted ? dialog.textValue() : QString();
 }
 
 auto PlainMessageBox::askYes(QWidget *parent, const QString &title,

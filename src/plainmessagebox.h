@@ -49,12 +49,32 @@ namespace PlainMessageBox {
  *        tool output quoted in it can be any length; all of it (past 256 KB
  *        its start and end) is under "Show Details...".
  * @param buttons The buttons offered.
+ * @param defaultButton The button Enter presses; QMessageBox::NoButton
+ *        leaves the choice to Qt.
  * @return The button clicked.
  */
 auto show(QWidget *parent, QMessageBox::Icon icon, const QString &title,
           const QString &text,
-          QMessageBox::StandardButtons buttons = QMessageBox::Ok)
+          QMessageBox::StandardButtons buttons = QMessageBox::Ok,
+          QMessageBox::StandardButton defaultButton = QMessageBox::NoButton)
     -> QMessageBox::StandardButton;
+
+/**
+ * @brief Ask for one line of text under a label shown as plain text.
+ *
+ * QInputDialog::getText() shows its label as rich text when it looks like
+ * it, so a folder name quoted there could hide the rest of the label or
+ * have Qt read a file.
+ * @param parent The parent widget.
+ * @param title The window title.
+ * @param label The text above the field, shown as it is, with characters
+ *        that turn the text around as U+FFFD (Util::displayable()).
+ * @param text What the field starts with.
+ * @param ok Set to whether the user accepted; may be null.
+ * @return What the user typed; empty when they cancelled.
+ */
+auto getText(QWidget *parent, const QString &title, const QString &label,
+             const QString &text = QString(), bool *ok = nullptr) -> QString;
 
 /**
  * @brief Ask a yes/no question in plain text.
