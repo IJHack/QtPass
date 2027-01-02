@@ -16,6 +16,13 @@
   first row below a folder, also below an open folder's contents, is such a
   line too. A drop between two entries of one folder still goes to that
   folder.
+- **No to "Force overwrite?" moves nothing.** An entry dropped on another
+  entry asks before it replaces that one. After a No, the drop was still
+  handed to the backend as "not forced", which looked at the store again:
+  if the entry dropped on had become a folder meanwhile (a pull, a sync
+  tool), the dragged entry was moved or copied into it. With the `pass`
+  backend, and for a copy with the native one, it was then re-encrypted for
+  that folder's readers. A No now ends the drop.
 - **A click on a folder's arrow no longer deselects the folder.** Opening or
   closing the selected folder with the arrow in front of its name counted as
   a second click on it, and the folder was deselected. Users from the toolbar

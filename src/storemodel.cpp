@@ -504,12 +504,16 @@ auto StoreModel::executeDropAction(const dragAndDropInfoPasswordStore &info,
     if (destFileinfo.isDir()) {
       return performDrop(cleanedSrc, cleanedDest, action, false);
     }
-    return performDrop(
-        cleanedSrc, cleanedDest, action,
-        QMessageBox::question(
+    // No is no: the backend is not called at all. Handed on as "not
+    // forced", it judged the destination again from the disk, and a folder
+    // that had taken the entry's place meanwhile got the entry.
+    if (QMessageBox::question(
             qobject_cast<QWidget *>(QObject::parent()), tr("Force overwrite?"),
             tr("overwrite %1 with %2?").arg(cleanedDest, cleanedSrc),
-            QMessageBox::Yes | QMessageBox::No) == QMessageBox::Yes);
+            QMessageBox::Yes | QMessageBox::No) != QMessageBox::Yes) {
+      return false;
+    }
+    return performDrop(cleanedSrc, cleanedDest, action, true);
   default:
     qWarning() << "executeDropAction: unexpected ItemKind, ignoring drop";
     return false;
