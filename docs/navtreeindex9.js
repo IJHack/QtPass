@@ -1,5 +1,6 @@
 var NAVTREEINDEX9 =
 {
+"struct_resolved_gpgconf_command.html":[1,0,2],
 "struct_resolved_gpgconf_command.html#aa06fa6189e39477786bbb118dca49556":[1,0,2,0],
 "struct_resolved_gpgconf_command.html#ae34ff02051398b8688497a4fb373e1d3":[1,0,2,1],
 "struct_rnp_crypto_1_1_key_info.html":[1,0,6,0],

@@ -85,6 +85,7 @@ var group__store =
       [ "flags", "class_store_model.html#ab8ebcb53ce116b2ff658a6d49134531d", null ],
       [ "getStore", "class_store_model.html#a0adadb60fe309f7f5dad9f27cec9b7d2", null ],
       [ "hasChildren", "class_store_model.html#aa3dee919cc1ea95f64adfdf55d68b988", null ],
+      [ "isFolderRow", "class_store_model.html#a03e0c426fb878d229e737ab796f43823", null ],
       [ "isLinkInStore", "class_store_model.html#ab68d55f45eea235695da5bb987c6bde2", null ],
       [ "lessThan", "class_store_model.html#adc8a200930127d54a13b2f15f5478445", null ],
       [ "mimeData", "class_store_model.html#a8a6c01f4d7883133d69730ceb1e97a09", null ],
