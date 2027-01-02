@@ -2813,6 +2813,16 @@ auto ImitatePass::refuseForcedOntoFolder(const QString &src,
   return true;
 }
 
+auto ImitatePass::holdsAnotherEntry(const QString &folder,
+                                    const QStringList &entries) -> bool {
+  const QStringList now = entriesBelow(folder);
+  // Both are sorted. A folder that landed inside another is caught too:
+  // each of its entries is then one level deeper than it was, and the
+  // deepest of them has no name that was there before.
+  return !std::includes(entries.cbegin(), entries.cend(), now.cbegin(),
+                        now.cend());
+}
+
 auto ImitatePass::entriesBelow(const QString &folder) -> QStringList {
   const QDir base(folder);
   QStringList entries;
@@ -3037,14 +3047,15 @@ void ImitatePass::reencryptMoved(const PendingMove &move) {
   }
   const QFileInfo landed(move.destFile);
   // The name was taken while the move waited for its turn: a folder is
-  // where an entry was moved to, or a moved folder does not hold exactly
-  // the entries it had. git mv puts what it moves inside a folder that has
-  // its name, and reports success. What is at the name is then not the
-  // user's to vouch for: not recorded as saved here, not re-encrypted. The
-  // automatic push waits, as after a run that did not finish.
+  // where an entry was moved to, or a moved folder holds an entry it did
+  // not have. git mv puts what it moves inside a folder that has its name,
+  // and reports success. What is at the name is then not the user's to
+  // vouch for: not recorded as saved here, not re-encrypted. The automatic
+  // push waits, as after a run that did not finish. Fewer entries is the
+  // folder still: a delete queued before the move ran first.
   if (landed.exists() &&
       (landed.isDir() != move.folder ||
-       (move.folder && entriesBelow(move.destFile) != move.entries))) {
+       (move.folder && holdsAnotherEntry(move.destFile, move.entries)))) {
     holdAutoPush(move.destFile);
     emit critical(
         tr("Moved, but not where you meant"),

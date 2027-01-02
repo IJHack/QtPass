@@ -347,6 +347,16 @@ protected:
    */
   static auto entriesBelow(const QString &folder) -> QStringList;
   /**
+   * @brief Whether a folder holds an entry that is not on a list taken
+   *        earlier: what a moved folder must not, where it landed.
+   * @param folder The folder, as it is now.
+   * @param entries What entriesBelow() gave for it before the move.
+   * @return true when an entry is there that was not. Entries that are
+   *         gone do not count: a delete may have run in between.
+   */
+  static auto holdsAnotherEntry(const QString &folder,
+                                const QStringList &entries) -> bool;
+  /**
    * @brief Resolve destination for move operation.
    * @param src Source path.
    * @param dest Destination path.

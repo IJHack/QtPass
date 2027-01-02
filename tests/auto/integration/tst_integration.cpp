@@ -1707,6 +1707,9 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
         .toUtf8();
   };
   const QString plantNow = tools.filePath("plant-now");
+  // And one that, once told to, first deletes an entry: a delete the user
+  // asked for that was still waiting when the move was asked for.
+  const QString dropNow = tools.filePath("drop-now");
   const QString wrapper = tools.filePath("git");
   {
     QFile f(wrapper);
@@ -1718,6 +1721,11 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
             "  mkdir -p \"$last\" && cp \"$(cat '" +
             quoted(plantNow) +
             "')\" \"$last/copy.gpg\"\n"
+            "fi\n"
+            "if [ \"$1\" = mv ] && [ -f '" +
+            quoted(dropNow) + "' ]; then\n  '" + quoted(gitExe) +
+            "' rm -qf -- \"$(cat '" + quoted(dropNow) +
+            "')\" || exit 1\n"
             "fi\nexec '" +
             quoted(gitExe) + "' \"$@\"\n");
     f.close();
@@ -1849,6 +1857,39 @@ void tst_integration::imitatePass_moveOntoANameAFolderHasHandsNothingOver() {
            qPrintable(ids.join(',')));
   QVERIFY2(!EntryRecord::known(store.filePath("team/mine/copy.gpg")),
            "the planted copy is not an entry saved here");
+
+  // A folder that lost an entry on the way is the folder still: a delete
+  // asked for before the move ran first. What is left is what moved, and
+  // is re-encrypted for where it went.
+  QVERIFY(QFile::remove(plantNow));
+  QVERIFY(store.mkpath("ours"));
+  for (const QString &name :
+       {QStringLiteral("ours/old"), QStringLiteral("ours/keep")}) {
+    QSignalSpy insertSpy(&pass, &Pass::finishedInsert);
+    pass.Insert(name, QStringLiteral("r\n"), false);
+    QVERIFY2(waitForSignal(insertSpy), gpgInsertErrorMsg(insertErrorSpy));
+  }
+  {
+    QFile f(dropNow);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write(QByteArrayLiteral("ours/old.gpg"));
+  }
+  critical.clear();
+  started.clear();
+  movedSpy.clear();
+  QSignalSpy finished(&pass, &ImitatePass::endReencryptPath);
+  pass.Move(store.filePath("ours"), store.filePath("team"), false);
+  QVERIFY(waitForSignal(movedSpy, 30000));
+  QVERIFY2(finished.count() == 1 || finished.wait(60000),
+           "what is left of the folder must be re-encrypted");
+  QVERIFY2(critical.isEmpty(),
+           qPrintable(critical.value(0).value(1).toString()));
+  QCOMPARE(started.size(), 1);
+  QVERIFY(!QFile::exists(store.filePath("team/ours/old.gpg")));
+  ids = keyOf("team/ours/keep.gpg");
+  QVERIFY2(ids.contains(sub2) && !ids.contains(sub1),
+           qPrintable(ids.join(',')));
+  QVERIFY(EntryRecord::known(store.filePath("team/ours/keep.gpg")));
 }
 
 /**
