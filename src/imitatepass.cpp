@@ -519,7 +519,8 @@ void ImitatePass::Remove(QString file, bool isDir) {
   if (refuseLinkedPath(file, LinkScope::ParentsOnly)) {
     return;
   }
-  if (refuseUnfinishedGitOperation() || refusePendingPull()) {
+  if (refuseUnfinishedGitOperation() || refusePendingPull() ||
+      refuseWhileMoving(file, tr("Delete failed"))) {
     return;
   }
   // As in Move(): no message box inside the transaction, so it holds only
@@ -3125,12 +3126,13 @@ auto overlap(const QString &a, const QString &b) -> bool {
 }
 } // namespace
 
-auto ImitatePass::refuseCopyOntoMove(const QString &destFile) -> bool {
+auto ImitatePass::refuseWhileMoving(const QString &file, const QString &title)
+    -> bool {
   for (const PendingMove &move : std::as_const(m_pendingMoves)) {
     for (const QString &path : {move.src, move.destFile}) {
-      if (overlap(path, destFile)) {
-        emit critical(tr("Copy failed"),
-                      tr("%1 is still being moved. Copy again once that has "
+      if (overlap(path, file)) {
+        emit critical(title,
+                      tr("%1 is still being moved. Try again once that has "
                          "finished.")
                           .arg(QDir::toNativeSeparators(path)));
         return true;
@@ -3279,7 +3281,7 @@ void ImitatePass::Copy(const QString src, const QString dest,
   }
   // As in Move(): no message box inside the transaction.
   const QString destFile = copyDestination(from, to, force);
-  if (destFile.isEmpty() || refuseCopyOntoMove(destFile) ||
+  if (destFile.isEmpty() || refuseWhileMoving(destFile, tr("Copy failed")) ||
       refuseMissingLists(from, destFile)) {
     return;
   }

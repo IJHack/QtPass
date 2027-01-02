@@ -851,13 +851,15 @@ private:
    */
   void reencryptMoved(const PendingMove &move);
   /**
-   * @brief Refuse a copy to @p destFile while a move from or to there, or a
-   * folder around or in it, has not settled: the move would then vouch for
-   * the copy, or the copy's state would be taken for that of what moved.
-   * @param destFile The path the copy is to have.
+   * @brief Refuse to copy to or delete @p file while a move from or to
+   * there, or a folder around or in it, has not settled. The move would
+   * vouch for the copy, or the copy's state would be taken for that of what
+   * moved; and a removal would not know of what is still on its way there.
+   * @param file The path to write or delete.
+   * @param title The title of the message.
    * @return true if refused (the user told).
    */
-  auto refuseCopyOntoMove(const QString &destFile) -> bool;
+  auto refuseWhileMoving(const QString &file, const QString &title) -> bool;
   /**
    * @brief Refuse a move of @p src to @p destFile that touches what an
    * earlier move or a re-encryption still has to settle: moving it again

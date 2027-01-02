@@ -6312,12 +6312,24 @@ void tst_imitatepass::whatIsMovedOrRunOverIsNotSavedHere() {
     // only the commit is left.
     QVERIFY(root.mkpath(QStringLiteral("dir")));
     QVERIFY(save("mine") && save("dir/in"));
-    const auto refusedCopy = [&](const char *to) {
-      criticalSpy.clear();
-      pass.Copy(at("both/other.gpg"), at(to), true);
+    const auto refused = [&] {
       return criticalSpy.count() == 1 &&
              criticalSpy.first().at(1).toString().contains(
                  QStringLiteral("still being moved"));
+    };
+    const auto refusedCopy = [&](const char *to) {
+      criticalSpy.clear();
+      pass.Copy(at("both/other.gpg"), at(to), true);
+      return refused();
+    };
+    // Nor is the folder it goes to deleted: what is on its way there would
+    // stay on the record.
+    QVERIFY(root.mkpath(QStringLiteral("goal")));
+    QVERIFY(save("goal/there") && save("goes"));
+    const auto refusedRemoval = [&](const char *folder) {
+      criticalSpy.clear();
+      pass.Remove(QLatin1String(folder), true);
+      return refused();
     };
     {
       QFile hold(tools.filePath(QStringLiteral("hold")));
@@ -6328,6 +6340,8 @@ void tst_imitatepass::whatIsMovedOrRunOverIsNotSavedHere() {
       pass.Move(at("dir"), at("dir2"), false);
       QVERIFY(refusedCopy("mine.gpg") && refusedCopy("mine2.gpg"));
       QVERIFY(refusedCopy("dir/new.gpg"));
+      pass.Move(at("goes.gpg"), at("goal/goes.gpg"), false);
+      QVERIFY(refusedRemoval("goal") && refusedRemoval("dir"));
       // The commit starts once what git mv said has been taken in.
       QTRY_VERIFY_WITH_TIMEOUT(
           QFile::exists(tools.filePath(QStringLiteral("began"))), 15000);
@@ -6335,9 +6349,12 @@ void tst_imitatepass::whatIsMovedOrRunOverIsNotSavedHere() {
       QCOMPARE(done.count(), 0);
       QVERIFY(refusedCopy("mine.gpg") && refusedCopy("mine2.gpg"));
       QVERIFY(hold.remove());
-      QTRY_COMPARE_WITH_TIMEOUT(done.count(), 2, 15000);
+      QTRY_COMPARE_WITH_TIMEOUT(done.count(), 3, 15000);
     }
     QVERIFY(known("mine2.gpg") && known("dir2/in.gpg"));
+    QVERIFY(known("goal/there.gpg") && known("goal/goes.gpg"));
+    QVERIFY(remove("goal", true));
+    QVERIFY(!known("goal/there.gpg") && !known("goal/goes.gpg"));
     // Once it has settled the name is free.
     criticalSpy.clear();
     pass.Copy(at("both/other.gpg"), at("mine.gpg"), false);
