@@ -150,13 +150,20 @@ auto entriesOf(const QString &path, int limit) -> QStringList {
 }
 
 /**
- * @brief Why the lists below a folder were not noted: there are more than
- *        kMaxLists.
- * @param folder The folder.
- * @return The reason, for the log.
+ * @brief Why a walk of collectEntries() may have left lists out: it stops
+ *        at kMaxSeeded entries, and keeps no more than kMaxLists lists.
+ * @param folder The folder walked.
+ * @param entries What it found.
+ * @param lists The lists it found.
+ * @return The reason, for the log; empty when the walk was complete.
  */
-auto tooManyLists(const QString &folder) -> QString {
-  return QStringLiteral("more than %1 recipient lists below %2")
+auto cutShort(const QString &folder, const QStringList &entries,
+              const QStringList &lists) -> QString {
+  if (entries.size() < kMaxSeeded && lists.size() <= kMaxLists) {
+    return {};
+  }
+  return QStringLiteral("more than %1 entries or %2 recipient lists below %3")
+      .arg(kMaxSeeded)
       .arg(kMaxLists)
       .arg(folder);
 }
@@ -234,9 +241,9 @@ auto EntryRecord::listsBelow(const QString &folder, QString *error)
   }
   QStringList entries;
   collectEntries(folder, kMaxSeeded, entries, &lists);
-  if (lists.size() > kMaxLists) {
+  if (const QString why = cutShort(folder, entries, lists); !why.isEmpty()) {
     if (error != nullptr) {
-      *error = tooManyLists(folder);
+      *error = why;
     }
     return std::nullopt;
   }
@@ -277,8 +284,8 @@ void EntryRecord::seedStore(const QString &storeRoot) {
     // the entry, still known, saved for a parent's readers. Not noted is
     // not seeded: the store stays unmarked and none of its entries is
     // known.
-    QString why = tooManyLists(root);
-    if (lists.size() > kMaxLists || !GpgIdGeneration::noteSeen(lists, &why)) {
+    QString why = cutShort(root, entries, lists);
+    if (!why.isEmpty() || !GpgIdGeneration::noteSeen(lists, &why)) {
       qCWarning(lcQtPass) << "Recipient lists not noted, store not seeded:"
                           << why;
       return false;

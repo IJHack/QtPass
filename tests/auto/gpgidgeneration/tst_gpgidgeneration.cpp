@@ -190,13 +190,22 @@ void tst_gpgidgeneration::entryRecordDoesNotRetryAFailedSeed() {
 }
 
 namespace {
-/// Write @p bytes to @p path, replacing what is there.
+/**
+ * @brief Write a file, replacing what is there.
+ * @param path The file.
+ * @param bytes What it is to hold.
+ * @return Whether all of it was written.
+ */
 auto writeFile(const QString &path, const QByteArray &bytes) -> bool {
   QFile f(path);
   return f.open(QIODevice::WriteOnly | QIODevice::Truncate) &&
          f.write(bytes) == bytes.size();
 }
-/// The bytes of @p path; none when it cannot be read.
+/**
+ * @brief Read a file.
+ * @param path The file.
+ * @return Its bytes; none when it cannot be read.
+ */
 auto readFile(const QString &path) -> QByteArray {
   QFile f(path);
   return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();

@@ -59,8 +59,8 @@ public:
    *        out.
    * @param folder A folder; anything else has none.
    * @param error Receives why there is no answer.
-   * @return Their paths, or nothing when there are more than any store
-   *         holds: none of them is to be taken as noted then.
+   * @return Their paths, or nothing when the folder holds more lists or
+   *         entries than any store does, so that some may be left out.
    */
   static auto listsBelow(const QString &folder, QString *error = nullptr)
       -> std::optional<QStringList>;

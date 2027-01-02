@@ -432,8 +432,13 @@ struct Transaction {
     return known(key) || remember(key, 0, QString(), error);
   }
 
-  /// Note every one of @p keys not on the record yet at generation 0, in
-  /// one write; none new is nothing to write.
+  /**
+   * @brief Note every one of @p keys not on the record yet at generation 0,
+   *        in one write; none new is nothing to write.
+   * @param keys The lists' keys.
+   * @param error Receives why the record could not be written.
+   * @return false when it was not written: nothing is noted then.
+   */
   auto noteAll(const QStringList &keys, QString *error) -> bool {
     Entries updated = record().lists;
     for (const QString &key : keys) {
