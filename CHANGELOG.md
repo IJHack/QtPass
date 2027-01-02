@@ -178,6 +178,15 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- **A drop at the edge of a folder's row is refused.** In the store tree,
+  an entry let go on the upper or lower edge of a folder's row (about a
+  third of its height) went to the folder one level up, not into the folder
+  under the pointer. It was re-encrypted for that folder's readers, and
+  pushed with automatic push on, without a question. A drop on the line
+  between a folder's row and the row next to it now does nothing: let go on
+  the folder's name to move an entry into it. The upper edge of the first
+  row below a folder, also below an open folder's contents, is such a line
+  too. A drop between two entries of one folder still goes to that folder.
 - **The question about new readers shows a name as it is written.** Before
   a save that would give an entry new readers, QtPass asks, and the question
   starts with the entry's path. The box read its text as rich text when it
@@ -188,9 +197,9 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
   already were: the name shows as written, and the readers are in the box.
   A long path is shortened in the middle. A question of more than 4,000
   characters (some dozens of readers) shows its start and its end with "…"
-  between, and all of it under "Show Details...": read that before you
-  save. The label of "New folder", which names the folder the new one goes
-  into, is plain text too.
+  between, and all of it (up to 256 KB) under "Show Details...": read that
+  before you save. The label of "New folder", which names the folder the
+  new one goes into, is plain text too.
 - **The first-run wizard keeps a key unticked.** On "Your key", a key the
   user had unticked was ticked again when the key dialog closed (a key made,
   or the dialog cancelled) and after Back and Next, and Finish wrote it to

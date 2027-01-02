@@ -280,6 +280,17 @@ auto StoreModel::canDropMimeData(const QMimeData *data, Qt::DropAction action,
     return false;
   }
 
+  // A drop between two rows (row >= 0) names the folder that holds them as
+  // parent. At the upper or lower edge of a folder's row that is the folder
+  // one level up, while the pointer is on the folder itself, and below an
+  // open folder the line is drawn above its first entry. The entry then
+  // landed outside the folder meant, and was re-encrypted for other
+  // readers. So only between entries: there the folder that holds them is
+  // the one reading.
+  if (row >= 0 && (isFolderRow(row - 1, parent) || isFolderRow(row, parent))) {
+    return false;
+  }
+
   using IK = StoreDragItem::ItemKind;
   // you can drop a folder on a folder
   if (fs->fileInfo(mapToSource(useIndex)).isDir() &&
@@ -296,6 +307,13 @@ auto StoreModel::canDropMimeData(const QMimeData *data, Qt::DropAction action,
   }
 
   return false;
+}
+
+auto StoreModel::isFolderRow(int row, const QModelIndex &parent) const -> bool {
+  if (fs == nullptr || row < 0 || row >= rowCount(parent)) {
+    return false;
+  }
+  return fs->fileInfo(mapToSource(index(row, 0, parent))).isDir();
 }
 
 auto StoreModel::dropMimeData(const QMimeData *data, Qt::DropAction action,
