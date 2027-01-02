@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 00:01:13</td>
+            <td class="headerValue">2027-01-02 00:34:05</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
@@ -157,7 +157,7 @@
 <span id="L75"><span class="lineNum">      75</span>                 :             :  * not the link.</span>
 <span id="L76"><span class="lineNum">      76</span>                 :             :  */</span>
 <span id="L77"><span class="lineNum">      77</span>                 :             : class Pass : public QObject {</span>
-<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaGNC">         683 :   Q_OBJECT</span></span>
+<span id="L78"><span class="lineNum">      78</span>                 :<span class="tlaGNC">         686 :   Q_OBJECT</span></span>
 <span id="L79"><span class="lineNum">      79</span>                 :             : </span>
 <span id="L80"><span class="lineNum">      80</span>                 :             :   /** @brief Unused; kept from the time Pass tracked the running wrapper. */</span>
 <span id="L81"><span class="lineNum">      81</span>                 :             :   bool wrapperRunning{false};</span>
@@ -204,8 +204,8 @@
 <span id="L122"><span class="lineNum">     122</span>                 :             :    * their own process.</span>
 <span id="L123"><span class="lineNum">     123</span>                 :             :    * @return A copy of the environment.</span>
 <span id="L124"><span class="lineNum">     124</span>                 :             :    */</span>
-<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">        1371 :   [[nodiscard]] auto storeEnvironment() const -&gt; QProcessEnvironment {</span></span>
-<span id="L126"><span class="lineNum">     126</span>                 :<span class="tlaGNC">        1371 :     return withCurrentGitPin(env);</span></span>
+<span id="L125"><span class="lineNum">     125</span>                 :<span class="tlaGNC">        1374 :   [[nodiscard]] auto storeEnvironment() const -&gt; QProcessEnvironment {</span></span>
+<span id="L126"><span class="lineNum">     126</span>                 :<span class="tlaGNC">        1374 :     return withCurrentGitPin(env);</span></span>
 <span id="L127"><span class="lineNum">     127</span>                 :             :   }</span>
 <span id="L128"><span class="lineNum">     128</span>                 :             : </span>
 <span id="L129"><span class="lineNum">     129</span>                 :             :   /**</span>

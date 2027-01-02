@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 00:01:13</td>
+            <td class="headerValue">2027-01-02 00:34:05</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -265,12 +265,12 @@
 <span id="L176"><span class="lineNum">     176</span>                 :             :                                });</span>
 <span id="L177"><span class="lineNum">     177</span>                 :<span class="tlaGNC">          23 : }</span></span>
 <span id="L178"><span class="lineNum">     178</span>                 :             : </span>
-<span id="L179"><span class="lineNum">     179</span>                 :<span class="tlaGNC">         387 : void EntryRecord::remember(const QStringList &amp;paths) {</span></span>
-<span id="L180"><span class="lineNum">     180</span>                 :<span class="tlaGNC">         387 :   QStringList entries;</span></span>
-<span id="L181"><span class="lineNum">     181</span>         [<span class="tlaGBC" title="Branch 0 was taken 302 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 387 times"> + </span>]:<span class="tlaGNC">         689 :   for (const QString &amp;path : paths) {</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 :<span class="tlaGNC">         388 : void EntryRecord::remember(const QStringList &amp;paths) {</span></span>
+<span id="L180"><span class="lineNum">     180</span>                 :<span class="tlaGNC">         388 :   QStringList entries;</span></span>
+<span id="L181"><span class="lineNum">     181</span>         [<span class="tlaGBC" title="Branch 0 was taken 302 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 388 times"> + </span>]:<span class="tlaGNC">         690 :   for (const QString &amp;path : paths) {</span></span>
 <span id="L182"><span class="lineNum">     182</span>                 :<span class="tlaGNC">         604 :     entries &lt;&lt; entriesOf(path, kMaxSeeded);</span></span>
 <span id="L183"><span class="lineNum">     183</span>                 :             :   }</span>
-<span id="L184"><span class="lineNum">     184</span>         [<span class="tlaGBC" title="Branch 0 was taken 108 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 279 times"> + </span>]:<span class="tlaGNC">         387 :   if (entries.isEmpty()) {</span></span>
+<span id="L184"><span class="lineNum">     184</span>         [<span class="tlaGBC" title="Branch 0 was taken 109 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 279 times"> + </span>]:<span class="tlaGNC">         388 :   if (entries.isEmpty()) {</span></span>
 <span id="L185"><span class="lineNum">     185</span>                 :             :     return;</span>
 <span id="L186"><span class="lineNum">     186</span>                 :             :   }</span>
 <span id="L187"><span class="lineNum">     187</span>                 :<span class="tlaGNC">         279 :   update([&amp;entries](Record &amp;record) {</span></span>
