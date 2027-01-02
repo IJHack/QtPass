@@ -791,6 +791,7 @@ private Q_SLOTS:
   void moveWithForceReplacesTheDestinationWithoutGit();
   void removeWithoutGitReportsWhatItCannotRemove();
   void moveWithoutGitReportsAFailedMove();
+  void moveOntoANameAFolderHasIsRefused();
   void aFailedForcedMoveWithoutGitKeepsTheDestination();
   void moveWithGitUsesGitMvAndCommits();
   void copyFailsWhenTheDestinationFolderDoesNotExist();
@@ -7872,6 +7873,108 @@ void tst_imitatepass::removeWithoutGitReportsWhatItCannotRemove() {
   QCOMPARE(criticalSpy.count(), 2);
   QCOMPARE(criticalSpy.at(1).at(0).toString(), QStringLiteral("Delete failed"));
 #endif
+}
+
+/**
+ * @brief A move whose resulting name is a folder already is refused with a
+ *        message that says so, and nothing moves: an entry dropped on a
+ *        folder that holds a folder named like the entry's file, the same
+ *        as a rename, and a folder moved into a folder that holds one of
+ *        its name. A forced move with a folder at either end is refused
+ *        too. Without Git these moves failed before as well, on Linux at
+ *        least, with "Could not move": this pins the message and that
+ *        nothing moves. What a folder handed an existing folder does, it
+ *        still does: it goes into it.
+ */
+void tst_imitatepass::moveOntoANameAFolderHasIsRefused() {
+  QTemporaryDir storeDir;
+  QVERIFY(storeDir.isValid());
+  QVERIFY(populateStore(storeDir.path(), 2));
+  const QDir root(storeDir.path());
+  QVERIFY(root.mkpath(QStringLiteral("team/entry0.gpg")));
+  QVERIFY(root.mkpath(QStringLiteral("team/private")));
+  QVERIFY(root.mkpath(QStringLiteral("private")));
+  const QString planted =
+      root.filePath(QStringLiteral("team/entry0.gpg/x.gpg"));
+  const QString kept = root.filePath(QStringLiteral("private/y.gpg"));
+  for (const QString &file : {planted, kept}) {
+    QFile f(file);
+    QVERIFY(f.open(QIODevice::WriteOnly));
+    f.write("someone else's");
+  }
+  const QString entry = root.filePath(QStringLiteral("entry0.gpg"));
+  ImitatePass pass;
+  pass.init(settingsFor(storeDir.path(), unstartableGpg()));
+  QSignalSpy criticalSpy(&pass, &Pass::critical);
+  QSignalSpy started(&pass, &ImitatePass::startReencryptPath);
+  const auto refused = [&](const char *what) {
+    if (criticalSpy.count() != 1 ||
+        criticalSpy.first().at(0).toString() != QStringLiteral("Move failed") ||
+        !criticalSpy.first().at(1).toString().contains(
+            QStringLiteral("already exists"))) {
+      qWarning("%s: %d message(s)%s", what, int(criticalSpy.count()),
+               criticalSpy.isEmpty()
+                   ? ""
+                   : qPrintable(QStringLiteral(": ") +
+                                criticalSpy.first().at(1).toString()));
+      return false;
+    }
+    criticalSpy.clear();
+    return true;
+  };
+
+  // Dropped on the folder, renamed to that name, and forced.
+  pass.Move(entry, root.filePath(QStringLiteral("team")), false);
+  QVERIFY(refused("entry dropped on the folder"));
+  pass.Move(entry, root.filePath(QStringLiteral("team/entry0")), false);
+  QVERIFY(refused("entry renamed to the name"));
+  // Forced: the yes was to an entry replacing an entry.
+  const auto forcedRefused = [&](const char *what) {
+    const bool ok = criticalSpy.count() == 1 &&
+                    criticalSpy.first().at(1).toString().contains(
+                        QStringLiteral("Only an entry can replace an entry"));
+    if (!ok) {
+      qWarning("%s: %d message(s)", what, int(criticalSpy.count()));
+    }
+    criticalSpy.clear();
+    return ok;
+  };
+  pass.Move(entry, root.filePath(QStringLiteral("team/entry0")), true);
+  QVERIFY(refused("forced, a name not taken as such"));
+  pass.Move(entry, root.filePath(QStringLiteral("team")), true);
+  QVERIFY(forcedRefused("forced onto a folder"));
+  pass.Move(root.filePath(QStringLiteral("private")),
+            root.filePath(QStringLiteral("elsewhere")), true);
+  QVERIFY(forcedRefused("a folder, forced"));
+  pass.Copy(entry, root.filePath(QStringLiteral("team")), true);
+  QVERIFY(forcedRefused("a copy forced onto a folder"));
+  QVERIFY(!QFileInfo::exists(
+      root.filePath(QStringLiteral("team/entry0.gpg/entry0.gpg"))));
+  QVERIFY(QFileInfo(root.filePath(QStringLiteral("private"))).isDir());
+  QVERIFY2(QFileInfo(entry).isFile(), "the entry is where it was");
+  QCOMPARE(QDir(root.filePath(QStringLiteral("team/entry0.gpg")))
+               .entryList(QDir::AllEntries | QDir::NoDotAndDotDot),
+           QStringList{QStringLiteral("x.gpg")});
+  QCOMPARE(contentsOf(planted), QByteArrayLiteral("someone else's"));
+
+  // A folder handed a folder that holds one of its name. (A drop hands
+  // over team/private, which goes into that folder: see below.)
+  pass.Move(root.filePath(QStringLiteral("private")),
+            root.filePath(QStringLiteral("team")), false);
+  QVERIFY(refused("folder into a folder that holds its name"));
+  QVERIFY(root.mkpath(QStringLiteral("other")));
+  pass.Move(root.filePath(QStringLiteral("other")),
+            root.filePath(QStringLiteral("team/private")), false);
+  // That one resolves to team/private/other: a new name, it moves.
+  QVERIFY2(criticalSpy.isEmpty(), "into a folder is still a move");
+  QVERIFY(
+      QFileInfo(root.filePath(QStringLiteral("team/private/other"))).isDir());
+  QCOMPARE(contentsOf(kept), QByteArrayLiteral("someone else's"));
+  QVERIFY2(QDir(root.filePath(QStringLiteral("team/private")))
+               .entryList(QDir::Files)
+               .isEmpty(),
+           "nothing of the folder that stayed is in the one of its name");
+  QCOMPARE(started.count(), 0);
 }
 
 /**

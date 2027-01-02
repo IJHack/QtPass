@@ -125,7 +125,7 @@ private:
    * Both endpoints must resolve inside the store after symlink resolution
    * (the payload could be crafted). A directory is dropped into the target
    * folder; a file onto a folder goes into it, a file onto a file asks the
-   * user before overwriting.
+   * user before overwriting. A No there calls no backend at all.
    * @param info The decoded drag payload.
    * @param action Qt::MoveAction or Qt::CopyAction.
    * @param parent Proxy index of the drop target.

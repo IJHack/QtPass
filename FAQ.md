@@ -125,6 +125,23 @@ A rule does not untrack a file Git already tracks: remove such a file from Git w
 
 QtPass does not skip these files on its own: `pass` would commit them, and a `.DS_Store` names the files in its folder.
 
+### A move or rename says "Move failed": a folder of that name already exists
+
+With the native backend, QtPass does not move or rename an entry to a name that a folder already has. For an entry that is the name of its file: moving `wifi` into `team` is refused when `team` holds a folder called `wifi.gpg`.
+
+Git would put the entry inside that folder and call the move done. QtPass would then re-encrypt everything in that folder for the recipients of `team`, also entries that someone else put there.
+
+- Rename or remove one of the two, then move again. A folder called `something.gpg` is unusual: look at what it holds and who made it (`git log -- team/wifi.gpg`) before you trust it.
+- A folder dropped on a folder, or renamed to the name of an existing folder, still goes into that folder. Only a folder of its own name already in there is refused.
+- "Only an entry can replace an entry" follows a Yes to "Force overwrite?" when what you dropped on is no longer an entry but a folder. Nothing was changed; look at that folder first.
+
+### A move says "Moved, but not where you meant"
+
+A folder appeared at the destination's name between your move and the moment Git ran it, so Git put what you moved inside that folder. QtPass re-encrypted nothing there.
+
+- Look at what the folder holds and who made it before you move anything back.
+- QtPass does not push automatically again until a re-encryption of that folder or one above it has finished without a failure (**Users**, then OK), or until you start QtPass again. Moving things back does not end it. A push by hand still goes: check the folder first.
+
 ### gpg reports a missing `/tmp/tst_integration-…/pubring.kbx`
 
 QtPass is pointing gpg at a `GNUPGHOME` that no longer exists. The 1.7.0

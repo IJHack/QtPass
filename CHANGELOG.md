@@ -178,6 +178,30 @@ umbrella [#908](https://github.com/IJHack/QtPass/issues/908)).
 
 ### Security
 
+- **An entry moved to a name that a folder already has is refused.** With
+  Git and the native backend, moving or renaming an entry to where a folder
+  of the same name was (for `wifi` into `team/`, a folder `team/wifi.gpg/`)
+  put the entry inside that folder: `git mv` does that and reports success.
+  QtPass then took the whole folder for what was moved and re-encrypted
+  everything in it for the recipients of the destination, without a
+  question. Someone who can push to the store and is on the destination's
+  list could put copies of entries they cannot read in such a folder and
+  wait for the move. QtPass now shows "Move failed" and moves nothing when
+  the name the entry would get is a folder. If a folder takes the name while
+  the move waits for its turn, or a moved folder lands inside one that took
+  its name, QtPass says so, re-encrypts nothing there, does not count what
+  is there as saved from this device, and stops pushing automatically until
+  a re-encryption of that folder finishes or QtPass is started again; a push
+  by hand still goes. Not changed here: a folder dropped on, or renamed to
+  the name of, an existing folder still goes into that folder.
+- **"Force overwrite?" is about one entry.** An entry dropped on another
+  entry asks before it replaces that one. After a No, the drop was still
+  handed to the backend as "not forced", which looked at the store again:
+  if the entry dropped on had become a folder meanwhile, the dragged entry
+  was moved or copied into it, and with the `pass` backend `pass mv` ran.
+  A No now ends the drop. After a Yes, the native backend refuses when a
+  folder is at either end, so the entry no longer goes into a folder that
+  took the place of the entry asked about.
 - **A drop at the edge of a folder's row is refused.** In the store tree,
   an entry let go on the upper or lower edge of a folder's row (about a
   third of its height) went to the folder one level up, not into the folder
