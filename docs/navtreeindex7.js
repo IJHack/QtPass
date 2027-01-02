@@ -114,10 +114,11 @@ var NAVTREEINDEX7 =
 "namespace_enums.html#ad33195b2ca21f0ffd9b33b76bf09a03e":[2,0,0,3],
 "namespace_plain_message_box.html":[1,5,0],
 "namespace_plain_message_box.html#a18ae60a1d409f292e2f90c7fab41ecbc":[2,0,1,3],
-"namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071":[2,0,1,5],
+"namespace_plain_message_box.html#a6431984250ef3f17e898059b7e622eca":[2,0,1,5],
 "namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d":[2,0,1,2],
-"namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849":[2,0,1,6],
+"namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849":[2,0,1,7],
 "namespace_plain_message_box.html#ab1743eaecaf7e80fa4d279467f8b8cfa":[2,0,1,1],
+"namespace_plain_message_box.html#acd2437ce26e3ed68869f35fd565ec8a7":[2,0,1,6],
 "namespace_plain_message_box.html#ad9cdaa3568a2dfda8cace7213134741c":[2,0,1,0],
 "namespace_plain_message_box.html#ae9796117699b84c7f457dcfa9cdc4335":[2,0,1,4],
 "namespace_signal_color.html":[1,5,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX7 =
 "settingsserializer_8h_source.html":[4,0,1,90],
 "signalcolor_8h.html":[4,0,1,91],
 "signalcolor_8h_source.html":[4,0,1,91],
-"simpletransaction_8cpp.html":[4,0,1,92],
-"simpletransaction_8cpp.html#ac8b64f00258db4fec59578fddbe8ea69":[4,0,1,92,0]
+"simpletransaction_8cpp.html":[4,0,1,92]
 };

@@ -1,15 +1,19 @@
 <map id="src/plainmessagebox.cpp" name="src/plainmessagebox.cpp">
-<area shape="rect" id="Node000001" title="Implements the PlainMessageBox helpers; the text format is set before the text so it is never laid ou..." alt="" coords="488,5,674,33"/>
+<area shape="rect" id="Node000001" title="Implements the PlainMessageBox helpers; the text format is set before the text so it is never laid ou..." alt="" coords="632,5,818,33"/>
 <area shape="rect" id="Node000002" href="$plainmessagebox_8h.html" title="QMessageBox helpers that force Qt::PlainText so store&#45;controlled names can never be read as rich&#45;text..." alt="" coords="112,81,261,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="508,36,273,80,272,75,512,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="630,36,276,84,275,79,633,31"/>
 <area shape="rect" id="Node000005" href="$util_8h.html" title="Util: static helpers for the process environment, binary discovery, store paths, URL safety and the l..." alt="" coords="450,81,504,109"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="565,32,509,74,506,70,560,35"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="677,35,520,83,518,78,682,33"/>
 <area shape="rect" id="Node000019" title=" " alt="" coords="529,81,633,109"/>
-<area shape="poly" id="edge22_Node000001_Node000019" title=" " alt="" coords="583,31,583,67,579,64,580,36"/>
+<area shape="poly" id="edge22_Node000001_Node000019" title=" " alt="" coords="702,32,621,76,619,71,697,35"/>
 <area shape="rect" id="Node000020" title=" " alt="" coords="658,81,792,109"/>
-<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="607,31,689,74,683,74,607,36"/>
+<area shape="poly" id="edge23_Node000001_Node000020" title=" " alt="" coords="727,31,727,67,723,64,724,36"/>
 <area shape="rect" id="Node000021" title=" " alt="" coords="816,81,866,109"/>
-<area shape="poly" id="edge24_Node000001_Node000021" title=" " alt="" coords="633,31,804,80,799,81,633,36"/>
+<area shape="poly" id="edge24_Node000001_Node000021" title=" " alt="" coords="746,31,810,73,805,72,745,36"/>
+<area shape="rect" id="Node000022" title=" " alt="" coords="891,81,997,109"/>
+<area shape="poly" id="edge25_Node000001_Node000022" title=" " alt="" coords="764,31,893,75,888,76,764,36"/>
+<area shape="rect" id="Node000023" title=" " alt="" coords="1021,81,1088,109"/>
+<area shape="poly" id="edge26_Node000001_Node000023" title=" " alt="" coords="792,31,1009,80,1004,81,792,36"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,157,120,184"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="163,111,99,151,96,146,166,107"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="143,157,230,184"/>

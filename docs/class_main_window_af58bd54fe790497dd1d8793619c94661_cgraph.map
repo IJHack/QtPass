@@ -18,7 +18,7 @@
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="474,46,513,47,508,49,475,51"/>
 <area shape="rect" id="Node000004" href="$namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d" title="Ask a yes/no question in plain text." alt="" coords="806,11,995,38"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="737,33,793,31,788,33,739,38"/>
-<area shape="rect" id="Node000005" href="$namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071" title="Show a modal message box with plain text and wait for it." alt="" coords="1080,11,1258,38"/>
+<area shape="rect" id="Node000005" href="$namespace_plain_message_box.html#acd2437ce26e3ed68869f35fd565ec8a7" title="Show a modal message box with plain text and wait for it." alt="" coords="1080,11,1258,38"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="995,22,1067,24,1062,25,996,27"/>
 <area shape="rect" id="Node000006" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="1357,5,1484,33"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1259,20,1344,20,1339,21,1259,25"/>

@@ -1,0 +1,5 @@
+<map id="PlainMessageBox::getText" name="PlainMessageBox::getText">
+<area shape="rect" id="Node000001" title="Ask for one line of text under a label shown as plain text." alt="" coords="5,5,198,33"/>
+<area shape="rect" id="Node000002" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="246,5,373,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,17,232,19,227,19,198,22"/>
+</map>

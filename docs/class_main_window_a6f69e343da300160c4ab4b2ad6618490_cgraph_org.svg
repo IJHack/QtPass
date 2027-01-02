@@ -75,7 +75,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071" target="_top" xlink:title="Show a modal message box with plain text and wait for it.">
+<g id="a_Node000003"><a xlink:href="namespace_plain_message_box.html#acd2437ce26e3ed68869f35fd565ec8a7" target="_top" xlink:title="Show a modal message box with plain text and wait for it.">
 <polygon fill="white" stroke="#666666" points="502.5,-202.12 368.75,-202.12 368.75,-181.38 502.5,-181.38 502.5,-202.12"/>
 <text xml:space="preserve" text-anchor="middle" x="435.62" y="-188.62" font-family="Helvetica,sans-Serif" font-size="10.00">PlainMessageBox::show</text>
 </a>

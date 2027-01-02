@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 01:13:50</td>
+            <td class="headerValue">2027-01-02 02:07:08</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryLo">50.0&nbsp;%</td>
@@ -330,7 +330,7 @@
 <span id="L248"><span class="lineNum">     248</span>                 :             :    * @brief What saving over an existing entry would change about who reads</span>
 <span id="L249"><span class="lineNum">     249</span>                 :             :    *        it (readersAnEditWouldAdd()).</span>
 <span id="L250"><span class="lineNum">     250</span>                 :             :    */</span>
-<span id="L251"><span class="lineNum">     251</span>                 :<span class="tlaGNC">           6 :   struct EditReaders {</span></span>
+<span id="L251"><span class="lineNum">     251</span>                 :<span class="tlaGNC">           8 :   struct EditReaders {</span></span>
 <span id="L252"><span class="lineNum">     252</span>                 :             :     /** @brief Who would read the entry after the save and the question is</span>
 <span id="L253"><span class="lineNum">     253</span>                 :             :      *         about, as &quot;name (key ID)&quot;; empty for no question. */</span>
 <span id="L254"><span class="lineNum">     254</span>                 :             :     QStringList names;</span>
@@ -343,8 +343,8 @@
 <span id="L261"><span class="lineNum">     261</span>                 :             :      * @param other The other answer.</span>
 <span id="L262"><span class="lineNum">     262</span>                 :             :      * @return Whether names and notSavedHere match.</span>
 <span id="L263"><span class="lineNum">     263</span>                 :             :      */</span>
-<span id="L264"><span class="lineNum">     264</span>                 :<span class="tlaGNC">           5 :     auto operator==(const EditReaders &amp;other) const -&gt; bool {</span></span>
-<span id="L265"><span class="lineNum">     265</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">           5 :       return names == other.names &amp;&amp; notSavedHere == other.notSavedHere;</span></span>
+<span id="L264"><span class="lineNum">     264</span>                 :<span class="tlaGNC">           7 :     auto operator==(const EditReaders &amp;other) const -&gt; bool {</span></span>
+<span id="L265"><span class="lineNum">     265</span>   [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 6 times"> + </span><span class="tlaUNC" title="Branch 2 was not taken"> - </span><span class="tlaGBC" title="Branch 3 was taken 1 time"> + </span>]:<span class="tlaGNC">           7 :       return names == other.names &amp;&amp; notSavedHere == other.notSavedHere;</span></span>
 <span id="L266"><span class="lineNum">     266</span>                 :             :     }</span>
 <span id="L267"><span class="lineNum">     267</span>                 :             :   };</span>
 <span id="L268"><span class="lineNum">     268</span>                 :             :   /**</span>

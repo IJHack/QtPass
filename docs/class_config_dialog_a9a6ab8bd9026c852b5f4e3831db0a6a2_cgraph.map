@@ -12,7 +12,7 @@
 <area shape="poly" id="edge99_Node000001_Node000076" title=" " alt="" coords="173,839,214,845,209,847,175,844"/>
 <area shape="rect" id="Node000077" href="$class_users_dialog.html#ab30de74144c09f81f4d3324207e911cd" title="Choose whether OK runs Pass::Init on the folder." alt="" coords="222,896,433,924"/>
 <area shape="poly" id="edge100_Node000001_Node000077" title=" " alt="" coords="145,853,223,881,252,891,247,893,221,886,146,859"/>
-<area shape="rect" id="Node000078" href="$namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071" title="Show a modal message box with plain text and wait for it." alt="" coords="512,998,690,1026"/>
+<area shape="rect" id="Node000078" href="$namespace_plain_message_box.html#acd2437ce26e3ed68869f35fd565ec8a7" title="Show a modal message box with plain text and wait for it." alt="" coords="512,998,690,1026"/>
 <area shape="poly" id="edge101_Node000001_Node000078" title=" " alt="" coords="113,853,162,895,191,916,223,933,272,950,342,966,499,996,494,997,341,971,271,955,221,938,189,920,159,899,113,858"/>
 <area shape="rect" id="Node000079" href="$namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849" title="Show a warning in plain text." alt="" coords="229,998,426,1026"/>
 <area shape="poly" id="edge103_Node000001_Node000079" title=" " alt="" coords="105,853,154,916,187,949,223,977,248,991,243,992,220,982,183,953,150,919,105,859"/>

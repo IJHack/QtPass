@@ -48,7 +48,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2027-01-02 01:13:50</td>
+            <td class="headerValue">2027-01-02 02:07:08</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -3338,13 +3338,13 @@
 <span id="L3144"><span class="lineNum">    3144</span>                 :             : </span>
 <span id="L3145"><span class="lineNum">    3145</span>                 :             : // Only PASS_* processes reach Pass::finished, so to the interface this looks</span>
 <span id="L3146"><span class="lineNum">    3146</span>                 :             : // the same as RealPass.</span>
-<span id="L3147"><span class="lineNum">    3147</span>                 :<span class="tlaGNC">         361 : void ImitatePass::finished(int id, int exitCode, const QString &amp;out,</span></span>
+<span id="L3147"><span class="lineNum">    3147</span>                 :<span class="tlaGNC">         363 : void ImitatePass::finished(int id, int exitCode, const QString &amp;out,</span></span>
 <span id="L3148"><span class="lineNum">    3148</span>                 :             :                            const QString &amp;err) {</span>
-<span id="L3149"><span class="lineNum">    3149</span>                 :<span class="tlaGNC">         361 :   qCDebug(lcQtPass) &lt;&lt; &quot;Imitate Pass&quot;;</span></span>
+<span id="L3149"><span class="lineNum">    3149</span>                 :<span class="tlaGNC">         363 :   qCDebug(lcQtPass) &lt;&lt; &quot;Imitate Pass&quot;;</span></span>
 <span id="L3150"><span class="lineNum">    3150</span>                 :             :   QString error = err;</span>
 <span id="L3151"><span class="lineNum">    3151</span>                 :             :   // A move's git mv runs first in its transaction, so in order: the first</span>
 <span id="L3152"><span class="lineNum">    3152</span>                 :             :   // pending move without an answer is this one's.</span>
-<span id="L3153"><span class="lineNum">    3153</span>         [<span class="tlaGBC" title="Branch 0 was taken 26 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 335 times"> + </span>]:<span class="tlaGNC">         361 :   if (id == GIT_MOVE) {</span></span>
+<span id="L3153"><span class="lineNum">    3153</span>         [<span class="tlaGBC" title="Branch 0 was taken 26 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 337 times"> + </span>]:<span class="tlaGNC">         363 :   if (id == GIT_MOVE) {</span></span>
 <span id="L3154"><span class="lineNum">    3154</span>      [<span class="tlaGBC" title="Branch 0 was taken 26 times"> + </span><span class="tlaGBC" title="Branch &quot;2&quot; was taken 26 times"> + </span><span class="tlaUNC" title="Branch &quot;3&quot; was not taken"> - </span>]:<span class="tlaGNC">          26 :     for (PendingMove &amp;move : m_pendingMoves) {</span></span>
 <span id="L3155"><span class="lineNum">    3155</span>         [<span class="tlaGBC" title="Branch 0 was taken 26 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          26 :       if (!move.landed) {</span></span>
 <span id="L3156"><span class="lineNum">    3156</span>                 :<span class="tlaGNC">          26 :         move.landed = exitCode == 0;</span></span>
@@ -3352,22 +3352,22 @@
 <span id="L3158"><span class="lineNum">    3158</span>                 :             :       }</span>
 <span id="L3159"><span class="lineNum">    3159</span>                 :             :     }</span>
 <span id="L3160"><span class="lineNum">    3160</span>                 :             :   }</span>
-<span id="L3161"><span class="lineNum">    3161</span>   [<span class="tlaGBC" title="Branch 0 was taken 137 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 224 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 137 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         361 :   if (id == PASS_INSERT &amp;&amp; !m_pendingInserts.isEmpty()) {</span></span>
+<span id="L3161"><span class="lineNum">    3161</span>   [<span class="tlaGBC" title="Branch 0 was taken 137 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 226 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 137 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         363 :   if (id == PASS_INSERT &amp;&amp; !m_pendingInserts.isEmpty()) {</span></span>
 <span id="L3162"><span class="lineNum">    3162</span>                 :             :     // Insert()'s gpg step: place the ciphertext before the queued git steps</span>
 <span id="L3163"><span class="lineNum">    3163</span>                 :             :     // run (the executor starts the next item only after this returns). On</span>
 <span id="L3164"><span class="lineNum">    3164</span>                 :             :     // failure it fails like a gpg error: git steps cancelled below.</span>
 <span id="L3165"><span class="lineNum">    3165</span>                 :             :     // No dialog here: it would spin the event loop and run git steps first.</span>
 <span id="L3166"><span class="lineNum">    3166</span>                 :<span class="tlaGNC">         137 :     exitCode = placePendingInsert(exitCode, &amp;error);</span></span>
 <span id="L3167"><span class="lineNum">    3167</span>                 :             :   }</span>
-<span id="L3168"><span class="lineNum">    3168</span>                 :<span class="tlaGNC">         361 :   PROCESS pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
-<span id="L3169"><span class="lineNum">    3169</span>                 :<span class="tlaGNC">         361 :   m_transactionOutput.append(out);</span></span>
+<span id="L3168"><span class="lineNum">    3168</span>                 :<span class="tlaGNC">         363 :   PROCESS pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
+<span id="L3169"><span class="lineNum">    3169</span>                 :<span class="tlaGNC">         363 :   m_transactionOutput.append(out);</span></span>
 <span id="L3170"><span class="lineNum">    3170</span>                 :             : </span>
-<span id="L3171"><span class="lineNum">    3171</span>         [<span class="tlaGBC" title="Branch 0 was taken 313 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 48 times"> + </span>]:<span class="tlaGNC">         361 :   if (exitCode == 0) {</span></span>
-<span id="L3172"><span class="lineNum">    3172</span>         [<span class="tlaGBC" title="Branch 0 was taken 246 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 67 times"> + </span>]:<span class="tlaGNC">         313 :     if (pid == INVALID) {</span></span>
+<span id="L3171"><span class="lineNum">    3171</span>         [<span class="tlaGBC" title="Branch 0 was taken 316 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 47 times"> + </span>]:<span class="tlaGNC">         363 :   if (exitCode == 0) {</span></span>
+<span id="L3172"><span class="lineNum">    3172</span>         [<span class="tlaGBC" title="Branch 0 was taken 249 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 67 times"> + </span>]:<span class="tlaGNC">         316 :     if (pid == INVALID) {</span></span>
 <span id="L3173"><span class="lineNum">    3173</span>                 :             :       return;</span>
 <span id="L3174"><span class="lineNum">    3174</span>                 :             :     }</span>
 <span id="L3175"><span class="lineNum">    3175</span>                 :             :   } else {</span>
-<span id="L3176"><span class="lineNum">    3176</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 48 times"> + </span>]:<span class="tlaGNC">          55 :     while (pid == INVALID) {</span></span>
+<span id="L3176"><span class="lineNum">    3176</span>         [<span class="tlaGBC" title="Branch 0 was taken 7 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 47 times"> + </span>]:<span class="tlaGNC">          54 :     while (pid == INVALID) {</span></span>
 <span id="L3177"><span class="lineNum">    3177</span>                 :<span class="tlaGNC">           7 :       id = exec.cancelNext();</span></span>
 <span id="L3178"><span class="lineNum">    3178</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :       if (id == -1) {</span></span>
 <span id="L3179"><span class="lineNum">    3179</span>                 :             :         //  this is probably irrecoverable and shall not happen</span>
@@ -3377,9 +3377,9 @@
 <span id="L3183"><span class="lineNum">    3183</span>                 :<span class="tlaGNC">           7 :       pid = m_transaction.transactionIsOver(static_cast&lt;PROCESS&gt;(id));</span></span>
 <span id="L3184"><span class="lineNum">    3184</span>                 :             :     }</span>
 <span id="L3185"><span class="lineNum">    3185</span>                 :             :   }</span>
-<span id="L3186"><span class="lineNum">    3186</span>                 :<span class="tlaGNC">         294 :   Pass::finished(pid, exitCode, m_transactionOutput, error);</span></span>
-<span id="L3187"><span class="lineNum">    3187</span>                 :<span class="tlaGNC">         294 :   m_transactionOutput.clear();</span></span>
-<span id="L3188"><span class="lineNum">    3188</span>   [<span class="tlaGBC" title="Branch 0 was taken 26 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 268 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 26 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         294 :   if (pid == PASS_MOVE &amp;&amp; !m_pendingMoves.isEmpty()) {</span></span>
+<span id="L3186"><span class="lineNum">    3186</span>                 :<span class="tlaGNC">         296 :   Pass::finished(pid, exitCode, m_transactionOutput, error);</span></span>
+<span id="L3187"><span class="lineNum">    3187</span>                 :<span class="tlaGNC">         296 :   m_transactionOutput.clear();</span></span>
+<span id="L3188"><span class="lineNum">    3188</span>   [<span class="tlaGBC" title="Branch 0 was taken 26 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 270 times"> + </span><span class="tlaGBC" title="Branch 2 was taken 26 times"> + </span><span class="tlaUNC" title="Branch 3 was not taken"> - </span>]:<span class="tlaGNC">         296 :   if (pid == PASS_MOVE &amp;&amp; !m_pendingMoves.isEmpty()) {</span></span>
 <span id="L3189"><span class="lineNum">    3189</span>                 :<span class="tlaGNC">          26 :     reencryptMoved(m_pendingMoves.dequeue());</span></span>
 <span id="L3190"><span class="lineNum">    3190</span>                 :<span class="tlaGNC">          26 :     startMovedReencrypts();</span></span>
 <span id="L3191"><span class="lineNum">    3191</span>                 :             :   }</span>

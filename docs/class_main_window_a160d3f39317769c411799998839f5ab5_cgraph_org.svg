@@ -6,7 +6,7 @@
 <!-- Title: MainWindow::askReencryptUnexpected Pages: 1 -->
 <svg width="1575pt" height="297pt"
  viewBox="0.00 0.00 1575.00 297.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="page0,1_graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 292.77)">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 292.77)">
 <title>MainWindow::askReencryptUnexpected</title>
 <!-- Node1 -->
 <g id="Node000001" class="node">
@@ -111,7 +111,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071" target="_top" xlink:title="Show a modal message box with plain text and wait for it.">
+<g id="a_Node000003"><a xlink:href="namespace_plain_message_box.html#acd2437ce26e3ed68869f35fd565ec8a7" target="_top" xlink:title="Show a modal message box with plain text and wait for it.">
 <polygon fill="white" stroke="#666666" points="559.12,-253.12 425.38,-253.12 425.38,-232.38 559.12,-232.38 559.12,-253.12"/>
 <text xml:space="preserve" text-anchor="middle" x="492.25" y="-239.62" font-family="Helvetica,sans-Serif" font-size="10.00">PlainMessageBox::show</text>
 </a>

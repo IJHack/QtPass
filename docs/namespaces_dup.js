@@ -7,7 +7,8 @@ var namespaces_dup =
       [ "askYes", "namespace_plain_message_box.html#a8318c464158a9aa6772cc33831c8842d", null ],
       [ "confirmPassRun", "namespace_plain_message_box.html#a18ae60a1d409f292e2f90c7fab41ecbc", null ],
       [ "critical", "namespace_plain_message_box.html#ae9796117699b84c7f457dcfa9cdc4335", null ],
-      [ "show", "namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071", null ],
+      [ "getText", "namespace_plain_message_box.html#a6431984250ef3f17e898059b7e622eca", null ],
+      [ "show", "namespace_plain_message_box.html#acd2437ce26e3ed68869f35fd565ec8a7", null ],
       [ "warning", "namespace_plain_message_box.html#aadbbbc27060fbd8854115dd8d7aa4849", null ]
     ] ],
     [ "SignalColor", "namespace_signal_color.html", [

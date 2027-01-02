@@ -1,0 +1,7 @@
+<map id="PlainMessageBox::getText" name="PlainMessageBox::getText">
+<area shape="rect" id="Node000001" title="Ask for one line of text under a label shown as plain text." alt="" coords="509,5,701,33"/>
+<area shape="rect" id="Node000002" href="$class_main_window.html#a43847693f774d77737aa23aa4a1ac272" title="Toolbar/context&#45;menu &quot;Add folder&quot;: ask for a name, create the folder under the current one (refusing ..." alt="" coords="285,5,461,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="491,19,462,22,462,17,496,19"/>
+<area shape="rect" id="Node000003" href="$class_main_window.html#a1ea53c7a8b5941564ac8e94ed18abe7a" title=" " alt="" coords="5,5,237,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="266,19,237,22,237,17,272,19"/>
+</map>

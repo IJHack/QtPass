@@ -63,7 +63,7 @@
 <area shape="poly" id="edge33_Node000027_Node000028" title=" " alt="" coords="446,404,481,409,476,410,447,409"/>
 <area shape="rect" id="Node000031" href="$class_util.html#a303cdce7f33f076823a0581defb52ca4" title="Whether the way from storeRoot down to path passes through a symbolic link or NTFS junction: path its..." alt="" coords="524,353,653,381"/>
 <area shape="poly" id="edge36_Node000027_Node000031" title=" " alt="" coords="446,383,511,377,506,378,447,388"/>
-<area shape="rect" id="Node000029" href="$namespace_plain_message_box.html#a36ac74290030890f3f598053cc220071" title="Show a modal message box with plain text and wait for it." alt="" coords="730,405,909,433"/>
+<area shape="rect" id="Node000029" href="$namespace_plain_message_box.html#acd2437ce26e3ed68869f35fd565ec8a7" title="Show a modal message box with plain text and wait for it." alt="" coords="730,405,909,433"/>
 <area shape="poly" id="edge34_Node000028_Node000029" title=" " alt="" coords="682,417,717,419,712,419,683,422"/>
 <area shape="rect" id="Node000030" href="$class_util.html#aa853f5f3e8e0837eb316a90720bf0b90" title="text with the characters that change how the text around them reads replaced by U+FFFD,..." alt="" coords="999,405,1126,433"/>
 <area shape="poly" id="edge35_Node000029_Node000030" title=" " alt="" coords="909,417,986,419,981,419,909,422"/>

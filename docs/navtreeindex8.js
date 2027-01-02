@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"simpletransaction_8cpp.html#ac8b64f00258db4fec59578fddbe8ea69":[4,0,1,92,0],
 "simpletransaction_8cpp_source.html":[4,0,1,92],
 "simpletransaction_8h.html":[4,0,1,93],
 "simpletransaction_8h_source.html":[4,0,1,93],
@@ -248,6 +249,5 @@ var NAVTREEINDEX8 =
 "struct_real_pass_1_1_pass_move_target.html#a4a57993d5c3e435c2382e52cd4741d6a":[1,0,5,1,2],
 "struct_real_pass_1_1_pass_move_target.html#a68f9bf3e377c013711ba8553ec9f52aa":[1,0,5,1,0],
 "struct_real_pass_1_1_pass_move_target.html#ad54de709c4561dba831a2292b569c770":[1,0,5,1,3],
-"struct_resolved_gpgconf_command.html":[1,0,2],
-"struct_resolved_gpgconf_command.html#aa06fa6189e39477786bbb118dca49556":[1,0,2,0]
+"struct_resolved_gpgconf_command.html":[1,0,2]
 };
